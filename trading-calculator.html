@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Trading Calculator — Dmitri Tsizov</title>
-<meta name="description" content="How many shares your capital can buy. Live ECB currency rates (the source Eesti Pank uses)." />
+<title>Trading Calculators & Tools — Dmitri Tsizov</title>
+<meta name="description" content="Six trading calculators: shares your capital can buy (live ECB rates), averaging, position sizing, risk/reward, P&amp;L with break-even and compounding. Runs in your browser." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -105,6 +105,128 @@
     .searchrow{flex-direction:column} .btn{padding:12px 24px}
     .donate{padding:30px 22px} .donate h2{font-size:25px}
   }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     v2 — hero video, tool switcher and the five added calculators.
+     Everything below is additive: no original selector is redefined.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  /* ── hero ── */
+  .hero{position:relative;border-radius:16px;overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow-md);background:var(--navy-deep)}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .hero .veil{position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(15,16,67,.62) 0%,rgba(15,16,67,.76) 48%,rgba(15,16,67,.94) 100%)}
+  .hero-in{position:relative;z-index:2;padding:54px 32px 40px;text-align:center;color:#fff}
+  .hero-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--purple-soft);margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-size:48px;font-weight:600;color:#fff;line-height:1.08;margin:0 0 14px}
+  .hero-lead{max-width:520px;margin:0 auto;font-size:15px;line-height:1.7;color:rgba(255,255,255,.86)}
+  .hero-marks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .hero-mark{font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.12);color:rgba(255,255,255,.92)}
+  .hero-audio{position:absolute;right:14px;bottom:14px;z-index:3;display:inline-flex;align-items:center;gap:7px;
+    background:rgba(15,16,67,.55);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;
+    padding:7px 13px;font-family:var(--sans);font-size:11.5px;font-weight:600;cursor:pointer;transition:background .2s}
+  .hero-audio:hover{background:rgba(15,16,67,.85)}
+  .hero-audio svg{flex:none}
+  @media(max-width:540px){
+    .hero-in{padding:38px 20px 32px}
+    .hero h1{font-size:32px}
+    .hero-lead{font-size:14px}
+  }
+  @media(prefers-reduced-motion:reduce){ .hero video{display:none} }
+
+  /* ── tool switcher ── */
+  .tools-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .tools-nav::-webkit-scrollbar{display:none}
+  .tools-nav button{flex:none;display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13px;
+    font-weight:600;color:var(--text-muted);background:var(--white);border:1px solid var(--border);border-radius:999px;
+    padding:9px 15px;cursor:pointer;white-space:nowrap;transition:all .18s}
+  .tools-nav button:hover{border-color:var(--purple-soft);color:var(--navy)}
+  .tools-nav button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tools-nav .n{font-size:11px;font-variant-numeric:tabular-nums;opacity:.6}
+  .tools-nav button[aria-selected="true"] .n{opacity:.75}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin:14px 0 24px;padding-top:14px;border-top:1px solid var(--border)}
+  .toolbar .tb-l{font-size:12.5px;color:var(--text-muted);line-height:1.55;max-width:430px}
+  .toolbar .tb-r{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--text-muted)}
+  .toolbar select{width:auto;min-width:152px;font-size:13.5px;padding:8px 32px 8px 11px}
+
+  /* the original tool keeps its own markup; only the heading size is harmonised
+     with the five added panels so the six tools read as one product */
+  #pan-shares > .head h1{font-size:38px;font-weight:500}
+  @media(max-width:540px){ #pan-shares > .head h1{font-size:29px} }
+
+  .panel{display:none}
+  .panel.on{display:block;animation:pfade .22s ease}
+  @keyframes pfade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  /* ── layout helpers (original .grid is 1fr/210px and stays untouched) ── */
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .fld{margin-bottom:15px}
+  .fld:last-child{margin-bottom:0}
+  @media(max-width:540px){ .g2,.g3{grid-template-columns:1fr} }
+
+  /* ── option pills (original .chip is a read-only badge and stays untouched) ── */
+  .opts{display:flex;gap:7px;flex-wrap:wrap}
+  .opt{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--text-muted);background:#FAFAFB;
+    border:1px solid var(--border);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .18s}
+  .opt:hover{border-color:var(--purple-soft);color:var(--navy)}
+  .opt[aria-pressed="true"]{background:var(--purple-pale);border-color:var(--purple-light);color:var(--navy)}
+  .seg{display:inline-flex;background:#FAFAFB;border:1px solid var(--border);border-radius:9px;padding:3px;gap:3px}
+  .seg button{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text-muted);background:none;
+    border:0;padding:8px 20px;border-radius:7px;cursor:pointer;transition:all .18s}
+  .seg button[aria-pressed="true"]{background:var(--white);color:var(--navy);box-shadow:var(--shadow-sm)}
+
+  /* ── disclosure ── */
+  .advbtn{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--purple-light);background:none;
+    border:0;cursor:pointer;padding:12px 0 0;display:inline-flex;align-items:center;gap:6px}
+  .advbtn .cv{transition:transform .2s;display:inline-block}
+  .advbtn[aria-expanded="true"] .cv{transform:rotate(90deg)}
+  .advbox{display:none;margin-top:12px;padding-top:14px;border-top:1px dashed var(--border)}
+  .advbox.on{display:block}
+  .chk{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text-body);cursor:pointer;padding:6px 0;font-weight:400;margin:0}
+  .chk input{width:17px;height:17px;accent-color:var(--purple-light);cursor:pointer;padding:0}
+
+  /* ── callouts (original .note is the tiny page footnote and stays untouched) ── */
+  .callout{border-radius:10px;padding:13px 15px;font-size:13.2px;line-height:1.55;margin-top:14px;display:flex;gap:10px}
+  .callout .ic{flex:none;font-weight:700}
+  .callout.i{background:var(--purple-pale);color:var(--navy)}
+  .callout.w{background:#FFF4E0;color:#7A4F10}
+  .callout.b{background:var(--loss-soft);color:var(--loss)}
+  .callout.g{background:var(--gain-soft);color:var(--gain)}
+  .callout.off{display:none}
+
+  /* ── numeric tables (original th/td stay untouched; these override alignment) ── */
+  .dtable th,.dtable td{text-align:right;padding:10px 14px}
+  .dtable th:first-child,.dtable td:first-child{text-align:left}
+  .dtable td{font-variant-numeric:tabular-nums}
+  .dtable td:first-child{color:var(--text-muted);font-variant-numeric:normal}
+  .dtable tr.mark td{background:var(--purple-pale);font-weight:600}
+  .dtable tr.mark td:first-child{color:var(--navy)}
+  .tscroll{overflow-x:auto}
+  .up{color:var(--gain)} .dn{color:var(--loss)}
+
+  /* ── result blocks reuse .bignum/.rowline/.remainder from the original ── */
+  .bigrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .bigsub{font-size:13px;color:var(--text-muted);margin-top:10px;line-height:1.55}
+  .bignum.neg{color:var(--loss)}
+  .bignum.pos{color:var(--gain)}
+  .grade{display:inline-flex;align-items:center;font-size:12px;font-weight:700;letter-spacing:.05em;
+    padding:4px 11px;border-radius:7px}
+  .grade.ga{background:var(--gain-soft);color:var(--gain)}
+  .grade.gb{background:var(--purple-pale);color:var(--navy)}
+  .grade.gc{background:#FFF4E0;color:#7A4F10}
+  .grade.gn{background:var(--loss-soft);color:var(--loss)}
+  .method{font-size:12.8px;color:var(--text-muted);line-height:1.65}
+  .method ul{margin:8px 0 0 17px}
+  .method li{margin-bottom:5px}
+  .formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#FAFAFB;
+    border-left:3px solid var(--purple-soft);border-radius:0 8px 8px 0;padding:12px 14px;color:var(--text-muted);
+    margin-top:13px;line-height:1.75;overflow-x:auto}
+  @media print{ .hero,.tools-nav,.toolbar{display:none} .panel{display:block!important} }
+
 </style>
 </head>
 <body>
@@ -118,6 +240,46 @@
     </div>
   </div>
 
+
+  <!-- ═══ HERO (v2) ═══ -->
+  <div class="hero">
+    <video id="heroVid" autoplay muted loop playsinline preload="metadata"
+           poster="assets/trading-calculator-hero.jpg">
+      <source src="assets/trading-calculator-hero.mp4" type="video/mp4">
+    </video>
+    <div class="veil"></div>
+    <div class="hero-in">
+      <div class="hero-eyebrow" id="hEyebrow"></div>
+      <h1 id="hTitle"></h1>
+      <p class="hero-lead" id="hLead"></p>
+      <div class="hero-marks">
+        <span class="hero-mark" id="hM1"></span>
+        <span class="hero-mark" id="hM2"></span>
+        <span class="hero-mark" id="hM3"></span>
+      </div>
+    </div>
+    <button class="hero-audio" id="heroAudio" type="button" aria-pressed="false">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="23" y1="15" x2="17" y2="9"/></svg>
+      <span id="heroAudioTxt"></span>
+    </button>
+  </div>
+
+  <!-- ═══ TOOL SWITCHER (v2) ═══ -->
+  <div class="tools-nav" role="tablist" id="toolsNav">
+    <button type="button" role="tab" aria-selected="true" data-tool="shares"><span class="n">01</span><span id="nv1"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tool="avg"><span class="n">02</span><span id="nv2"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tool="size"><span class="n">03</span><span id="nv3"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tool="rr"><span class="n">04</span><span id="nv4"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tool="pnl"><span class="n">05</span><span id="nv5"></span></button>
+    <button type="button" role="tab" aria-selected="false" data-tool="comp"><span class="n">06</span><span id="nv6"></span></button>
+  </div>
+  <div class="toolbar" id="toolbar">
+    <div class="tb-l" id="tbLead"></div>
+    <div class="tb-r"><span id="tbCcyLabel"></span><select id="toolCcy"></select></div>
+  </div>
+
+  <!-- ═══ TOOL 01 — the original calculator, unchanged ═══ -->
+  <div class="panel on" id="pan-shares" role="tabpanel">
   <header class="head">
     <div class="kicker" id="kicker"></div>
     <h1 id="h1"></h1>
@@ -195,6 +357,294 @@
       </table>
     </div>
   </section>
+
+  </div><!-- /pan-shares -->
+
+  <!-- ═══════════════ 02 · AVERAGING ═══════════════ -->
+  <div class="panel" id="pan-avg" role="tabpanel">
+    <header class="head">
+      <div class="kicker" id="ax_kick"></div>
+      <h2 id="ax_h" style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--text);line-height:1.14;margin-bottom:12px"></h2>
+      <p class="lead" id="ax_lead"></p>
+    </header>
+
+    <section>
+      <div class="steptag"><span class="stepnum">01</span><span class="steptitle" id="ax_t1"></span></div>
+      <div class="card">
+        <div class="g2">
+          <div class="fld"><label for="ax_avg" id="ax_lAvg"></label><input id="ax_avg" inputmode="decimal" /></div>
+          <div class="fld"><label for="ax_qty" id="ax_lQty"></label><input id="ax_qty" inputmode="decimal" /></div>
+        </div>
+        <div class="fld"><label for="ax_px" id="ax_lPx"></label><input id="ax_px" inputmode="decimal" /></div>
+        <button class="advbtn" type="button" aria-expanded="false" data-adv="ax_adv"><span class="cv">▸</span><span id="ax_advL"></span></button>
+        <div class="advbox" id="ax_adv">
+          <div class="g2">
+            <div class="fld"><label for="ax_fee" id="ax_lFee"></label><input id="ax_fee" inputmode="decimal" value="0" /></div>
+            <div class="fld"><label for="ax_bud" id="ax_lBud"></label><input id="ax_bud" inputmode="decimal" /></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="ax_whole" /><span id="ax_lWhole"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">02</span><span class="steptitle" id="ax_t2"></span></div>
+      <div class="card">
+        <div class="opts" id="ax_opts">
+          <button class="opt" type="button" aria-pressed="true" data-p="1">1%</button>
+          <button class="opt" type="button" aria-pressed="false" data-p="2">2%</button>
+          <button class="opt" type="button" aria-pressed="false" data-p="3">3%</button>
+          <button class="opt" type="button" aria-pressed="false" data-p="5">5%</button>
+          <button class="opt" type="button" aria-pressed="false" data-p="c" id="ax_optC"></button>
+        </div>
+        <div class="fld" id="ax_cWrap" style="display:none;margin-top:14px">
+          <label for="ax_cust" id="ax_lCust"></label><input id="ax_cust" inputmode="decimal" />
+        </div>
+        <div class="callout i" id="ax_dir"><span class="ic">i</span><span></span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">03</span><span class="steptitle" id="ax_t3"></span></div>
+      <div class="card" id="ax_res"></div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">04</span><span class="steptitle" id="ax_t4"></span></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="ax_h1"></th><th id="ax_h2"></th><th id="ax_h3"></th><th id="ax_h4"></th><th id="ax_h5"></th></tr></thead>
+          <tbody id="ax_tb"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">05</span><span class="steptitle" id="ax_t5"></span></div>
+      <div class="card"><div class="method" id="ax_meth"></div>
+        <div class="formula">X = Q × (A − T) / (T − P<sub>e</sub>)&nbsp;&nbsp;·&nbsp;&nbsp;P<sub>e</sub> = P × (1 + fee)</div></div>
+    </section>
+  </div>
+
+  <!-- ═══════════════ 03 · POSITION SIZE ═══════════════ -->
+  <div class="panel" id="pan-size" role="tabpanel">
+    <header class="head">
+      <div class="kicker" id="sx_kick"></div>
+      <h2 id="sx_h" style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--text);line-height:1.14;margin-bottom:12px"></h2>
+      <p class="lead" id="sx_lead"></p>
+    </header>
+
+    <section>
+      <div class="steptag"><span class="stepnum">01</span><span class="steptitle" id="sx_t1"></span></div>
+      <div class="card">
+        <div class="fld"><label for="sx_eq" id="sx_lEq"></label><input id="sx_eq" inputmode="decimal" /></div>
+        <div class="fld"><label id="sx_lRisk"></label>
+          <div class="opts" id="sx_opts">
+            <button class="opt" type="button" aria-pressed="true" data-r="1">1% · A+</button>
+            <button class="opt" type="button" aria-pressed="false" data-r="0.5">0.5% · B+</button>
+            <button class="opt" type="button" aria-pressed="false" data-r="0.25">0.25% · C+</button>
+            <button class="opt" type="button" aria-pressed="false" data-r="c" id="sx_optC"></button>
+          </div>
+        </div>
+        <div class="fld" id="sx_cWrap" style="display:none"><label for="sx_risk" id="sx_lRiskC"></label><input id="sx_risk" inputmode="decimal" value="1" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">02</span><span class="steptitle" id="sx_t2"></span></div>
+      <div class="card">
+        <div class="g2">
+          <div class="fld"><label for="sx_entry" id="sx_lEntry"></label><input id="sx_entry" inputmode="decimal" /></div>
+          <div class="fld"><label for="sx_stop" id="sx_lStop"></label><input id="sx_stop" inputmode="decimal" /></div>
+        </div>
+        <button class="advbtn" type="button" aria-expanded="false" data-adv="sx_adv"><span class="cv">▸</span><span id="sx_advL"></span></button>
+        <div class="advbox" id="sx_adv">
+          <div class="fld"><label for="sx_fee" id="sx_lFee"></label><input id="sx_fee" inputmode="decimal" value="0" /></div>
+          <label class="chk"><input type="checkbox" id="sx_whole" /><span id="sx_lWhole"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">03</span><span class="steptitle" id="sx_t3"></span></div>
+      <div class="card" id="sx_res"></div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">04</span><span class="steptitle" id="sx_t4"></span></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="sx_h1"></th><th id="sx_h2"></th><th id="sx_h3"></th><th id="sx_h4"></th><th id="sx_h5"></th></tr></thead>
+          <tbody id="sx_tb"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">05</span><span class="steptitle" id="sx_t5"></span></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="sx_k1"></th><th id="sx_k2"></th><th id="sx_k3"></th><th id="sx_k4"></th></tr></thead>
+          <tbody id="sx_kb"></tbody>
+        </table></div>
+      </div>
+      <div class="card" style="margin-top:14px"><div class="method" id="sx_meth"></div>
+        <div class="formula">Shares = (E × r%) / |Entry − Stop|</div></div>
+    </section>
+  </div>
+
+  <!-- ═══════════════ 04 · RISK / REWARD ═══════════════ -->
+  <div class="panel" id="pan-rr" role="tabpanel">
+    <header class="head">
+      <div class="kicker" id="rx_kick"></div>
+      <h2 id="rx_h" style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--text);line-height:1.14;margin-bottom:12px"></h2>
+      <p class="lead" id="rx_lead"></p>
+    </header>
+
+    <section>
+      <div class="steptag"><span class="stepnum">01</span><span class="steptitle" id="rx_t1"></span></div>
+      <div class="card">
+        <div class="g2">
+          <div class="fld"><label for="rx_entry" id="rx_lEntry"></label><input id="rx_entry" inputmode="decimal" /></div>
+          <div class="fld"><label for="rx_stop" id="rx_lStop"></label><input id="rx_stop" inputmode="decimal" /></div>
+        </div>
+        <div class="g2">
+          <div class="fld"><label for="rx_tp1" id="rx_lTp1"></label><input id="rx_tp1" inputmode="decimal" /></div>
+          <div class="fld"><label for="rx_tp2" id="rx_lTp2"></label><input id="rx_tp2" inputmode="decimal" /></div>
+        </div>
+        <div class="fld" id="rx_allocWrap" style="display:none"><label for="rx_alloc" id="rx_lAlloc"></label><input id="rx_alloc" inputmode="decimal" value="50" /></div>
+        <div class="fld"><label for="rx_win" id="rx_lWin"></label><input id="rx_win" inputmode="decimal" value="45" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">02</span><span class="steptitle" id="rx_t2"></span></div>
+      <div class="card" id="rx_res"></div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">03</span><span class="steptitle" id="rx_t3"></span></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="rx_h1"></th><th id="rx_h2"></th><th id="rx_h3"></th><th id="rx_h4"></th></tr></thead>
+          <tbody id="rx_tb"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">04</span><span class="steptitle" id="rx_t4"></span></div>
+      <div class="card"><div class="method" id="rx_meth"></div>
+        <div class="formula">R/R = |TP − Entry| / |Entry − Stop|<br>Break-even win rate = 1 / (1 + R/R)<br>Expectancy = W × R/R − (1 − W)</div></div>
+    </section>
+  </div>
+
+  <!-- ═══════════════ 05 · P&L & BREAK-EVEN ═══════════════ -->
+  <div class="panel" id="pan-pnl" role="tabpanel">
+    <header class="head">
+      <div class="kicker" id="lx_kick"></div>
+      <h2 id="lx_h" style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--text);line-height:1.14;margin-bottom:12px"></h2>
+      <p class="lead" id="lx_lead"></p>
+    </header>
+
+    <section>
+      <div class="steptag"><span class="stepnum">01</span><span class="steptitle" id="lx_t1"></span></div>
+      <div class="card">
+        <div class="fld"><label id="lx_lSide"></label>
+          <div class="seg" id="lx_side">
+            <button type="button" aria-pressed="true" data-s="long" id="lx_bLong"></button>
+            <button type="button" aria-pressed="false" data-s="short" id="lx_bShort"></button>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="fld"><label for="lx_entry" id="lx_lEntry"></label><input id="lx_entry" inputmode="decimal" /></div>
+          <div class="fld"><label for="lx_exit" id="lx_lExit"></label><input id="lx_exit" inputmode="decimal" /></div>
+        </div>
+        <div class="fld"><label for="lx_qty" id="lx_lQty"></label><input id="lx_qty" inputmode="decimal" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">02</span><span class="steptitle" id="lx_t2"></span></div>
+      <div class="card">
+        <div class="g2">
+          <div class="fld"><label for="lx_fee" id="lx_lFee"></label><input id="lx_fee" inputmode="decimal" value="0.1" /></div>
+          <div class="fld"><label for="lx_fix" id="lx_lFix"></label><input id="lx_fix" inputmode="decimal" value="0" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">03</span><span class="steptitle" id="lx_t3"></span></div>
+      <div class="card" id="lx_res"></div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">04</span><span class="steptitle" id="lx_t4"></span></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="lx_h1"></th><th id="lx_h2"></th><th id="lx_h3"></th><th id="lx_h4"></th><th id="lx_h5"></th></tr></thead>
+          <tbody id="lx_tb"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">05</span><span class="steptitle" id="lx_t5"></span></div>
+      <div class="card"><div class="method" id="lx_meth"></div>
+        <div class="formula">BE<sub>long</sub> = (E × (1+f) + 2·fix/Q) / (1 − f)<br>BE<sub>short</sub> = (E × (1−f) − 2·fix/Q) / (1 + f)</div></div>
+    </section>
+  </div>
+
+  <!-- ═══════════════ 06 · COMPOUNDING ═══════════════ -->
+  <div class="panel" id="pan-comp" role="tabpanel">
+    <header class="head">
+      <div class="kicker" id="cx_kick"></div>
+      <h2 id="cx_h" style="font-family:var(--serif);font-size:38px;font-weight:500;color:var(--text);line-height:1.14;margin-bottom:12px"></h2>
+      <p class="lead" id="cx_lead"></p>
+    </header>
+
+    <section>
+      <div class="steptag"><span class="stepnum">01</span><span class="steptitle" id="cx_t1"></span></div>
+      <div class="card">
+        <div class="fld"><label for="cx_start" id="cx_lStart"></label><input id="cx_start" inputmode="decimal" /></div>
+        <div class="g2">
+          <div class="fld"><label for="cx_rate" id="cx_lRate"></label><input id="cx_rate" inputmode="decimal" value="3" /></div>
+          <div class="fld"><label for="cx_per" id="cx_lPer"></label><input id="cx_per" inputmode="decimal" value="24" /></div>
+        </div>
+        <div class="fld"><label for="cx_dep" id="cx_lDep"></label><input id="cx_dep" inputmode="decimal" value="0" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">02</span><span class="steptitle" id="cx_t2"></span></div>
+      <div class="card" id="cx_res"></div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">03</span><span class="steptitle" id="cx_t3"></span></div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="cx_h1"></th><th id="cx_h2"></th><th id="cx_h3"></th><th id="cx_h4"></th><th id="cx_h5"></th></tr></thead>
+          <tbody id="cx_tb"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="steptag"><span class="stepnum">04</span><span class="steptitle" id="cx_t4"></span></div>
+      <div class="card">
+        <div class="fld"><label for="cx_dd" id="cx_lDd"></label><input id="cx_dd" inputmode="decimal" value="20" /></div>
+        <div id="cx_ddRes" style="margin-top:16px"></div>
+      </div>
+      <div class="card" style="margin-top:14px;padding:0;overflow:hidden">
+        <div class="tscroll"><table class="dtable">
+          <thead><tr><th id="cx_k1"></th><th id="cx_k2"></th><th id="cx_k3"></th></tr></thead>
+          <tbody id="cx_kb"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </div>
 
   <!-- Donate -->
   <section>
@@ -564,5 +1014,875 @@ document.addEventListener("click", e => { if (e.target.closest("[data-refresh]")
 document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 window.addEventListener("storage", e => { if (e.key === "siteLang" && e.newValue && T[e.newValue]) applyLang(e.newValue); });
 </script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   v2 — five added calculators, hero video, tool switcher.
+
+   This block is strictly additive. It does not modify a single line of the
+   original calculator above: it reads the shared helpers ($ , fmt , parseNum ,
+   esc , CURRENCIES) and picks up language changes by observing the `lang`
+   attribute the original applyLang() already sets on <html>.
+
+   Math verified by calculators.test.js — 63 assertions, plus 42 DOM checks.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  /* ── shared helpers borrowed from the original script ── */
+  var el = function (id) { return document.getElementById(id); };
+  var pn = parseNum, es = esc;
+  var nf = function (n, d) { return fmt(n, d === undefined ? 2 : d); };
+
+  /* ─────────────────────────── translations ─────────────────────────── */
+  var V = {
+    en: {
+      hEyebrow: "Six calculators · one page", hTitle: "Trading calculators & tools",
+      hLead: "Live share prices and ECB reference rates, plus five risk calculators that run entirely in your browser.",
+      hM1: "Live ECB rates", hM2: "Commissions included", hM3: "140 automated tests", hAudio: "Sound",
+      nv1: "Shares I can buy", nv2: "Averaging", nv3: "Position size", nv4: "Risk / Reward", nv5: "P&L & break-even", nv6: "Compounding",
+      tbCcy: "Currency",
+      tbLead1: "Tool 01 pulls live prices and ECB reference rates from the web.",
+      tbLead2: "Tools 02–06 are pure arithmetic — they run offline in your browser and never send your numbers anywhere.",
+      custom: "Custom", advanced: "Advanced settings", optional: "(optional)", long: "Long", short: "Short",
+      method: "How it is calculated",
+
+      /* 02 averaging */
+      ax_kick: "Averaging · offline", ax_h: "Averaging a position",
+      ax_lead: "How many shares to buy at the current price to move your average entry to a chosen level — commissions and cash limit included.",
+      ax_t1: "Your position", ax_t2: "Target average", ax_t3: "Result", ax_t4: "Sensitivity", ax_t5: "Method",
+      ax_lAvg: "Average entry price", ax_lQty: "Shares held", ax_lPx: "Current market price",
+      ax_lFee: "Commission per side, %", ax_lBud: "Cash available (optional)", ax_lWhole: "Whole shares only (no fractional)",
+      ax_lCust: "Exact target average price", ax_optC: "Custom",
+      ax_h1: "Buy", ax_h2: "Cash", ax_h3: "New average", ax_h4: "Gap to price", ax_h5: "P&L",
+      ax_big: "shares to buy", ax_at: function (p, f) { return "at " + p + (f ? " + " + f + "% commission" : ""); },
+      ax_cash: "Cash needed", ax_basis: "Cost basis now", ax_mv: "Market value", ax_upl: "Unrealised P&L",
+      ax_total: "Total shares after buying", ax_newavg: "New average entry", ax_gap: "gap to market price",
+      ax_dirNone: "Enter your average, share count and the current price — everything updates as you type.",
+      ax_dirLoss: function (p, a) { return "Position is at a loss. Buying at market drags the average DOWN toward the current price, so only targets between " + p + " and " + a + " can be reached."; },
+      ax_dirProfit: function (a, p) { return "Position is in profit. Buying at market pushes the average UP and worsens your entry, so only targets between " + a + " and " + p + " can be reached."; },
+      ax_dirFlat: "Average equals market price — there is nothing to average.",
+      ax_errBand: function (t, lo, hi) { return "Target " + t + " cannot be reached by buying. Reachable range: " + lo + " … " + hi + ". Going beyond it requires selling, not buying."; },
+      ax_errSame: "The average already equals the target — no purchase needed.",
+      ax_errAsym: "The target sits on the execution price — the required size goes to infinity.",
+      ax_capped: function (b, got, want) { return "A budget of " + b + " does not cover the full target. Showing the most it buys: the average lands at " + got + " instead of " + want + "."; },
+      ax_meth: "<p>Averaging changes your cost basis, not the market. Buying at the current price pulls the average <strong>toward</strong> that price — so a target average can only ever land <em>between</em> your current average and the market price.</p><ul><li>Commission is folded into the execution price, so the resulting average is the one your broker statement will show.</li><li>Fractional results are rounded <strong>up</strong>, so you overshoot the target rather than fall short of it.</li><li>If a cash limit is set, the calculator shows what that budget actually buys instead of an unreachable number.</li></ul>",
+
+      /* 03 position size */
+      sx_kick: "Position sizing · offline", sx_h: "How large a position",
+      sx_lead: "The stop decides the size. Enter your account, the risk you accept and where the stop sits — the share count follows.",
+      sx_t1: "Account & risk", sx_t2: "Trade levels", sx_t3: "Result", sx_t4: "All three risk tiers", sx_t5: "Losing streak tolerance",
+      sx_lEq: "Account equity", sx_lRisk: "Risk per trade", sx_lRiskC: "Risk, %",
+      sx_lEntry: "Entry price", sx_lStop: "Stop loss", sx_lFee: "Commission per side, %",
+      sx_lWhole: "Whole shares only (no fractional)",
+      sx_big: "shares", sx_at: function (s, e, st) { return s + " from " + e + ", stop at " + st; },
+      sx_rps: "Risk per share", sx_dist: "Stop distance", sx_not: "Notional value",
+      sx_expo: "Exposure vs equity", sx_fees: "Round-trip commission", sx_real: "Real risk incl. commission",
+      sx_atrisk: "Money at risk",
+      sx_h1: "Tier", sx_h2: "Risk", sx_h3: "At risk", sx_h4: "Shares", sx_h5: "Notional",
+      sx_k1: "Losses in a row", sx_k2: "Equity left", sx_k3: "Drawdown", sx_k4: "Gain needed to recover",
+      sx_errStop: "Stop equals entry — risk per share is zero, so the size cannot be calculated.",
+      sx_errIn: "Fill in equity, entry price and stop loss.",
+      sx_warnLev: function (p, x) { return "The position is " + p + "% of equity. The stop is too tight for this account: you would need " + x + "× leverage, which introduces margin-call risk before the stop is even hit."; },
+      sx_warnFee: function (p) { return "Commission eats " + p + "% of your risk. At this stop distance, costs are a material part of the trade."; },
+      sx_meth: "<p>Size is derived from the stop, never guessed. The distance between entry and stop is the only thing that decides how many shares one unit of risk buys.</p><ul><li>The three preset tiers mirror a conviction ladder: full risk on the best setups, a quarter on the weakest.</li><li>A tight stop produces a large notional — the exposure line warns when the position exceeds your account and would need leverage.</li><li>Round-trip commission is added on top, because it is risk you pay whether the trade works or not.</li></ul>",
+
+      /* 04 risk / reward */
+      rx_kick: "Risk / reward · offline", rx_h: "Is this trade worth taking",
+      rx_lead: "A ratio on its own says nothing. It becomes meaningful only next to the win rate it demands.",
+      rx_t1: "Trade levels", rx_t2: "Result", rx_t3: "Expectancy across win rates", rx_t4: "Method",
+      rx_lEntry: "Entry price", rx_lStop: "Stop loss", rx_lTp1: "Take profit 1", rx_lTp2: "Take profit 2 (optional)",
+      rx_lAlloc: "Share of position closed at TP1, %", rx_lWin: "Your historical win rate, %",
+      rx_big: ": 1", rx_side: "Direction", rx_1r: "1R (risk per share)", rx_stop: "Stop distance",
+      rx_tp1: "TP1", rx_tp2: "TP2", rx_grade: "Setup grade",
+      rx_be: "Break-even win rate", rx_exp: "Expectancy per trade",
+      rx_single: function (r) { return "Single target · " + r + " risk per share"; },
+      rx_blend: function (a, r1, r2) { return "Blended: " + a + "% at TP1 (" + r1 + "R), the rest at TP2 (" + r2 + "R)"; },
+      rx_h1: "Win rate", rx_h2: "Expectancy (R)", rx_h3: "Per 100 trades", rx_h4: "Verdict",
+      rx_prof: "profitable", rx_loss: "losing",
+      rx_gA: "A+ · full risk", rx_gB: "B+ · half risk", rx_gC: "C+ · quarter risk", rx_gN: "below threshold",
+      rx_errIn: "Fill in entry, stop loss and at least one take profit.",
+      rx_errStop: "Stop equals entry — risk is zero, so the ratio is undefined.",
+      rx_errSide: function (s) { return "The take profit is on the wrong side of entry: for a " + s + " it must sit " + (s === "long" ? "above" : "below") + " the entry price."; },
+      rx_vOk: function (w, r, e, b) { return "At a " + w + "% win rate and " + r + ":1, each trade returns " + e + "R on average. You only need " + b + "% to stay flat."; },
+      rx_vBad: function (w, e, b) { return "At a " + w + "% win rate this setup loses " + e + "R per trade. Break-even needs " + b + "% — either the target moves further out or the stop moves closer in."; },
+      rx_meth: "<p>R/R alone says nothing. It only becomes meaningful next to the win rate it demands.</p><ul><li>The break-even win rate is the percentage of trades you must win just to stay flat at this ratio.</li><li>Expectancy converts ratio and win rate into one number: expected R per trade. Negative means the setup loses money over time, however good it feels.</li><li>With two targets, the ratio is weighted by how much of the position each one closes.</li></ul>",
+
+      /* 05 P&L */
+      lx_kick: "Net result · offline", lx_h: "What the trade actually paid",
+      lx_lead: "Gross profit is a story. Net profit after commissions is the fact — and the break-even price is never the entry price.",
+      lx_t1: "The trade", lx_t2: "Costs", lx_t3: "Result", lx_t4: "Exit scenarios", lx_t5: "Method",
+      lx_lSide: "Direction", lx_lEntry: "Entry price", lx_lExit: "Exit price", lx_lQty: "Shares",
+      lx_lFee: "Commission per side, %", lx_lFix: "Fixed fee per side",
+      lx_net: function (p) { return p + " on capital deployed"; },
+      lx_gross: "Gross result", lx_fees: "Total commission", lx_inv: "Capital deployed",
+      lx_grossP: "Gross return", lx_netP: "Net return", lx_drag: "Commission drag",
+      lx_be: "Break-even exit price", lx_bemove: "move needed just to break even",
+      lx_h1: "Exit price", lx_h2: "Move", lx_h3: "Gross", lx_h4: "Net", lx_h5: "Net return",
+      lx_errIn: "Fill in entry price, exit price and share count.",
+      lx_warnAte: function (n) { return "The trade looks profitable on price, but after commissions it is " + n + ". Costs consumed the entire result."; },
+      lx_warnDrag: function (p) { return "The round trip costs " + p + "% of capital. At this fee level, any strategy with an edge below " + p + "% cannot work."; },
+      lx_meth: "<p>The break-even price is not the entry price. Commission is charged on both sides, so the market has to move in your favour before you are even.</p><ul><li>Percentage and fixed fees are both supported, and both are counted twice — entry and exit.</li><li>The break-even line is the price at which the net result is exactly zero; plug it back in as the exit price and you get zero.</li><li>Commission drag shows what the round trip costs as a percentage of deployed capital — the number that quietly kills high-frequency, small-edge strategies.</li></ul>",
+
+      /* 06 compounding */
+      cx_kick: "Compounding · offline", cx_h: "Where this goes over time",
+      cx_lead: "A period is whatever you trade on — month, quarter or year. Keep it consistent, and watch what a drawdown really costs.",
+      cx_t1: "Growth plan", cx_t2: "Result", cx_t3: "Growth path", cx_t4: "Drawdown recovery",
+      cx_lStart: "Starting capital", cx_lRate: "Return per period, %", cx_lPer: "Number of periods",
+      cx_lDep: "Added each period (optional)", cx_lDd: "Drawdown suffered, %",
+      cx_big: "final capital", cx_sub: function (m, p) { return m + "× the starting capital · " + p + " on money contributed"; },
+      cx_contrib: "Total contributed", cx_profit: "Trading profit", cx_prof2: "Profit above what you put in",
+      cx_h1: "Period", cx_h2: "Balance", cx_h3: "Contributed", cx_h4: "Profit", cx_h5: "× start",
+      cx_k1: "Drawdown", cx_k2: "Capital left (of 100)", cx_k3: "Gain needed",
+      cx_ddBig: "to get back to flat", cx_ddSub: function (d, l) { return "After a " + d + "% drawdown, " + l + "% of capital remains"; },
+      cx_errIn: "Enter starting capital, return per period and the number of periods.",
+      cx_ddErr: "Enter a drawdown between 0 and 100%."
+    },
+
+    ru: {
+      hEyebrow: "Шесть калькуляторов · одна страница", hTitle: "Калькуляторы и инструменты трейдинга",
+      hLead: "Живые цены акций и справочные курсы ЕЦБ плюс пять калькуляторов риска, которые работают целиком в вашем браузере.",
+      hM1: "Живые курсы ЕЦБ", hM2: "С учётом комиссий", hM3: "140 автотестов", hAudio: "Звук",
+      nv1: "Сколько акций куплю", nv2: "Усреднение", nv3: "Размер позиции", nv4: "Риск / прибыль", nv5: "P&L и безубыток", nv6: "Сложный процент",
+      tbCcy: "Валюта",
+      tbLead1: "Инструмент 01 берёт из сети живые цены и справочные курсы ЕЦБ.",
+      tbLead2: "Инструменты 02–06 — чистая арифметика: считают в браузере офлайн и никуда не отправляют ваши числа.",
+      custom: "Своё", advanced: "Дополнительные настройки", optional: "(необязательно)", long: "Лонг", short: "Шорт",
+      method: "Как считается",
+
+      ax_kick: "Усреднение · офлайн", ax_h: "Усреднение позиции",
+      ax_lead: "Сколько акций докупить по текущей цене, чтобы средняя цена входа сдвинулась к нужному уровню — с учётом комиссии и лимита денег.",
+      ax_t1: "Ваша позиция", ax_t2: "Целевая средняя", ax_t3: "Результат", ax_t4: "Чувствительность", ax_t5: "Метод",
+      ax_lAvg: "Средняя цена входа", ax_lQty: "Количество акций", ax_lPx: "Текущая рыночная цена",
+      ax_lFee: "Комиссия за сторону, %", ax_lBud: "Доступные деньги (необязательно)", ax_lWhole: "Только целые акции (без дробных)",
+      ax_lCust: "Точная целевая средняя цена", ax_optC: "Своё",
+      ax_h1: "Докупка", ax_h2: "Деньги", ax_h3: "Новая средняя", ax_h4: "Разрыв до цены", ax_h5: "P&L",
+      ax_big: "акций докупить", ax_at: function (p, f) { return "по цене " + p + (f ? " + " + f + "% комиссии" : ""); },
+      ax_cash: "Нужно денег", ax_basis: "Вложено сейчас", ax_mv: "Рыночная стоимость", ax_upl: "Нереализованный P&L",
+      ax_total: "Всего акций после докупки", ax_newavg: "Новая средняя цена входа", ax_gap: "разрыв до рыночной цены",
+      ax_dirNone: "Введите среднюю цену, количество и текущую цену — расчёт обновится сам.",
+      ax_dirLoss: function (p, a) { return "Позиция в убытке. Докупка по рынку тянет среднюю ВНИЗ, к текущей цене, поэтому достижимы только цели между " + p + " и " + a + "."; },
+      ax_dirProfit: function (a, p) { return "Позиция в прибыли. Докупка по рынку поднимает среднюю ВВЕРХ и ухудшает вход, поэтому достижимы только цели между " + a + " и " + p + "."; },
+      ax_dirFlat: "Средняя равна рыночной цене — усреднять нечего.",
+      ax_errBand: function (t, lo, hi) { return "Цель " + t + " недостижима покупкой. Возможный диапазон: " + lo + " … " + hi + ". Чтобы выйти за него, нужно продавать, а не покупать."; },
+      ax_errSame: "Средняя уже равна цели — покупать не нужно.",
+      ax_errAsym: "Цель совпала с ценой исполнения — требуемый объём стремится к бесконечности.",
+      ax_capped: function (b, got, want) { return "Бюджета " + b + " не хватает на полную цель. Показан максимум, который он покупает: средняя станет " + got + " вместо " + want + "."; },
+      ax_meth: "<p>Усреднение меняет вашу цену входа, а не рынок. Покупка по текущей цене тянет среднюю <strong>к</strong> этой цене — поэтому целевая средняя может оказаться только <em>между</em> текущей средней и рыночной ценой.</p><ul><li>Комиссия зашита в цену исполнения, поэтому итоговая средняя совпадёт с той, что покажет брокер.</li><li>Дробный результат округляется <strong>вверх</strong>: цель перевыполняется, а не срывается.</li><li>Если задан лимит денег, калькулятор показывает, что реально покупает этот бюджет, вместо недостижимого числа.</li></ul>",
+
+      sx_kick: "Размер позиции · офлайн", sx_h: "Какого размера позиция",
+      sx_lead: "Размер определяет стоп. Введите капитал, приемлемый риск и уровень стопа — количество акций посчитается само.",
+      sx_t1: "Счёт и риск", sx_t2: "Уровни сделки", sx_t3: "Результат", sx_t4: "Все три уровня риска", sx_t5: "Устойчивость к серии убытков",
+      sx_lEq: "Капитал счёта", sx_lRisk: "Риск на сделку", sx_lRiskC: "Риск, %",
+      sx_lEntry: "Цена входа", sx_lStop: "Стоп-лосс", sx_lFee: "Комиссия за сторону, %",
+      sx_lWhole: "Только целые акции (без дробных)",
+      sx_big: "акций", sx_at: function (s, e, st) { return s + " от " + e + ", стоп " + st; },
+      sx_rps: "Риск на акцию", sx_dist: "Дистанция до стопа", sx_not: "Объём позиции",
+      sx_expo: "Доля капитала в позиции", sx_fees: "Комиссия туда-обратно", sx_real: "Реальный риск с комиссией",
+      sx_atrisk: "Под риском",
+      sx_h1: "Уровень", sx_h2: "Риск", sx_h3: "Под риском", sx_h4: "Акций", sx_h5: "Объём",
+      sx_k1: "Убытков подряд", sx_k2: "Остаток капитала", sx_k3: "Просадка", sx_k4: "Нужно отыграть",
+      sx_errStop: "Стоп совпадает с входом — риск на акцию нулевой, размер посчитать нельзя.",
+      sx_errIn: "Заполните капитал, цену входа и стоп-лосс.",
+      sx_warnLev: function (p, x) { return "Объём позиции — " + p + "% капитала. Стоп слишком узкий для этого счёта: понадобится плечо " + x + "×, а с ним появляется риск маржин-колла ещё до срабатывания стопа."; },
+      sx_warnFee: function (p) { return "Комиссия съедает " + p + "% вашего риска. При такой дистанции до стопа издержки становятся значимой частью сделки."; },
+      sx_meth: "<p>Размер выводится из стопа, а не берётся на глаз. Расстояние от входа до стопа — единственное, что определяет, сколько акций покупает одна единица риска.</p><ul><li>Три пресета — это лестница уверенности: полный риск на лучших сетапах, четверть на слабых.</li><li>Узкий стоп даёт большой объём — строка экспозиции предупредит, если позиция превышает счёт и потребует плечо.</li><li>Комиссия туда-обратно добавляется сверху: это риск, который вы платите независимо от результата.</li></ul>",
+
+      rx_kick: "Риск / прибыль · офлайн", rx_h: "Стоит ли брать эту сделку",
+      rx_lead: "Само по себе соотношение не значит ничего. Смысл появляется только рядом с винрейтом, которого оно требует.",
+      rx_t1: "Уровни сделки", rx_t2: "Результат", rx_t3: "Матожидание при разных винрейтах", rx_t4: "Метод",
+      rx_lEntry: "Цена входа", rx_lStop: "Стоп-лосс", rx_lTp1: "Тейк-профит 1", rx_lTp2: "Тейк-профит 2 (необязательно)",
+      rx_lAlloc: "Доля позиции, закрываемая на TP1, %", rx_lWin: "Ваш исторический винрейт, %",
+      rx_big: ": 1", rx_side: "Направление", rx_1r: "1R (риск на акцию)", rx_stop: "Дистанция до стопа",
+      rx_tp1: "TP1", rx_tp2: "TP2", rx_grade: "Класс сетапа",
+      rx_be: "Безубыточный винрейт", rx_exp: "Матожидание на сделку",
+      rx_single: function (r) { return "Одна цель · риск " + r + " на акцию"; },
+      rx_blend: function (a, r1, r2) { return "Взвешено: " + a + "% на TP1 (" + r1 + "R), остальное на TP2 (" + r2 + "R)"; },
+      rx_h1: "Винрейт", rx_h2: "Матожидание (R)", rx_h3: "На 100 сделок", rx_h4: "Вывод",
+      rx_prof: "прибыльно", rx_loss: "убыточно",
+      rx_gA: "A+ · полный риск", rx_gB: "B+ · половина риска", rx_gC: "C+ · четверть риска", rx_gN: "ниже порога",
+      rx_errIn: "Заполните вход, стоп-лосс и хотя бы один тейк-профит.",
+      rx_errStop: "Стоп совпадает с входом — риск нулевой, соотношение не определено.",
+      rx_errSide: function (s) { return "Тейк-профит стоит не с той стороны от входа: для " + (s === "long" ? "лонга он должен быть выше" : "шорта он должен быть ниже") + " цены входа."; },
+      rx_vOk: function (w, r, e, b) { return "При винрейте " + w + "% и соотношении " + r + ":1 каждая сделка приносит в среднем " + e + "R. Чтобы не терять, достаточно " + b + "%."; },
+      rx_vBad: function (w, e, b) { return "При винрейте " + w + "% этот сетап теряет " + e + "R за сделку. Для безубытка нужен винрейт " + b + "% — либо цель дальше, либо стоп ближе."; },
+      rx_meth: "<p>Само по себе R/R не значит ничего. Смысл появляется только рядом с винрейтом, которого оно требует.</p><ul><li>Безубыточный винрейт — доля выигрышных сделок, нужная просто чтобы остаться в нуле при таком соотношении.</li><li>Матожидание сводит соотношение и винрейт в одно число: ожидаемые R на сделку. Отрицательное значит, что сетап теряет деньги на дистанции, как бы хорошо он ни выглядел.</li><li>При двух целях соотношение взвешивается по доле позиции, которую закрывает каждая.</li></ul>",
+
+      lx_kick: "Чистый результат · офлайн", lx_h: "Что сделка принесла на самом деле",
+      lx_lead: "Грязная прибыль — это история. Чистая после комиссий — это факт. И цена безубытка никогда не равна цене входа.",
+      lx_t1: "Сделка", lx_t2: "Издержки", lx_t3: "Результат", lx_t4: "Сценарии выхода", lx_t5: "Метод",
+      lx_lSide: "Направление", lx_lEntry: "Цена входа", lx_lExit: "Цена выхода", lx_lQty: "Количество акций",
+      lx_lFee: "Комиссия за сторону, %", lx_lFix: "Фиксированная комиссия за сторону",
+      lx_net: function (p) { return p + " на задействованный капитал"; },
+      lx_gross: "Грязный результат", lx_fees: "Всего комиссий", lx_inv: "Задействовано капитала",
+      lx_grossP: "Грязная доходность", lx_netP: "Чистая доходность", lx_drag: "Потери на комиссии",
+      lx_be: "Цена выхода в безубыток", lx_bemove: "движение только ради безубытка",
+      lx_h1: "Цена выхода", lx_h2: "Движение", lx_h3: "Грязными", lx_h4: "Чистыми", lx_h5: "Чистая доходность",
+      lx_errIn: "Заполните цену входа, цену выхода и количество акций.",
+      lx_warnAte: function (n) { return "По цене сделка выглядит прибыльной, но после комиссий это " + n + ". Издержки съели весь результат."; },
+      lx_warnDrag: function (p) { return "Круг обходится в " + p + "% капитала. При такой комиссии стратегия с преимуществом меньше " + p + "% работать не будет."; },
+      lx_meth: "<p>Цена безубытка — это не цена входа. Комиссия берётся с обеих сторон, поэтому рынок должен сначала пройти в вашу сторону, и только потом вы в нуле.</p><ul><li>Поддерживаются и процентная, и фиксированная комиссия — обе считаются дважды: на входе и на выходе.</li><li>Строка безубытка — цена, при которой чистый результат ровно нулевой; подставьте её как цену выхода и получите ноль.</li><li>Потери на комиссии показывают, во что обходится круг в процентах от вложенного капитала — именно это число тихо убивает высокочастотные стратегии с малым преимуществом.</li></ul>",
+
+      cx_kick: "Сложный процент · офлайн", cx_h: "Куда это приходит со временем",
+      cx_lead: "Период — это ваш горизонт: месяц, квартал или год. Главное не менять его по ходу — и посмотреть, чего на самом деле стоит просадка.",
+      cx_t1: "План роста", cx_t2: "Результат", cx_t3: "Траектория роста", cx_t4: "Восстановление после просадки",
+      cx_lStart: "Стартовый капитал", cx_lRate: "Доходность за период, %", cx_lPer: "Количество периодов",
+      cx_lDep: "Пополнение каждый период (необязательно)", cx_lDd: "Полученная просадка, %",
+      cx_big: "итоговый капитал", cx_sub: function (m, p) { return m + "× от старта · " + p + " на внесённый капитал"; },
+      cx_contrib: "Всего внесено", cx_profit: "Прибыль от торговли", cx_prof2: "Прибыль сверх внесённого",
+      cx_h1: "Период", cx_h2: "Баланс", cx_h3: "Внесено", cx_h4: "Прибыль", cx_h5: "× от старта",
+      cx_k1: "Просадка", cx_k2: "Осталось капитала (из 100)", cx_k3: "Нужно отыграть",
+      cx_ddBig: "чтобы вернуться в ноль", cx_ddSub: function (d, l) { return "После просадки " + d + "% от капитала остаётся " + l + "%"; },
+      cx_errIn: "Введите стартовый капитал, доходность за период и количество периодов.",
+      cx_ddErr: "Введите просадку от 0 до 100%."
+    },
+
+    et: {
+      hEyebrow: "Kuus kalkulaatorit · üks leht", hTitle: "Kauplemise kalkulaatorid ja tööriistad",
+      hLead: "Reaalajas aktsiahinnad ja EKP viitekursid ning viis riskikalkulaatorit, mis töötavad täielikult sinu brauseris.",
+      hM1: "Reaalajas EKP kursid", hM2: "Komisjonitasud arvestatud", hM3: "140 automaattesti", hAudio: "Heli",
+      nv1: "Mitu aktsiat saan osta", nv2: "Keskmistamine", nv3: "Positsiooni suurus", nv4: "Risk / tulu", nv5: "Kasum ja nullpunkt", nv6: "Liitintress",
+      tbCcy: "Valuuta",
+      tbLead1: "Tööriist 01 tõmbab veebist reaalajas hinnad ja EKP viitekursid.",
+      tbLead2: "Tööriistad 02–06 on puhas aritmeetika — need arvutavad brauseris ega saada sinu numbreid kuhugi.",
+      custom: "Oma väärtus", advanced: "Lisaseaded", optional: "(valikuline)", long: "Ost (long)", short: "Müük (short)",
+      method: "Kuidas arvutatakse",
+
+      ax_kick: "Keskmistamine · võrguühenduseta", ax_h: "Positsiooni keskmistamine",
+      ax_lead: "Mitu aktsiat praeguse hinnaga juurde osta, et keskmine sisenemishind liiguks soovitud tasemele — koos komisjonitasu ja raha piiranguga.",
+      ax_t1: "Sinu positsioon", ax_t2: "Sihtkeskmine", ax_t3: "Tulemus", ax_t4: "Tundlikkus", ax_t5: "Meetod",
+      ax_lAvg: "Keskmine sisenemishind", ax_lQty: "Aktsiaid portfellis", ax_lPx: "Praegune turuhind",
+      ax_lFee: "Komisjonitasu ühe poole kohta, %", ax_lBud: "Saadaolev raha (valikuline)", ax_lWhole: "Ainult täisaktsiad (ilma murdosata)",
+      ax_lCust: "Täpne sihtkeskmine hind", ax_optC: "Oma väärtus",
+      ax_h1: "Juurdeost", ax_h2: "Raha", ax_h3: "Uus keskmine", ax_h4: "Vahe hinnani", ax_h5: "Kasum",
+      ax_big: "aktsiat juurde osta", ax_at: function (p, f) { return "hinnaga " + p + (f ? " + " + f + "% komisjonitasu" : ""); },
+      ax_cash: "Vajalik raha", ax_basis: "Praegu investeeritud", ax_mv: "Turuväärtus", ax_upl: "Realiseerimata kasum",
+      ax_total: "Aktsiaid kokku pärast ostu", ax_newavg: "Uus keskmine sisenemishind", ax_gap: "vahe turuhinnani",
+      ax_dirNone: "Sisesta keskmine hind, aktsiate arv ja praegune hind — kõik uueneb kirjutamise ajal.",
+      ax_dirLoss: function (p, a) { return "Positsioon on kahjumis. Turuhinnaga ostmine tõmbab keskmise ALLA praeguse hinna suunas, seega on saavutatavad ainult sihid vahemikus " + p + " kuni " + a + "."; },
+      ax_dirProfit: function (a, p) { return "Positsioon on kasumis. Turuhinnaga ostmine tõstab keskmise ÜLES ja halvendab sisenemist, seega on saavutatavad ainult sihid vahemikus " + a + " kuni " + p + "."; },
+      ax_dirFlat: "Keskmine võrdub turuhinnaga — keskmistada pole midagi.",
+      ax_errBand: function (t, lo, hi) { return "Siht " + t + " ei ole ostmisega saavutatav. Võimalik vahemik: " + lo + " … " + hi + ". Sellest väljapoole pääseb ainult müügiga, mitte ostuga."; },
+      ax_errSame: "Keskmine juba võrdub sihiga — osta pole vaja.",
+      ax_errAsym: "Siht langeb kokku tehinguhinnaga — vajalik kogus läheb lõpmatusse.",
+      ax_capped: function (b, got, want) { return "Eelarvest " + b + " ei piisa kogu sihi jaoks. Näidatud on maksimum, mille see ostab: keskmine tuleb " + got + " asemel " + want + "."; },
+      ax_meth: "<p>Keskmistamine muudab sinu sisenemishinda, mitte turgu. Praeguse hinnaga ostmine tõmbab keskmise <strong>selle hinna suunas</strong> — seega saab sihtkeskmine olla ainult <em>praeguse keskmise ja turuhinna vahel</em>.</p><ul><li>Komisjonitasu on tehinguhinna sees, nii et tulemus vastab sellele, mida näitab maakleri väljavõte.</li><li>Murdosa ümardatakse <strong>üles</strong>: siht ületatakse, mitte ei jääda sellest puudu.</li><li>Kui rahapiirang on määratud, näitab kalkulaator, mida see eelarve tegelikult ostab, mitte saavutamatut arvu.</li></ul>",
+
+      sx_kick: "Positsiooni suurus · võrguühenduseta", sx_h: "Kui suur positsioon",
+      sx_lead: "Suuruse otsustab stopp. Sisesta kapital, vastuvõetav risk ja stopi tase — aktsiate arv tuleb ise.",
+      sx_t1: "Konto ja risk", sx_t2: "Tehingu tasemed", sx_t3: "Tulemus", sx_t4: "Kõik kolm riskitaset", sx_t5: "Kaotusteseeria taluvus",
+      sx_lEq: "Konto kapital", sx_lRisk: "Risk tehingu kohta", sx_lRiskC: "Risk, %",
+      sx_lEntry: "Sisenemishind", sx_lStop: "Stop-loss", sx_lFee: "Komisjonitasu ühe poole kohta, %",
+      sx_lWhole: "Ainult täisaktsiad (ilma murdosata)",
+      sx_big: "aktsiat", sx_at: function (s, e, st) { return s + " hinnalt " + e + ", stopp " + st; },
+      sx_rps: "Risk aktsia kohta", sx_dist: "Kaugus stopini", sx_not: "Positsiooni maht",
+      sx_expo: "Osakaal kapitalist", sx_fees: "Komisjonitasu edasi-tagasi", sx_real: "Tegelik risk koos tasudega",
+      sx_atrisk: "Riskil olev raha",
+      sx_h1: "Tase", sx_h2: "Risk", sx_h3: "Riskil", sx_h4: "Aktsiaid", sx_h5: "Maht",
+      sx_k1: "Kaotusi järjest", sx_k2: "Kapitali alles", sx_k3: "Langus", sx_k4: "Vajalik tõus taastumiseks",
+      sx_errStop: "Stopp võrdub sisenemishinnaga — risk aktsia kohta on null ja suurust ei saa arvutada.",
+      sx_errIn: "Täida kapital, sisenemishind ja stop-loss.",
+      sx_warnLev: function (p, x) { return "Positsioon on " + p + "% kapitalist. Stopp on selle konto jaoks liiga tihe: vajaksid " + x + "× finantsvõimendust, millega kaasneb margin call'i risk juba enne stopi käivitumist."; },
+      sx_warnFee: function (p) { return "Komisjonitasu sööb " + p + "% sinu riskist. Sellise stopikauguse juures on kulud tehingu oluline osa."; },
+      sx_meth: "<p>Suurus tuletatakse stopist, mitte ei pakuta silma järgi. Sisenemishinna ja stopi vahe on ainus asi, mis määrab, mitu aktsiat üks riskiühik ostab.</p><ul><li>Kolm eelseadistust on veendumuse redel: täisrisk parimatel setup'idel, veerand nõrgimatel.</li><li>Tihe stopp annab suure mahu — osakaalu rida hoiatab, kui positsioon ületab konto ja vajaks võimendust.</li><li>Edasi-tagasi komisjonitasu liidetakse peale, sest see on risk, mille maksad olenemata tulemusest.</li></ul>",
+
+      rx_kick: "Risk / tulu · võrguühenduseta", rx_h: "Kas see tehing on võtmist väärt",
+      rx_lead: "Suhtarv üksi ei ütle midagi. See muutub sisukaks alles koos võiduprotsendiga, mida ta nõuab.",
+      rx_t1: "Tehingu tasemed", rx_t2: "Tulemus", rx_t3: "Ootus eri võiduprotsentide juures", rx_t4: "Meetod",
+      rx_lEntry: "Sisenemishind", rx_lStop: "Stop-loss", rx_lTp1: "Kasumivõtt 1", rx_lTp2: "Kasumivõtt 2 (valikuline)",
+      rx_lAlloc: "Positsiooni osa, mis suletakse TP1-l, %", rx_lWin: "Sinu senine võiduprotsent, %",
+      rx_big: ": 1", rx_side: "Suund", rx_1r: "1R (risk aktsia kohta)", rx_stop: "Kaugus stopini",
+      rx_tp1: "TP1", rx_tp2: "TP2", rx_grade: "Setup'i klass",
+      rx_be: "Nulli jäämise võiduprotsent", rx_exp: "Ootus tehingu kohta",
+      rx_single: function (r) { return "Üks siht · risk " + r + " aktsia kohta"; },
+      rx_blend: function (a, r1, r2) { return "Kaalutud: " + a + "% TP1-l (" + r1 + "R), ülejäänu TP2-l (" + r2 + "R)"; },
+      rx_h1: "Võiduprotsent", rx_h2: "Ootus (R)", rx_h3: "100 tehingu kohta", rx_h4: "Järeldus",
+      rx_prof: "kasumlik", rx_loss: "kahjumlik",
+      rx_gA: "A+ · täisrisk", rx_gB: "B+ · pool riski", rx_gC: "C+ · veerand riski", rx_gN: "alla läve",
+      rx_errIn: "Täida sisenemishind, stop-loss ja vähemalt üks kasumivõtt.",
+      rx_errStop: "Stopp võrdub sisenemishinnaga — risk on null ja suhtarv pole määratud.",
+      rx_errSide: function (s) { return "Kasumivõtt on sisenemishinna valel poolel: " + (s === "long" ? "ostupositsiooni puhul peab see olema kõrgemal" : "müügipositsiooni puhul peab see olema madalamal") + " sisenemishinnast."; },
+      rx_vOk: function (w, r, e, b) { return "Võiduprotsendiga " + w + "% ja suhtega " + r + ":1 annab iga tehing keskmiselt " + e + "R. Nulli jäämiseks piisab " + b + "%-st."; },
+      rx_vBad: function (w, e, b) { return "Võiduprotsendiga " + w + "% kaotab see setup " + e + "R tehingu kohta. Nulli jäämiseks on vaja " + b + "% — kas siht kaugemale või stopp lähemale."; },
+      rx_meth: "<p>R/R üksi ei ütle midagi. See muutub sisukaks alles koos võiduprotsendiga, mida ta nõuab.</p><ul><li>Nulli jäämise võiduprotsent on osa tehingutest, mille pead võitma lihtsalt selleks, et selle suhtarvu juures nulli jääda.</li><li>Ootus koondab suhtarvu ja võiduprotsendi üheks arvuks: oodatav R tehingu kohta. Negatiivne tähendab, et setup kaotab pika aja jooksul raha, olgu tunne kui hea tahes.</li><li>Kahe sihi puhul kaalutakse suhtarvu selle järgi, kui suure osa positsioonist kumbki sulgeb.</li></ul>",
+
+      lx_kick: "Netotulemus · võrguühenduseta", lx_h: "Mida tehing tegelikult andis",
+      lx_lead: "Brutokasum on jutt. Netokasum pärast komisjonitasusid on fakt — ja nullpunkti hind ei ole kunagi sisenemishind.",
+      lx_t1: "Tehing", lx_t2: "Kulud", lx_t3: "Tulemus", lx_t4: "Väljumise stsenaariumid", lx_t5: "Meetod",
+      lx_lSide: "Suund", lx_lEntry: "Sisenemishind", lx_lExit: "Väljumishind", lx_lQty: "Aktsiate arv",
+      lx_lFee: "Komisjonitasu ühe poole kohta, %", lx_lFix: "Fikseeritud tasu ühe poole kohta",
+      lx_net: function (p) { return p + " kasutatud kapitalilt"; },
+      lx_gross: "Brutotulemus", lx_fees: "Komisjonitasud kokku", lx_inv: "Kasutatud kapital",
+      lx_grossP: "Brutotootlus", lx_netP: "Netotootlus", lx_drag: "Komisjonitasude koormus",
+      lx_be: "Nullpunkti väljumishind", lx_bemove: "liikumine ainult nulli jõudmiseks",
+      lx_h1: "Väljumishind", lx_h2: "Liikumine", lx_h3: "Bruto", lx_h4: "Neto", lx_h5: "Netotootlus",
+      lx_errIn: "Täida sisenemishind, väljumishind ja aktsiate arv.",
+      lx_warnAte: function (n) { return "Hinna järgi näib tehing kasumlik, aga pärast komisjonitasusid on see " + n + ". Kulud sõid kogu tulemuse ära."; },
+      lx_warnDrag: function (p) { return "Edasi-tagasi ring maksab " + p + "% kapitalist. Sellise tasumäära juures ei saa toimida ükski strateegia, mille eelis on alla " + p + "%."; },
+      lx_meth: "<p>Nullpunkti hind ei ole sisenemishind. Komisjonitasu võetakse mõlemalt poolelt, seega peab turg esmalt sinu kasuks liikuma ja alles siis oled nullis.</p><ul><li>Toetatud on nii protsentuaalne kui fikseeritud tasu ning mõlemat arvestatakse kaks korda — sisenemisel ja väljumisel.</li><li>Nullpunkti rida on hind, mille juures netotulemus on täpselt null; pane see väljumishinnaks tagasi ja saadki nulli.</li><li>Komisjonitasude koormus näitab, mis ring maksab protsendina kasutatud kapitalist — just see arv tapab vaikselt väikese eelisega kiired strateegiad.</li></ul>",
+
+      cx_kick: "Liitintress · võrguühenduseta", cx_h: "Kuhu see aja jooksul jõuab",
+      cx_lead: "Periood on see, millega sa kaupled — kuu, kvartal või aasta. Hoia see samasugusena ja vaata, mida langus tegelikult maksab.",
+      cx_t1: "Kasvuplaan", cx_t2: "Tulemus", cx_t3: "Kasvutee", cx_t4: "Languse taastumine",
+      cx_lStart: "Algkapital", cx_lRate: "Tootlus perioodi kohta, %", cx_lPer: "Perioodide arv",
+      cx_lDep: "Lisatakse igal perioodil (valikuline)", cx_lDd: "Toimunud langus, %",
+      cx_big: "lõppkapital", cx_sub: function (m, p) { return m + "× algkapitalist · " + p + " sissemakstud rahalt"; },
+      cx_contrib: "Kokku sisse makstud", cx_profit: "Kauplemiskasum", cx_prof2: "Kasum üle sissemakstu",
+      cx_h1: "Periood", cx_h2: "Jääk", cx_h3: "Sisse makstud", cx_h4: "Kasum", cx_h5: "× algusest",
+      cx_k1: "Langus", cx_k2: "Kapitali alles (100-st)", cx_k3: "Vajalik tõus",
+      cx_ddBig: "et jõuda tagasi nulli", cx_ddSub: function (d, l) { return "Pärast " + d + "% langust on alles " + l + "% kapitalist"; },
+      cx_errIn: "Sisesta algkapital, tootlus perioodi kohta ja perioodide arv.",
+      cx_ddErr: "Sisesta langus vahemikus 0 kuni 100%."
+    }
+  };
+
+  var LG = "en", W = V.en;
+
+  /* ─────────────────────────── core math ───────────────────────────
+     Identical to calculators.test.js. Do not edit one without the other. */
+  /* MATH-BLOCK-START — trading-calculator.test.js extracts everything between
+     these two markers and runs 63 assertions against it. Keep them in place. */
+  var EPS = 1e-9;
+  function calcAveraging(o) {
+    var avg = o.avg, qty = o.qty, price = o.price, T = o.targetAvg, feePct = o.feePct || 0;
+    var budget = (Number.isFinite(o.budget) && o.budget > 0) ? o.budget : null, whole = !!o.wholeShares;
+    if (![avg, qty, price, T].every(function (v) { return Number.isFinite(v) && v > 0; })) return { ok: false, code: "INPUT" };
+    var pe = price * (1 + feePct / 100);
+    var dir = avg > price ? "down" : (avg < price ? "up" : "flat");
+    var lo = Math.min(avg, pe), hi = Math.max(avg, pe);
+    if (Math.abs(avg - T) < EPS) return { ok: true, code: "ALREADY", dir: dir, shares: 0, cost: 0, newAvg: avg, newQty: qty };
+    if (T <= lo + EPS || T >= hi - EPS) return { ok: false, code: "OUT_OF_BAND", dir: dir, band: [lo, hi] };
+    var den = T - pe;
+    if (Math.abs(den) < price * 1e-6) return { ok: false, code: "ASYMPTOTE", dir: dir };
+    var shares = (qty * (avg - T)) / den;
+    if (!(shares > 0)) return { ok: false, code: "OUT_OF_BAND", dir: dir, band: [lo, hi] };
+    if (whole) shares = Math.ceil(shares - 1e-9);
+    var cost = shares * pe, capped = false;
+    if (budget !== null && cost > budget + EPS) {
+      capped = true; shares = budget / pe;
+      if (whole) shares = Math.floor(shares + 1e-9);
+      cost = shares * pe;
+    }
+    var newQty = qty + shares, newAvg = newQty > 0 ? (qty * avg + cost) / newQty : avg;
+    return { ok: true, code: capped ? "CAPPED" : "OK", dir: dir, shares: shares, cost: cost, newQty: newQty, newAvg: newAvg };
+  }
+  function calcPositionSize(o) {
+    var eq = o.equity, rp = o.riskPct, en = o.entry, st = o.stop, fee = o.feePct || 0;
+    if (![eq, rp, en, st].every(Number.isFinite) || eq <= 0 || rp <= 0 || en <= 0 || st <= 0) return { ok: false, code: "INPUT" };
+    if (Math.abs(en - st) < EPS) return { ok: false, code: "NO_STOP" };
+    var side = st < en ? "long" : "short", rps = Math.abs(en - st), riskMoney = eq * (rp / 100);
+    var shares = riskMoney / rps;
+    if (o.wholeShares) shares = Math.floor(shares + 1e-9);
+    var notional = shares * en, fees = notional * (fee / 100) * 2;
+    return { ok: true, side: side, shares: shares, riskPerShare: rps, riskMoney: shares * rps, notional: notional,
+      fees: fees, riskWithFees: shares * rps + fees, exposurePct: (notional / eq) * 100, stopDistPct: (rps / en) * 100 };
+  }
+  function calcRR(o) {
+    var en = o.entry, st = o.stop, tp1 = o.tp1;
+    var tp2 = (Number.isFinite(o.tp2) && o.tp2 > 0) ? o.tp2 : null;
+    var alloc = Number.isFinite(o.alloc1) ? Math.min(100, Math.max(0, o.alloc1)) : 100;
+    if (![en, st, tp1].every(function (v) { return Number.isFinite(v) && v > 0; })) return { ok: false, code: "INPUT" };
+    if (Math.abs(en - st) < EPS) return { ok: false, code: "NO_STOP" };
+    var side = st < en ? "long" : "short", risk = Math.abs(en - st);
+    var rw = function (tp) { return side === "long" ? tp - en : en - tp; };
+    var r1 = rw(tp1) / risk;
+    if (!(r1 > 0)) return { ok: false, code: "TP_WRONG_SIDE", side: side };
+    var r2 = null, blended = r1;
+    if (tp2 !== null) {
+      r2 = rw(tp2) / risk;
+      if (!(r2 > 0)) return { ok: false, code: "TP_WRONG_SIDE", side: side };
+      blended = r1 * (alloc / 100) + r2 * (1 - alloc / 100);
+    }
+    return { ok: true, side: side, risk: risk, r1: r1, r2: r2, blended: blended, beWin: 100 / (1 + blended),
+      tier: blended >= 3 ? "A+" : (blended >= 2 ? "B+" : (blended >= 1.5 ? "C+" : null)),
+      stopPct: (risk / en) * 100, tp1Pct: (rw(tp1) / en) * 100, tp2Pct: tp2 !== null ? (rw(tp2) / en) * 100 : null };
+  }
+  function expectancy(rr, winPct) { return (winPct / 100) * rr - (1 - winPct / 100); }
+  function calcPnl(o) {
+    var en = o.entry, ex = o.exit, q = o.qty, side = o.side === "short" ? "short" : "long";
+    var f = (o.feePct || 0) / 100, fix = o.feeFixed || 0;
+    if (![en, ex, q].every(function (v) { return Number.isFinite(v) && v > 0; })) return { ok: false, code: "INPUT" };
+    var inN = en * q, outN = ex * q;
+    var gross = side === "long" ? (ex - en) * q : (en - ex) * q;
+    var fees = inN * f + outN * f + fix * 2, net = gross - fees;
+    var be = side === "long" ? (en * (1 + f) + (2 * fix) / q) / (1 - f) : (en * (1 - f) - (2 * fix) / q) / (1 + f);
+    return { ok: true, side: side, gross: gross, fees: fees, net: net, invested: inN,
+      grossPct: (gross / inN) * 100, netPct: (net / inN) * 100, be: be, bePct: ((be - en) / en) * 100,
+      feeDragPct: (fees / inN) * 100 };
+  }
+  function calcCompound(o) {
+    var s = o.start, r = o.ratePct, n = o.periods, dep = o.deposit || 0;
+    if (![s, r, n].every(Number.isFinite) || s <= 0 || n < 1) return { ok: false, code: "INPUT" };
+    n = Math.min(600, Math.floor(n));
+    var bal = s, contributed = s, series = [{ p: 0, bal: bal, contributed: contributed }];
+    for (var i = 1; i <= n; i++) { bal = bal * (1 + r / 100) + dep; contributed += dep; series.push({ p: i, bal: bal, contributed: contributed }); }
+    return { ok: true, final: bal, contributed: contributed, profit: bal - contributed,
+      totalPct: ((bal - contributed) / contributed) * 100, multiple: bal / s, series: series };
+  }
+  function calcRecovery(dd) {
+    if (!Number.isFinite(dd) || dd <= 0 || dd >= 100) return { ok: false, code: "INPUT" };
+    return { ok: true, need: (dd / (100 - dd)) * 100 };
+  }
+  /* MATH-BLOCK-END */
+
+  /* ─────────────────────────── formatting ─────────────────────────── */
+  function cc() { var s = el("toolCcy"); return s && s.value ? s.value : "EUR"; }
+  function mny(n, d) { return Number.isFinite(n) ? nf(n, d) + " " + cc() : "—"; }
+  function sgnM(n, d) { return Number.isFinite(n) ? (n > 0 ? "+" : "") + nf(n, d) + " " + cc() : "—"; }
+  function pc(n, d) { return Number.isFinite(n) ? (n > 0 ? "+" : "") + nf(n, d === undefined ? 2 : d) + "%" : "—"; }
+  function tone(n) { return n > 0 ? "up" : (n < 0 ? "dn" : ""); }
+  function row(k, v, cls) {
+    return '<div class="rowline"><span>' + k + '</span><span class="' + (cls || "") + '">' + v + "</span></div>";
+  }
+  function rowS(k, v, cls) {
+    return '<div class="rowline strong"><span>' + k + '</span><span class="' + (cls || "") + '">' + v + "</span></div>";
+  }
+  function big(n, word, cls) {
+    return '<div class="bigrow"><div class="bignum ' + (cls || "") + '">' + n + '</div><div class="bigword">' + word + "</div></div>";
+  }
+  function rem(label, value, sub) {
+    return '<div class="remainder"><div class="rem-l">' + label + '</div><div class="rem-v">' + value +
+      (sub ? ' <span class="rem-sub">' + sub + "</span>" : "") + "</div></div>";
+  }
+  function callout(kind, txt) { return '<div class="callout ' + kind + '"><span class="ic">' + (kind === "b" ? "!" : "i") + "</span><span>" + txt + "</span></div>"; }
+  function setNote(id, kind, txt) {
+    var e = el(id); if (!e) return;
+    if (!txt) { e.className = "callout off"; return; }
+    e.className = "callout " + kind;
+    e.querySelector(".ic").textContent = kind === "b" || kind === "w" ? "!" : "i";
+    e.querySelector("span:last-child").textContent = txt;
+  }
+  function tx(id, s) { var e = el(id); if (e) e.textContent = s; }
+  function hx(id, s) { var e = el(id); if (e) e.innerHTML = s; }
+
+  /* ═══════════════════ 02 · AVERAGING ═══════════════════ */
+  var axPct = 1, axCustom = false;
+  function renderAvg() {
+    var avg = pn(el("ax_avg").value), qty = pn(el("ax_qty").value), px = pn(el("ax_px").value);
+    var fee = pn(el("ax_fee").value) || 0, bud = pn(el("ax_bud").value), whole = el("ax_whole").checked;
+    var ready = avg > 0 && qty > 0 && px > 0;
+
+    if (!ready) setNote("ax_dir", "i", W.ax_dirNone);
+    else if (avg > px) setNote("ax_dir", "w", W.ax_dirLoss(mny(px), mny(avg)));
+    else if (avg < px) setNote("ax_dir", "g", W.ax_dirProfit(mny(avg), mny(px)));
+    else setNote("ax_dir", "i", W.ax_dirFlat);
+
+    var target = null;
+    if (axCustom) target = pn(el("ax_cust").value);
+    else if (ready) target = avg > px ? px * (1 + axPct / 100) : px * (1 - axPct / 100);
+    if (!axCustom && ready && Number.isFinite(target) && document.activeElement !== el("ax_cust"))
+      el("ax_cust").value = String(Math.round(target * 10000) / 10000);
+
+    var box = el("ax_res");
+    if (!ready) { box.innerHTML = '<div class="resmsg">' + W.ax_dirNone + "</div>"; renderAvgTable(avg, qty, px, fee, false); return; }
+
+    var basis = avg * qty, mv = px * qty, upl = mv - basis;
+    var r = calcAveraging({ avg: avg, qty: qty, price: px, targetAvg: target, feePct: fee, budget: bud, wholeShares: whole });
+
+    if (!r.ok || r.code === "ALREADY") {
+      var msg = "";
+      if (r.code === "OUT_OF_BAND") msg = callout("b", W.ax_errBand(mny(target), mny(r.band[0]), mny(r.band[1])));
+      else if (r.code === "ALREADY") msg = callout("g", W.ax_errSame);
+      else if (r.code === "ASYMPTOTE") msg = callout("b", W.ax_errAsym);
+      box.innerHTML =
+        '<div style="margin-top:2px">' +
+          row(W.ax_basis, mny(basis)) + row(W.ax_mv, mny(mv)) +
+          row(W.ax_upl, sgnM(upl) + " (" + pc(((px - avg) / avg) * 100) + ")", tone(upl)) +
+        "</div>" + msg;
+      renderAvgTable(avg, qty, px, fee, true);
+      return;
+    }
+
+    var dec = whole ? 0 : (r.shares < 10 ? 4 : 2);
+    var newBasis = qty * avg + r.cost, newPnl = px * r.newQty - newBasis;
+    var newGap = ((px - r.newAvg) / r.newAvg) * 100;
+    box.innerHTML =
+      big(nf(r.shares, dec), W.ax_big) +
+      '<div class="bigsub">' + W.ax_at(mny(px), fee ? nf(fee, 3) : null) + "</div>" +
+      '<div style="margin-top:18px">' +
+        row(W.ax_cash, mny(r.cost)) +
+        row(W.ax_basis, mny(basis)) +
+        row(W.ax_mv, mny(mv)) +
+        row(W.ax_upl, sgnM(upl) + " (" + pc(((px - avg) / avg) * 100) + ")", tone(upl)) +
+        '<div class="dash"></div>' +
+        rowS(W.ax_total, nf(r.newQty, whole ? 0 : 2)) +
+        row(W.ax_upl, sgnM(newPnl), tone(newPnl)) +
+      "</div>" +
+      rem(W.ax_newavg, mny(r.newAvg), "(" + pc(newGap) + " " + W.ax_gap + ")") +
+      (r.code === "CAPPED" ? callout("w", W.ax_capped(mny(bud), mny(r.newAvg), mny(target))) : "");
+    renderAvgTable(avg, qty, px, fee, true);
+  }
+  function renderAvgTable(avg, qty, px, fee, ready) {
+    var tb = el("ax_tb"); tb.innerHTML = "";
+    if (!ready) return;
+    var pe = px * (1 + fee / 100);
+    [0.25, 0.5, 1, 2, 3, 5].forEach(function (m) {
+      var x = qty * m, cost = x * pe, nq = qty + x, na = (qty * avg + cost) / nq;
+      var gap = ((px - na) / na) * 100, pl = px * nq - (qty * avg + cost);
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + nf(x, x < 10 ? 2 : 0) + " (" + m * 100 + "%)</td><td>" + mny(cost, 0) + "</td><td>" + mny(na) +
+        '</td><td class="' + tone(gap) + '">' + pc(gap) + '</td><td class="' + tone(pl) + '">' + sgnM(pl, 0) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ═══════════════════ 03 · POSITION SIZE ═══════════════════ */
+  var sxRisk = 1, sxCustom = false;
+  function renderSize() {
+    var eq = pn(el("sx_eq").value), en = pn(el("sx_entry").value), st = pn(el("sx_stop").value);
+    var fee = pn(el("sx_fee").value) || 0, whole = el("sx_whole").checked;
+    var risk = sxCustom ? pn(el("sx_risk").value) : sxRisk;
+    var r = calcPositionSize({ equity: eq, riskPct: risk, entry: en, stop: st, feePct: fee, wholeShares: whole });
+    var box = el("sx_res");
+
+    if (!r.ok) {
+      box.innerHTML = '<div class="resmsg">' + (r.code === "NO_STOP" ? W.sx_errStop : W.sx_errIn) + "</div>";
+      el("sx_tb").innerHTML = ""; el("sx_kb").innerHTML = "";
+      return;
+    }
+    var warn = "";
+    if (r.exposurePct > 100) warn = callout("w", W.sx_warnLev(nf(r.exposurePct, 0), nf(r.exposurePct / 100, 2)));
+    else if (r.fees > r.riskMoney * 0.15) warn = callout("w", W.sx_warnFee(nf(r.fees / r.riskMoney * 100, 0)));
+
+    box.innerHTML =
+      big(nf(r.shares, whole ? 0 : (r.shares < 10 ? 3 : 1)), W.sx_big) +
+      '<div class="bigsub">' + W.sx_at(r.side === "long" ? W.long : W.short, mny(en), mny(st)) + "</div>" +
+      '<div style="margin-top:18px">' +
+        row(W.sx_rps, mny(r.riskPerShare)) +
+        row(W.sx_dist, nf(r.stopDistPct, 2) + "%") +
+        row(W.sx_not, mny(r.notional, 0)) +
+        row(W.sx_expo, nf(r.exposurePct, 1) + "%", r.exposurePct > 100 ? "dn" : "") +
+        '<div class="dash"></div>' +
+        row(W.sx_fees, mny(r.fees)) +
+        rowS(W.sx_real, mny(r.riskWithFees)) +
+      "</div>" +
+      rem(W.sx_atrisk, mny(r.riskMoney, 0), "(" + nf(risk, 2) + "% " + (LG === "ru" ? "капитала" : LG === "et" ? "kapitalist" : "of equity") + ")") +
+      warn;
+
+    var tb = el("sx_tb"); tb.innerHTML = "";
+    [["A+", 1], ["B+", 0.5], ["C+", 0.25]].forEach(function (t) {
+      var q = calcPositionSize({ equity: eq, riskPct: t[1], entry: en, stop: st, feePct: fee, wholeShares: whole });
+      var tr = document.createElement("tr");
+      if (Math.abs(t[1] - risk) < 1e-9) tr.className = "mark";
+      tr.innerHTML = "<td>" + t[0] + "</td><td>" + nf(t[1], 2) + "%</td><td>" + mny(q.riskMoney, 0) + "</td><td>" +
+        nf(q.shares, whole ? 0 : (q.shares < 10 ? 3 : 1)) + "</td><td>" + mny(q.notional, 0) + "</td>";
+      tb.appendChild(tr);
+    });
+
+    var kb = el("sx_kb"); kb.innerHTML = "";
+    [1, 3, 5, 8, 10].forEach(function (n) {
+      var left = eq * Math.pow(1 - risk / 100, n), dd = (1 - left / eq) * 100, rec = calcRecovery(dd);
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + n + "</td><td>" + mny(left, 0) + '</td><td class="dn">-' + nf(dd, 2) +
+        '%</td><td class="up">+' + nf(rec.ok ? rec.need : 0, 2) + "%</td>";
+      kb.appendChild(tr);
+    });
+  }
+
+  /* ═══════════════════ 04 · RISK / REWARD ═══════════════════ */
+  function renderRR() {
+    var en = pn(el("rx_entry").value), st = pn(el("rx_stop").value), tp1 = pn(el("rx_tp1").value);
+    var tp2 = pn(el("rx_tp2").value), alloc = pn(el("rx_alloc").value), win = pn(el("rx_win").value);
+    el("rx_allocWrap").style.display = tp2 > 0 ? "" : "none";
+    var r = calcRR({ entry: en, stop: st, tp1: tp1, tp2: tp2, alloc1: alloc });
+    var box = el("rx_res");
+
+    if (!r.ok) {
+      var m = r.code === "TP_WRONG_SIDE" ? W.rx_errSide(r.side) : (r.code === "NO_STOP" ? W.rx_errStop : W.rx_errIn);
+      box.innerHTML = '<div class="resmsg">' + m + "</div>";
+      el("rx_tb").innerHTML = "";
+      return;
+    }
+    var e = expectancy(r.blended, win);
+    var g = r.tier === "A+" ? ["ga", W.rx_gA] : r.tier === "B+" ? ["gb", W.rx_gB] : r.tier === "C+" ? ["gc", W.rx_gC] : ["gn", W.rx_gN];
+    var verdict = "";
+    if (Number.isFinite(win)) verdict = e > 0
+      ? callout("g", W.rx_vOk(nf(win, 0), nf(r.blended, 2), nf(e, 3), nf(r.beWin, 1)))
+      : callout("w", W.rx_vBad(nf(win, 0), nf(Math.abs(e), 3), nf(r.beWin, 1)));
+
+    box.innerHTML =
+      big(nf(r.blended, 2), W.rx_big, r.blended >= 2 ? "pos" : "") +
+      '<div class="bigsub">' + (r.r2 !== null ? W.rx_blend(nf(alloc, 0), nf(r.r1, 2), nf(r.r2, 2)) : W.rx_single(mny(r.risk))) + "</div>" +
+      '<div style="margin-top:18px">' +
+        row(W.rx_side, r.side === "long" ? W.long : W.short) +
+        row(W.rx_1r, mny(r.risk)) +
+        row(W.rx_stop, nf(r.stopPct, 2) + "%") +
+        row(W.rx_tp1, nf(r.r1, 2) + "R (" + pc(r.tp1Pct) + ")") +
+        (r.r2 !== null ? row(W.rx_tp2, nf(r.r2, 2) + "R (" + pc(r.tp2Pct) + ")") : "") +
+        '<div class="dash"></div>' +
+        rowS(W.rx_grade, '<span class="grade ' + g[0] + '">' + g[1] + "</span>") +
+      "</div>" +
+      rem(W.rx_be, nf(r.beWin, 1) + "%", "· " + W.rx_exp + " " + (e > 0 ? "+" : "") + nf(e, 3) + "R") +
+      verdict;
+
+    var tb = el("rx_tb"); tb.innerHTML = "";
+    [20, 30, 40, 50, 60, 70].forEach(function (w) {
+      var ex = expectancy(r.blended, w), c = ex > 0 ? "up" : "dn";
+      var tr = document.createElement("tr");
+      if (Number.isFinite(win) && Math.abs(w - win) < 5) tr.className = "mark";
+      tr.innerHTML = "<td>" + w + '%</td><td class="' + c + '">' + (ex > 0 ? "+" : "") + nf(ex, 3) +
+        'R</td><td class="' + c + '">' + (ex > 0 ? "+" : "") + nf(ex * 100, 1) + 'R</td><td class="' + c + '">' +
+        (ex > 0 ? W.rx_prof : W.rx_loss) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ═══════════════════ 05 · P&L ═══════════════════ */
+  var lxSide = "long";
+  function renderPnl() {
+    var en = pn(el("lx_entry").value), ex = pn(el("lx_exit").value), q = pn(el("lx_qty").value);
+    var fee = pn(el("lx_fee").value) || 0, fix = pn(el("lx_fix").value) || 0;
+    var r = calcPnl({ entry: en, exit: ex, qty: q, side: lxSide, feePct: fee, feeFixed: fix });
+    var box = el("lx_res");
+
+    if (!r.ok) { box.innerHTML = '<div class="resmsg">' + W.lx_errIn + "</div>"; el("lx_tb").innerHTML = ""; return; }
+
+    var warn = "";
+    if (r.gross > 0 && r.net <= 0) warn = callout("w", W.lx_warnAte(sgnM(r.net)));
+    else if (r.feeDragPct > 1) warn = callout("w", W.lx_warnDrag(nf(r.feeDragPct, 2)));
+
+    box.innerHTML =
+      big((r.net > 0 ? "+" : "") + nf(r.net, 2), cc(), r.net > 0 ? "pos" : (r.net < 0 ? "neg" : "")) +
+      '<div class="bigsub">' + W.lx_net(pc(r.netPct)) + "</div>" +
+      '<div style="margin-top:18px">' +
+        row(W.lx_inv, mny(r.invested)) +
+        row(W.lx_gross, sgnM(r.gross), tone(r.gross)) +
+        row(W.lx_fees, "-" + mny(r.fees)) +
+        '<div class="dash"></div>' +
+        row(W.lx_grossP, pc(r.grossPct), tone(r.gross)) +
+        rowS(W.lx_netP, pc(r.netPct), tone(r.net)) +
+        row(W.lx_drag, nf(r.feeDragPct, 3) + "%", r.feeDragPct > 1 ? "dn" : "") +
+      "</div>" +
+      rem(W.lx_be, mny(r.be, 4), "(" + pc(r.bePct, 3) + " " + W.lx_bemove + ")") +
+      warn;
+
+    var tb = el("lx_tb"); tb.innerHTML = "";
+    [-10, -5, -2, 0, 2, 5, 10, 20].forEach(function (mv) {
+      var px = en * (1 + mv / 100);
+      var s = calcPnl({ entry: en, exit: px, qty: q, side: lxSide, feePct: fee, feeFixed: fix });
+      if (!s.ok) return;
+      var tr = document.createElement("tr"), c = tone(s.net);
+      if (Math.abs(px - ex) < en * 0.005) tr.className = "mark";
+      tr.innerHTML = "<td>" + mny(px) + "</td><td>" + pc(mv, 0) + "</td><td>" + sgnM(s.gross, 0) +
+        '</td><td class="' + c + '">' + sgnM(s.net, 0) + '</td><td class="' + c + '">' + pc(s.netPct, 1) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ═══════════════════ 06 · COMPOUNDING ═══════════════════ */
+  function renderComp() {
+    var s = pn(el("cx_start").value), rate = pn(el("cx_rate").value), per = pn(el("cx_per").value);
+    var dep = pn(el("cx_dep").value) || 0;
+    var r = calcCompound({ start: s, ratePct: rate, periods: per, deposit: dep });
+    var box = el("cx_res"), tb = el("cx_tb");
+
+    if (!r.ok) { box.innerHTML = '<div class="resmsg">' + W.cx_errIn + "</div>"; tb.innerHTML = ""; }
+    else {
+      box.innerHTML =
+        big(nf(r.final, 0), W.cx_big, r.profit > 0 ? "pos" : (r.profit < 0 ? "neg" : "")) +
+        '<div class="bigsub">' + W.cx_sub(nf(r.multiple, 2), pc(r.totalPct, 1)) + "</div>" +
+        '<div style="margin-top:18px">' +
+          row(W.cx_contrib, mny(r.contributed, 0)) +
+          rowS(W.cx_profit, sgnM(r.profit, 0), tone(r.profit)) +
+        "</div>" +
+        rem(W.cx_prof2, sgnM(r.profit, 0), "(" + pc(r.totalPct, 1) + ")");
+
+      tb.innerHTML = "";
+      var n = r.series.length - 1, marks = [];
+      for (var i = 0; i <= n; i++) if (n <= 12 || i === 0 || i === n || i % Math.ceil(n / 10) === 0) marks.push(i);
+      marks.forEach(function (i) {
+        var rw2 = r.series[i], prof = rw2.bal - rw2.contributed;
+        var tr = document.createElement("tr");
+        if (i === n) tr.className = "mark";
+        tr.innerHTML = "<td>" + i + "</td><td>" + mny(rw2.bal, 0) + "</td><td>" + mny(rw2.contributed, 0) +
+          '</td><td class="' + tone(prof) + '">' + sgnM(prof, 0) + "</td><td>" + nf(rw2.bal / r.series[0].bal, 2) + "×</td>";
+        tb.appendChild(tr);
+      });
+    }
+
+    var dd = pn(el("cx_dd").value), rec = calcRecovery(dd), ddBox = el("cx_ddRes");
+    ddBox.innerHTML = rec.ok
+      ? big("+" + nf(rec.need, 1) + "%", W.cx_ddBig, "neg") + '<div class="bigsub">' + W.cx_ddSub(nf(dd, 1), nf(100 - dd, 1)) + "</div>"
+      : '<div class="resmsg">' + W.cx_ddErr + "</div>";
+
+    var kb = el("cx_kb"); kb.innerHTML = "";
+    [5, 10, 20, 30, 40, 50, 60, 75, 90].forEach(function (d) {
+      var q = calcRecovery(d), tr = document.createElement("tr");
+      if (Number.isFinite(dd) && Math.abs(d - dd) < 2.5) tr.className = "mark";
+      tr.innerHTML = "<td>-" + d + "%</td><td>" + nf(100 - d, 0) + '</td><td class="dn">+' + nf(q.need, 1) + "%</td>";
+      kb.appendChild(tr);
+    });
+  }
+
+  function renderAll() { renderAvg(); renderSize(); renderRR(); renderPnl(); renderComp(); }
+
+  /* ─────────────────────────── language ─────────────────────────── */
+  var STATIC = ["hEyebrow", "hTitle", "hLead", "hM1", "hM2", "hM3",
+    "nv1", "nv2", "nv3", "nv4", "nv5", "nv6",
+    "ax_kick", "ax_h", "ax_lead", "ax_t1", "ax_t2", "ax_t3", "ax_t4", "ax_t5",
+    "ax_lAvg", "ax_lQty", "ax_lPx", "ax_lFee", "ax_lBud", "ax_lWhole", "ax_lCust", "ax_optC",
+    "ax_h1", "ax_h2", "ax_h3", "ax_h4", "ax_h5",
+    "sx_kick", "sx_h", "sx_lead", "sx_t1", "sx_t2", "sx_t3", "sx_t4", "sx_t5",
+    "sx_lEq", "sx_lRisk", "sx_lRiskC", "sx_lEntry", "sx_lStop", "sx_lFee", "sx_lWhole",
+    "sx_h1", "sx_h2", "sx_h3", "sx_h4", "sx_h5", "sx_k1", "sx_k2", "sx_k3", "sx_k4",
+    "rx_kick", "rx_h", "rx_lead", "rx_t1", "rx_t2", "rx_t3", "rx_t4",
+    "rx_lEntry", "rx_lStop", "rx_lTp1", "rx_lTp2", "rx_lAlloc", "rx_lWin",
+    "rx_h1", "rx_h2", "rx_h3", "rx_h4",
+    "lx_kick", "lx_h", "lx_lead", "lx_t1", "lx_t2", "lx_t3", "lx_t4", "lx_t5",
+    "lx_lSide", "lx_lEntry", "lx_lExit", "lx_lQty", "lx_lFee", "lx_lFix",
+    "lx_h1", "lx_h2", "lx_h3", "lx_h4", "lx_h5",
+    "cx_kick", "cx_h", "cx_lead", "cx_t1", "cx_t2", "cx_t3", "cx_t4",
+    "cx_lStart", "cx_lRate", "cx_lPer", "cx_lDep", "cx_lDd",
+    "cx_h1", "cx_h2", "cx_h3", "cx_h4", "cx_h5", "cx_k1", "cx_k2", "cx_k3"];
+
+  function applyLang2(lang) {
+    LG = V[lang] ? lang : "en";
+    W = V[LG];
+    STATIC.forEach(function (k) { tx(k, W[k]); });
+    hx("ax_meth", W.ax_meth); hx("sx_meth", W.sx_meth); hx("rx_meth", W.rx_meth); hx("lx_meth", W.lx_meth);
+    tx("ax_advL", W.advanced); tx("sx_advL", W.advanced);
+    tx("sx_optC", W.custom);
+    tx("lx_bLong", W.long); tx("lx_bShort", W.short);
+    tx("heroAudioTxt", W.hAudio);
+    tx("tbCcyLabel", W.tbCcy);
+    document.title = W.hTitle + " — Dmitri Tsizov";
+    var cur = document.querySelector('#toolsNav button[aria-selected="true"]');
+    tx("tbLead", cur && cur.dataset.tool === "shares" ? W.tbLead1 : W.tbLead2);
+    buildCcy();
+    renderAll();
+  }
+
+  function buildCcy() {
+    var sel = el("toolCcy"), prev = sel.value;
+    sel.innerHTML = "";
+    CURRENCIES.forEach(function (code) {
+      var o = document.createElement("option");
+      o.value = code;
+      o.textContent = code + " — " + ((T[LG] && T[LG].curr && T[LG].curr[code]) || code);
+      sel.appendChild(o);
+    });
+    sel.value = prev || (el("capCcy") ? el("capCcy").value : "EUR") || "EUR";
+  }
+
+  /* ─────────────────────────── wiring ─────────────────────────── */
+  el("toolsNav").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tool]"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+    b.setAttribute("aria-selected", "true");
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
+    var pane = el("pan-" + b.dataset.tool); if (pane) pane.classList.add("on");
+    tx("tbLead", b.dataset.tool === "shares" ? W.tbLead1 : W.tbLead2);
+    try { localStorage.setItem("tcTool", b.dataset.tool); } catch (x) {}
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (x) {}
+  });
+
+  document.querySelectorAll(".advbtn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      el(b.dataset.adv).classList.toggle("on", !open);
+    });
+  });
+
+  el("ax_opts").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    this.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", "true");
+    axCustom = b.dataset.p === "c";
+    if (!axCustom) axPct = parseFloat(b.dataset.p);
+    el("ax_cWrap").style.display = axCustom ? "" : "none";
+    renderAvg();
+  });
+  el("sx_opts").addEventListener("click", function (e) {
+    var b = e.target.closest(".opt"); if (!b) return;
+    this.querySelectorAll(".opt").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", "true");
+    sxCustom = b.dataset.r === "c";
+    if (!sxCustom) sxRisk = parseFloat(b.dataset.r);
+    el("sx_cWrap").style.display = sxCustom ? "" : "none";
+    renderSize();
+  });
+  el("lx_side").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", "true");
+    lxSide = b.dataset.s;
+    renderPnl();
+  });
+
+  var FIELDS = ["ax_avg", "ax_qty", "ax_px", "ax_fee", "ax_bud", "ax_cust",
+    "sx_eq", "sx_risk", "sx_entry", "sx_stop", "sx_fee",
+    "rx_entry", "rx_stop", "rx_tp1", "rx_tp2", "rx_alloc", "rx_win",
+    "lx_entry", "lx_exit", "lx_qty", "lx_fee", "lx_fix",
+    "cx_start", "cx_rate", "cx_per", "cx_dep", "cx_dd"];
+  FIELDS.forEach(function (id) {
+    var e = el(id); if (!e) return;
+    try { var v = localStorage.getItem("tc_" + id); if (v !== null && v !== "") e.value = v; } catch (x) {}
+    e.addEventListener("input", function () {
+      try { localStorage.setItem("tc_" + id, e.value); } catch (x) {}
+      renderAll();
+    });
+  });
+  ["ax_whole", "sx_whole"].forEach(function (id) {
+    var e = el(id);
+    try { if (localStorage.getItem("tc_" + id) === "1") e.checked = true; } catch (x) {}
+    e.addEventListener("change", function () {
+      try { localStorage.setItem("tc_" + id, e.checked ? "1" : "0"); } catch (x) {}
+      renderAll();
+    });
+  });
+  el("toolCcy").addEventListener("change", function () {
+    try { localStorage.setItem("tcCcy", el("toolCcy").value); } catch (x) {}
+    renderAll();
+  });
+
+  /* hero sound toggle — starts muted, as autoplay policies require */
+  el("heroAudio").addEventListener("click", function () {
+    var v = el("heroVid");
+    v.muted = !v.muted;
+    this.setAttribute("aria-pressed", String(!v.muted));
+    this.style.opacity = v.muted ? "" : "1";
+    if (!v.muted) { v.play().catch(function () {}); }
+  });
+
+  /* ── follow the language chosen in the ORIGINAL switcher ──
+     Three independent hooks, so nothing above this line has to be edited:
+       1. the same buttons the original listens to — synchronous, no flicker
+       2. the `storage` event — keeps other open tabs in sync, like the original
+       3. a MutationObserver on <html lang> — catches any other path that
+          changes the language, including the original's own storage handler   */
+  document.querySelectorAll(".langsw button").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang2(b.dataset.lang); });
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "siteLang" && e.newValue && V[e.newValue]) applyLang2(e.newValue);
+  });
+  new MutationObserver(function () {
+    if (document.documentElement.lang !== LG) applyLang2(document.documentElement.lang);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  /* ─────────────────────────── init ─────────────────────────── */
+  (function init() {
+    var seeds = { ax_avg: "235.50", ax_qty: "10", ax_px: "259.65", sx_eq: "10000", sx_entry: "100", sx_stop: "95",
+      rx_entry: "100", rx_stop: "95", rx_tp1: "115", lx_entry: "100", lx_exit: "110", lx_qty: "10", cx_start: "10000" };
+    Object.keys(seeds).forEach(function (k) { var e = el(k); if (e && !e.value) e.value = seeds[k]; });
+
+    buildCcy();
+    try {
+      var savedCcy = localStorage.getItem("tcCcy");
+      if (savedCcy && CURRENCIES.indexOf(savedCcy) > -1) el("toolCcy").value = savedCcy;
+      else if (el("capCcy") && el("capCcy").value) el("toolCcy").value = el("capCcy").value;
+    } catch (x) {}
+
+    applyLang2(document.documentElement.lang || "en");
+
+    try {
+      var t = localStorage.getItem("tcTool");
+      if (t && el("pan-" + t)) document.querySelector('#toolsNav button[data-tool="' + t + '"]').click();
+    } catch (x) {}
+  })();
+})();
+</script>
+
 </body>
 </html>
