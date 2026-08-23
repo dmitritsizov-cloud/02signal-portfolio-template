@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dmitri Tsizov">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A6ADB"/><stop offset=".55" stop-color="#6B5BD2"/><stop offset="1" stop-color="#5A4AC0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#g)"/>
+  <path d="M150 118h96c76 0 128 54 128 138s-52 138-128 138h-96zm62 58v160h32c46 0 74-32 74-80s-28-80-74-80z" fill="#FFFFFF"/>
+</svg>
