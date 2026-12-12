@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">DT Signals — Automated Trading Signals — Dmitri Tsizov</title>
+  <meta name="description" content="DT Signals: a self-hosted n8n automation that checks US stocks every trading morning against written trading rules, adds an AI comment and sends a Telegram report. The decision stays human. Live statistics, no tickers." />
+  <link rel="canonical" href="https://www.dmitritsizov.eu/dt-signals.html" />
+  <meta name="author" content="Dmitri Tsizov" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1A1B5C" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dmitri Tsizov — AI Automation" />
+  <meta property="og:title" content="DT Signals — Automated Trading Signals — Dmitri Tsizov" />
+  <meta property="og:description" content="Self-hosted n8n automation: market data, written risk rules, an AI comment and a Telegram report every trading morning. The decision stays human." />
+  <meta property="og:url" content="https://www.dmitritsizov.eu/dt-signals.html" />
+  <meta property="og:image" content="https://www.dmitritsizov.eu/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DT Signals — Automated Trading Signals — Dmitri Tsizov" />
+  <meta name="twitter:image" content="https://www.dmitritsizov.eu/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7P75B79S3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z7P75B79S3');
+  </script>
+
+  <style>
+    :root{
+      --navy:#1A1B5C; --navy-deep:#0F1043; --purple-light:#6B5BD2; --purple-soft:#A89BE8;
+      --purple-pale:#EDE9F8; --bg:#F5F5F5; --white:#FFFFFF; --text:#1A1B5C; --text-body:#2C2D3E;
+      --text-muted:#6B6C7E; --border:#E2E2E8; --gold:#D9A441;
+      --ok:#2BB39A; --no:#C85C6B;
+      --shadow-sm:0 1px 2px rgba(26,27,92,.06); --shadow-md:0 4px 16px rgba(26,27,92,.08);
+      --shadow-lg:0 12px 40px rgba(26,27,92,.12);
+      --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text-body);line-height:1.6;font-size:15px;}
+    a{color:inherit;text-decoration:none;}
+    img{max-width:100%;display:block;}
+    .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+    /* top bar */
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(245,245,245,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+    .topbar-inner{max-width:920px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .back-link{font-size:14px;font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:6px;}
+    .back-link:hover{color:var(--purple-light);}
+    .lang{display:flex;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:3px;}
+    .lang button{border:none;background:transparent;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--text-muted);padding:5px 12px;border-radius:999px;cursor:pointer;transition:.2s;}
+    .lang button.active{background:var(--navy);color:var(--white);}
+
+    /* hero */
+    .hero{background:linear-gradient(135deg,var(--navy) 0%,#2BB39A 100%);color:var(--white);padding:64px 0 56px;}
+    .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#BDF0E4;margin-bottom:14px;}
+    .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.1;margin-bottom:18px;}
+    .hero p{font-size:17px;max-width:680px;opacity:.92;}
+    .live{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 16px;font-size:13.5px;}
+    .dot{width:9px;height:9px;border-radius:50%;background:#7CF0C9;box-shadow:0 0 0 0 rgba(124,240,201,.7);animation:pulse 2s infinite;}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,240,201,.6);}70%{box-shadow:0 0 0 9px rgba(124,240,201,0);}100%{box-shadow:0 0 0 0 rgba(124,240,201,0);}}
+
+    section{padding:52px 0;}
+    .section-tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--purple-light);margin-bottom:10px;}
+    h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4vw,34px);color:var(--navy);margin-bottom:14px;line-height:1.15;}
+    .lead{font-size:16px;color:var(--text-muted);max-width:680px;margin-bottom:30px;}
+
+    /* steps */
+    .steps{list-style:none;counter-reset:s;display:grid;gap:12px;}
+    .steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm);}
+    .steps li::before{content:counter(s);width:46px;height:46px;border-radius:12px;background:var(--purple-pale);color:var(--navy);font-family:var(--serif);font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;}
+    .steps h3{font-size:16px;color:var(--navy);margin-bottom:3px;}
+    .steps p{font-size:14px;}
+    .steps li.human::before{background:var(--gold);color:var(--white);}
+
+    /* split */
+    .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+    .side{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);}
+    .side h3{font-size:16px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .side ul{list-style:none;}
+    .side li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;}
+    .side li:last-child{border-bottom:none;}
+    .side .m{font-weight:700;flex-shrink:0;}
+    .side.auto .m{color:var(--ok);} .side.human .m{color:var(--gold);}
+    .note{font-size:13.5px;color:var(--text-muted);border-left:3px solid var(--purple-soft);padding-left:14px;margin-top:20px;max-width:760px;}
+
+    /* rules */
+    .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+    .rule{background:var(--navy-deep);color:#E8E8F0;border-radius:12px;padding:16px;}
+    .rule b{display:block;font-family:var(--serif);font-size:24px;color:var(--gold);line-height:1.1;margin-bottom:4px;}
+    .rule span{font-size:13.5px;}
+
+    /* stats */
+    .stats-box{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:var(--shadow-md);}
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px;}
+    .tile{background:var(--bg);border-radius:12px;padding:14px;}
+    .tile span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:4px;}
+    .tile b{font-size:22px;color:var(--navy);font-weight:700;}
+    .tile.ok b{color:var(--ok);} .tile.warn b{color:var(--gold);} .tile.no b{color:var(--no);}
+    .hist-h{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-light);font-weight:600;margin-bottom:10px;}
+    .bars{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1px solid var(--border);padding-bottom:4px;}
+    .bar{flex:1;min-width:10px;max-width:38px;background:linear-gradient(180deg,#2BB39A,#1A1B5C);border-radius:6px 6px 0 0;position:relative;}
+    .bar .sig{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--gold);font-weight:700;}
+    .bar-labels{display:flex;gap:6px;margin-top:6px;}
+    .bar-labels span{flex:1;min-width:10px;max-width:38px;font-size:10px;color:var(--text-muted);text-align:center;}
+    .legend{font-size:12.5px;color:var(--text-muted);margin-top:10px;}
+    .muted{color:var(--text-muted);font-size:14px;}
+
+    /* shots */
+    .shots{display:grid;gap:22px;}
+    figure{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+    figure img{width:100%;height:auto;background:#fff;}
+    .tg-wrap{background:#8DB37E;display:flex;justify-content:center;padding:18px 12px;}
+    figure.tg img{width:515px;max-width:100%;height:auto;border-radius:10px;}
+    figcaption{font-size:13.5px;color:var(--text-muted);padding:12px 16px;border-top:1px solid var(--border);}
+
+    /* stack table */
+    table{width:100%;border-collapse:collapse;font-size:14px;background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+    th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;}
+    th{background:var(--purple-pale);color:var(--navy);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;}
+    tr:last-child td{border-bottom:none;}
+    td.cost{white-space:nowrap;font-weight:600;color:var(--ok);}
+    .tbl-wrap{overflow-x:auto;}
+
+    .lim{list-style:none;display:grid;gap:10px;}
+    .lim li{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:14px;}
+
+    .disclaimer{font-size:12.5px;color:var(--text-muted);background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px 22px;line-height:1.65;}
+
+    footer{background:var(--navy);color:rgba(255,255,255,.75);padding:30px 0;font-size:13px;}
+    .foot-inner{max-width:920px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    footer a{color:var(--purple-soft);}
+
+    @media(max-width:560px){.steps li{grid-template-columns:38px 1fr;}.steps li::before{width:38px;height:38px;font-size:20px;}.stats-box{padding:18px;}table{font-size:13px;}th,td{padding:9px 8px;}td.cost{white-space:normal;}}
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html#portfolio">← <span data-i18n="back">Back to portfolio</span></a>
+      <div class="lang">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="et">ET</button>
+        <button data-lang="ru">RU</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="hero_eyebrow">Live project · Automation</div>
+      <h1 data-i18n="hero_h1">DT Signals: an automated assistant for picking trades</h1>
+      <p data-i18n="hero_lead">Every trading morning a small system on my home computer checks US stocks against my written trading rules and sends me a short report in Telegram. It does the routine — data, calculations, rule checks — and leaves the decision to me.</p>
+      <div class="live"><span class="dot"></span><span id="liveText" data-i18n="live_loading">Loading the latest run…</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="section-tag" data-i18n="how_tag">How it works</div>
+      <h2 data-i18n="how_h">Seven steps, in plain words</h2>
+      <p class="lead" data-i18n="how_intro">The whole process is one n8n workflow. Six steps run on their own; the last one is mine.</p>
+      <ol class="steps">
+        <li><div><h3 data-i18n="s1_t">Alarm clock</h3><p data-i18n="s1_d">Monday to Friday at 09:05 (Tallinn time) the workflow starts by itself — before the US market opens.</p></div></li>
+        <li><div><h3 data-i18n="s2_t">Fresh data</h3><p data-i18n="s2_d">Daily prices for every stock on the list and the size of each company come from the Massive market-data API; upcoming earnings dates come from Alpha Vantage.</p></div></li>
+        <li><div><h3 data-i18n="s3_t">Looking for one pattern</h3><p data-i18n="s3_d">The system looks for one specific setup from my method: a long-term uptrend (price above the 200-day average, and the 50-day average above the 200-day one) plus a so-called liquidity sweep — the price dips below the lowest low of the last 20 days and closes back above it the same day.</p></div></li>
+        <li><div><h3 data-i18n="s4_t">Risk math</h3><p data-i18n="s4_d">For every match it calculates the stop (below the day’s low, with a small volatility buffer), the target (the high of the last 60 trading days), the reward-to-risk ratio and the position size under the 1% risk rule and the 5% position cap.</p></div></li>
+        <li><div><h3 data-i18n="s5_t">Grading and rule filters</h3><p data-i18n="s5_d">A top setup (A+) needs a potential reward at least three times the risk and a price in the lower half of its 60-day range; at twice the risk it goes on the watchlist. A setup is blocked if the company is smaller than $2 billion, the share costs under $5, earnings are less than 7 days away, or it would mean adding to a losing position.</p></div></li>
+        <li><div><h3 data-i18n="s6_t">AI comment and report</h3><p data-i18n="s6_d">Claude (Haiku 5.5) writes two or three lines on which conditions matched and what the main risk is. It only sees the numbers the workflow calculated, so it cannot invent prices. Everything is sent to my Telegram.</p></div></li>
+        <li class="human"><div><h3 data-i18n="s7_t">Human decision</h3><p data-i18n="s7_d">I open the chart, check the setup on several timeframes and decide: trade or skip. If I trade, I place the order and the stop at the broker myself.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="split_tag">Automation vs. decision</div>
+      <h2 data-i18n="split_h">What the machine does — and what stays human</h2>
+      <div class="split">
+        <div class="side auto">
+          <h3 data-i18n="auto_h">Automated</h3>
+          <ul>
+            <li><span class="m">✓</span><span data-i18n="auto_1">Collecting prices, company size and earnings dates</span></li>
+            <li><span class="m">✓</span><span data-i18n="auto_2">Calculating averages, volatility and price levels</span></li>
+            <li><span class="m">✓</span><span data-i18n="auto_3">Applying every risk rule — without exceptions or emotions</span></li>
+            <li><span class="m">✓</span><span data-i18n="auto_4">Sizing the position from the 1% risk rule</span></li>
+            <li><span class="m">✓</span><span data-i18n="auto_5">Writing and delivering the report</span></li>
+          </ul>
+        </div>
+        <div class="side human">
+          <h3 data-i18n="human_h">Human</h3>
+          <ul>
+            <li><span class="m">●</span><span data-i18n="human_1">Confirming the setup on the chart, on several timeframes</span></li>
+            <li><span class="m">●</span><span data-i18n="human_2">Deciding whether to trade at all</span></li>
+            <li><span class="m">●</span><span data-i18n="human_3">Placing the order and the stop-loss at the broker</span></li>
+            <li><span class="m">●</span><span data-i18n="human_4">Reviewing every trade in the trading journal</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" data-i18n="split_note">The system never trades on its own. That is a deliberate choice: automation removes routine and stops rule-breaking, while the responsibility for every trade stays with a person.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="rules_tag">Risk rules in code</div>
+      <h2 data-i18n="rules_h">My written rules, enforced automatically</h2>
+      <p class="lead" data-i18n="rules_intro">These rules come from my own trading system. In code they work the same way every day — the system cannot "make an exception just this once".</p>
+      <div class="rules">
+        <div class="rule"><b>1%</b><span data-i18n="r1">maximum risk per trade</span></div>
+        <div class="rule"><b>5%</b><span data-i18n="r2">maximum size of one position</span></div>
+        <div class="rule"><b>3 : 1</b><span data-i18n="r3">minimum reward-to-risk for a top setup</span></div>
+        <div class="rule"><b>$2B</b><span data-i18n="r4">minimum company size; no penny stocks under $5</span></div>
+        <div class="rule"><b>7</b><span data-i18n="r5">days before earnings — no new entries</span></div>
+        <div class="rule"><b>0</b><span data-i18n="r6">averaging down into a losing position</span></div>
+        <div class="rule"><b>15%</b><span data-i18n="r7">sector limit — warning when a sector is already full</span></div>
+        <div class="rule"><b>Stop</b><span data-i18n="r8">defined before the entry, every time</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;" id="stats">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="stats_tag">Live statistics</div>
+      <h2 data-i18n="stats_h">What the system saw on its latest runs</h2>
+      <p class="lead" data-i18n="stats_intro">This block updates automatically after every run. It shows counts only — no company names and no prices.</p>
+      <div class="stats-box">
+        <div class="tiles" id="tiles"><p class="muted" data-i18n="stats_loading">Loading statistics…</p></div>
+        <div class="hist-h" data-i18n="hist_h">Stocks in an uptrend, by run</div>
+        <div class="bars" id="bars"></div>
+        <div class="bar-labels" id="barLabels"></div>
+        <p class="legend" data-i18n="hist_legend">Bar height — how many of the checked stocks were in a long-term uptrend. A gold number above a bar — signals found that day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="shots_tag">Screenshots</div>
+      <h2 data-i18n="shots_h">The system from the inside</h2>
+      <div class="shots">
+        <figure><a href="docs/screenshots/dt-signals-n8n.png" target="_blank" rel="noopener"><img src="docs/screenshots/dt-signals-n8n.png" width="1243" height="458" alt="n8n workflow DT Signals"></a><figcaption data-i18n="shot1">The n8n workflow: schedule → data → analysis → AI comment → Telegram. Every block is one step from the list above.</figcaption></figure>
+        <figure class="tg"><div class="tg-wrap"><img src="docs/screenshots/dt-signals-telegram.jpg" width="515" height="339" alt="Telegram report from DT Signals"></div><figcaption data-i18n="shot2">The morning report in Telegram (amounts blurred). On a quiet day it simply says that no setup meets the rules — that is a valid result too.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="stack_tag">Under the hood</div>
+      <h2 data-i18n="stack_h">Tools and running costs</h2>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th data-i18n="th_tool">Tool</th><th data-i18n="th_role">Role</th><th data-i18n="th_cost">Cost</th></tr>
+          <tr><td>n8n 3.5</td><td data-i18n="t_n8n">Workflow engine, self-hosted in Docker on a home PC</td><td class="cost" data-i18n="free">Free</td></tr>
+          <tr><td>Massive API</td><td data-i18n="t_massive">Daily prices and company size (free plan, 5 requests per minute)</td><td class="cost" data-i18n="free">Free</td></tr>
+          <tr><td>Alpha Vantage</td><td data-i18n="t_av">Earnings calendar</td><td class="cost" data-i18n="free">Free</td></tr>
+          <tr><td>Claude Haiku 5.5</td><td data-i18n="t_claude">Short AI comment on the results</td><td class="cost" data-i18n="t_claude_cost">&lt; $1 / month</td></tr>
+          <tr><td>Telegram Bot API</td><td data-i18n="t_tg">Delivering the report</td><td class="cost" data-i18n="free">Free</td></tr>
+        </table>
+      </div>
+      <p class="note" data-i18n="stack_note">A full run checks the whole list in about nine minutes: the free data plan allows five requests per minute, so the workflow waits politely between them.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="lim_tag">Honest limits</div>
+      <h2 data-i18n="lim_h">What the system cannot do</h2>
+      <ul class="lim">
+        <li data-i18n="lim_1">It looks at daily candles only. Multi-timeframe confirmation is still done by hand.</li>
+        <li data-i18n="lim_2">It is a mechanical approximation of my method — a filter that shortens the list, not a crystal ball.</li>
+        <li data-i18n="lim_3">Free data is end-of-day, so the report describes yesterday's close.</li>
+        <li data-i18n="lim_4">The computer must be on at 09:05 — otherwise that day's run is skipped.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="disclaimer" data-i18n="disc">Educational project. Nothing on this page is investment advice or a recommendation to buy or sell any security; the page deliberately shows statistics only, without company names or prices. The author trades for his own account and may hold positions in companies from the analysed sectors. Trading involves risk of loss.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <span>© 2026 Dmitri Tsizov</span>
+      <a href="index.html#portfolio" data-i18n="foot_back">← Back to portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      ru: {
+        page_title: 'DT Signals — автоматические торговые сигналы — Дмитрий Цизов',
+        back: 'Назад к портфолио',
+        hero_eyebrow: 'Живой проект · Автоматизация',
+        hero_h1: 'DT Signals: автоматический помощник для отбора сделок',
+        hero_lead: 'Каждое торговое утро небольшая система на моём домашнем компьютере проверяет американские акции по моим письменным торговым правилам и присылает короткий отчёт в Telegram. Рутину — данные, расчёты, проверку правил — она берёт на себя, а решение оставляет мне.',
+        live_loading: 'Загружаю последний запуск…',
+        how_tag: 'Как это работает',
+        how_h: 'Семь шагов простыми словами',
+        how_intro: 'Весь процесс — это одна схема в n8n. Шесть шагов выполняются сами, последний — мой.',
+        s1_t: 'Будильник',
+        s1_d: 'С понедельника по пятницу в 09:05 по таллинскому времени схема запускается сама — до открытия американского рынка.',
+        s2_t: 'Свежие данные',
+        s2_d: 'Дневные цены по каждой акции из списка и размер каждой компании приходят из API рыночных данных Massive, даты ближайших отчётов — из Alpha Vantage.',
+        s3_t: 'Поиск одной модели',
+        s3_d: 'Система ищет один конкретный сетап из моей методики: долгосрочный восходящий тренд (цена выше 200-дневной средней, а 50-дневная средняя выше 200-дневной) плюс так называемый сбор ликвидности — цена прокалывает минимум последних 20 дней и в тот же день закрывается обратно выше него.',
+        s4_t: 'Расчёт риска',
+        s4_d: 'Для каждого совпадения считаются стоп (под минимумом дня с небольшим запасом на волатильность), цель (максимум последних 60 торговых дней), соотношение прибыли к риску и размер позиции по правилу 1% риска и лимиту 5% на позицию.',
+        s5_t: 'Оценка и фильтры правил',
+        s5_d: 'Лучший сетап (A+) — это потенциальная прибыль минимум в три раза больше риска и цена в нижней половине 60-дневного диапазона; при двукратном соотношении сетап попадает в список наблюдения. Сетап блокируется, если компания меньше $2 млрд, акция дешевле $5, до отчёта меньше 7 дней или вход означал бы докупку убыточной позиции.',
+        s6_t: 'Комментарий ИИ и отчёт',
+        s6_d: 'Claude (Haiku 5.5) пишет две-три строки: какие условия совпали и в чём главный риск. Он видит только числа, рассчитанные схемой, поэтому не может придумать цены. Всё приходит мне в Telegram.',
+        s7_t: 'Решение человека',
+        s7_d: 'Я открываю график, проверяю сетап на нескольких таймфреймах и решаю: входить или пропустить. Если вхожу — сам выставляю заявку и стоп у брокера.',
+        split_tag: 'Автоматизация и решение',
+        split_h: 'Что делает машина — и что остаётся за человеком',
+        auto_h: 'Автоматически',
+        auto_1: 'Сбор цен, размера компаний и дат отчётов',
+        auto_2: 'Расчёт средних, волатильности и ценовых уровней',
+        auto_3: 'Применение каждого правила риска — без исключений и эмоций',
+        auto_4: 'Расчёт размера позиции по правилу 1% риска',
+        auto_5: 'Подготовка и отправка отчёта',
+        human_h: 'Человек',
+        human_1: 'Подтверждение сетапа на графике, на нескольких таймфреймах',
+        human_2: 'Решение, торговать ли вообще',
+        human_3: 'Заявка и стоп-лосс у брокера',
+        human_4: 'Разбор каждой сделки в торговом журнале',
+        split_note: 'Система никогда не торгует сама. Это сознательный выбор: автоматизация убирает рутину и не даёт нарушать правила, а ответственность за каждую сделку остаётся у человека.',
+        rules_tag: 'Правила риска в коде',
+        rules_h: 'Мои письменные правила — под автоматическим контролем',
+        rules_intro: 'Эти правила взяты из моей торговой системы. В коде они каждый день работают одинаково — система не может «сделать исключение только в этот раз».',
+        r1: 'максимальный риск на сделку',
+        r2: 'максимальный размер одной позиции',
+        r3: 'минимальное соотношение прибыли к риску для лучшего сетапа',
+        r4: 'минимальный размер компании; никаких пенни-стоков дешевле $5',
+        r5: 'дней до отчёта — новые входы запрещены',
+        r6: 'усреднений убыточной позиции',
+        r7: 'лимит на сектор — предупреждение, когда сектор уже заполнен',
+        r8: 'задаётся до входа — всегда',
+        stats_tag: 'Живая статистика',
+        stats_h: 'Что система увидела в последних запусках',
+        stats_intro: 'Этот блок обновляется автоматически после каждого запуска. Здесь только количества — без названий компаний и без цен.',
+        stats_loading: 'Загружаю статистику…',
+        hist_h: 'Акций в восходящем тренде по запускам',
+        hist_legend: 'Высота столбика — сколько из проверенных акций было в долгосрочном восходящем тренде. Золотая цифра над столбиком — сигналы, найденные в этот день.',
+        shots_tag: 'Скриншоты',
+        shots_h: 'Система изнутри',
+        shot1: 'Схема в n8n: расписание → данные → анализ → комментарий ИИ → Telegram. Каждый блок — один шаг из списка выше.',
+        shot2: 'Утренний отчёт в Telegram (суммы размыты). В спокойный день он просто сообщает, что ни один сетап не прошёл правила, — это тоже нормальный результат.',
+        stack_tag: 'Под капотом',
+        stack_h: 'Инструменты и стоимость',
+        th_tool: 'Инструмент',
+        th_role: 'Роль',
+        th_cost: 'Стоимость',
+        t_n8n: 'Движок автоматизации, работает в Docker на домашнем ПК',
+        t_massive: 'Дневные цены и размер компаний (бесплатный тариф, 5 запросов в минуту)',
+        t_av: 'Календарь отчётностей',
+        t_claude: 'Короткий комментарий ИИ к результатам',
+        t_claude_cost: '&lt; $1 в месяц',
+        t_tg: 'Доставка отчёта',
+        free: 'Бесплатно',
+        stack_note: 'Полный запуск проверяет весь список примерно за девять минут: бесплатный тариф данных разрешает пять запросов в минуту, поэтому схема делает паузы между ними.',
+        lim_tag: 'Честные ограничения',
+        lim_h: 'Чего система не умеет',
+        lim_1: 'Она смотрит только на дневные свечи. Подтверждение на нескольких таймфреймах я по-прежнему делаю вручную.',
+        lim_2: 'Это механическое приближение моей методики — фильтр, который сокращает список, а не хрустальный шар.',
+        lim_3: 'Бесплатные данные — по закрытию дня, поэтому отчёт описывает вчерашнее закрытие.',
+        lim_4: 'В 09:05 компьютер должен быть включён — иначе запуск в этот день пропускается.',
+        disc: 'Учебный проект. Ничто на этой странице не является инвестиционной рекомендацией или советом купить либо продать какую-либо ценную бумагу; страница намеренно показывает только статистику, без названий компаний и цен. Автор торгует за свой счёт и может держать позиции в компаниях из анализируемых секторов. Торговля связана с риском убытков.',
+        foot_back: '← Назад к портфолио'
+      },
+      et: {
+        page_title: 'DT Signals — automatiseeritud kauplemissignaalid — Dmitri Tsizov',
+        back: 'Tagasi portfooliosse',
+        hero_eyebrow: 'Töötav projekt · Automatiseerimine',
+        hero_h1: 'DT Signals: automaatne abiline tehingute valimiseks',
+        hero_lead: 'Igal kauplemishommikul kontrollib väike süsteem minu kodusel arvutil USA aktsiaid minu kirjalike kauplemisreeglite järgi ja saadab mulle Telegrami lühikese raporti. Rutiini teeb süsteem ise — andmed, arvutused ja reeglite kontroll —, otsuse jätab aga minule.',
+        live_loading: 'Laen viimast käivitust…',
+        how_tag: 'Kuidas see töötab',
+        how_h: 'Seitse sammu lihtsate sõnadega',
+        how_intro: 'Kogu protsess on üks n8n-i töövoog. Kuus sammu toimuvad iseenesest, viimane on minu oma.',
+        s1_t: 'Äratuskell',
+        s1_d: 'Esmaspäevast reedeni kell 09:05 Tallinna aja järgi käivitub töövoog ise — enne USA turu avanemist.',
+        s2_t: 'Värsked andmed',
+        s2_d: 'Iga nimekirjas oleva aktsia päevahinnad ja ettevõtte suurus tulevad turuandmete API-st Massive, eelseisvate majandustulemuste kuupäevad Alpha Vantage’ist.',
+        s3_t: 'Ühe mustri otsimine',
+        s3_d: 'Süsteem otsib minu meetodist üht kindlat seadistust: pikaajalist tõusutrendi (hind üle 200 päeva keskmise ja 50 päeva keskmine üle 200 päeva keskmise) ning nn likviidsuse korjet — hind langeb alla viimase 20 päeva madalaima taseme ja sulgub samal päeval taas sellest kõrgemal.',
+        s4_t: 'Riski arvutus',
+        s4_d: 'Iga leiu jaoks arvutatakse stopp (päeva madalaima alla väikese volatiilsusvaruga), eesmärk (viimase 60 kauplemispäeva tipp), kasumi ja riski suhe ning positsiooni suurus 1% riski reegli ja 5% positsioonilimiidi järgi.',
+        s5_t: 'Hindamine ja reeglite filtrid',
+        s5_d: 'Parim seadistus (A+) eeldab, et võimalik kasum on vähemalt kolm korda suurem kui risk ja hind on 60 päeva vahemiku alumises pooles; kahekordse suhte korral läheb see jälgimisnimekirja. Seadistus blokeeritakse, kui ettevõte on väiksem kui 2 miljardit dollarit, aktsia maksab alla 5 dollari, majandustulemusteni on vähem kui 7 päeva või sisenemine tähendaks kahjumliku positsiooni juurde ostmist.',
+        s6_t: 'Tehisaru kommentaar ja raport',
+        s6_d: 'Claude (Haiku 5.5) kirjutab kaks-kolm rida: millised tingimused klappisid ja milles on peamine risk. Ta näeb ainult töövoo arvutatud numbreid, nii et hindu välja mõelda ta ei saa. Kõik saadetakse minu Telegrami.',
+        s7_t: 'Inimese otsus',
+        s7_d: 'Avan graafiku, kontrollin seadistust mitmel ajaraamil ja otsustan: kas kaubelda või jätta vahele. Kui kauplen, panen orderi ja stopi maakleri juures ise.',
+        split_tag: 'Automatiseerimine ja otsus',
+        split_h: 'Mida teeb masin — ja mis jääb inimesele',
+        auto_h: 'Automaatselt',
+        auto_1: 'Hindade, ettevõtete suuruse ja tulemuste kuupäevade kogumine',
+        auto_2: 'Keskmiste, volatiilsuse ja hinnatasemete arvutamine',
+        auto_3: 'Iga riskireegli rakendamine — ilma erandite ja emotsioonideta',
+        auto_4: 'Positsiooni suuruse arvutamine 1% riski reegli järgi',
+        auto_5: 'Raporti koostamine ja saatmine',
+        human_h: 'Inimene',
+        human_1: 'Seadistuse kinnitamine graafikul mitmel ajaraamil',
+        human_2: 'Otsus, kas üldse kaubelda',
+        human_3: 'Order ja stop-loss maakleri juures',
+        human_4: 'Iga tehingu analüüs kauplemispäevikus',
+        split_note: 'Süsteem ei kauple kunagi ise. See on teadlik valik: automatiseerimine eemaldab rutiini ega lase reegleid rikkuda, vastutus iga tehingu eest jääb aga inimesele.',
+        rules_tag: 'Riskireeglid koodis',
+        rules_h: 'Minu kirjalikud reeglid automaatse kontrolli all',
+        rules_intro: 'Need reeglid pärinevad minu kauplemissüsteemist. Koodis töötavad nad iga päev ühtmoodi — süsteem ei saa teha „ainult seekord“ erandit.',
+        r1: 'maksimaalne risk tehingu kohta',
+        r2: 'ühe positsiooni maksimaalne suurus',
+        r3: 'minimaalne kasumi ja riski suhe parima seadistuse jaoks',
+        r4: 'ettevõtte minimaalne suurus; pennaktsiad (alla 5 $) on välistatud',
+        r5: 'päeva enne tulemusi — uued sisenemised keelatud',
+        r6: 'kahjumliku positsiooni juurde ostmist',
+        r7: 'sektori limiit — hoiatus, kui sektor on juba täis',
+        r8: 'määratakse enne sisenemist — alati',
+        stats_tag: 'Elav statistika',
+        stats_h: 'Mida süsteem viimastel käivitustel nägi',
+        stats_intro: 'See plokk uueneb pärast iga käivitust automaatselt. Siin on ainult arvud — ilma ettevõtete nimede ja hindadeta.',
+        stats_loading: 'Laen statistikat…',
+        hist_h: 'Tõusutrendis aktsiad käivituste kaupa',
+        hist_legend: 'Tulba kõrgus — mitu kontrollitud aktsiat oli pikaajalises tõusutrendis. Kuldne number tulba kohal — sel päeval leitud signaalid.',
+        shots_tag: 'Ekraanipildid',
+        shots_h: 'Süsteem seestpoolt',
+        shot1: 'n8n-i töövoog: ajakava → andmed → analüüs → tehisaru kommentaar → Telegram. Iga plokk on üks samm ülaltoodud nimekirjast.',
+        shot2: 'Hommikune raport Telegramis (summad hägustatud). Vaiksel päeval teatab see lihtsalt, et ükski seadistus reegleid ei läbinud — ka see on korrektne tulemus.',
+        stack_tag: 'Kapoti all',
+        stack_h: 'Tööriistad ja kulud',
+        th_tool: 'Tööriist',
+        th_role: 'Roll',
+        th_cost: 'Kulu',
+        t_n8n: 'Automatiseerimise mootor, töötab Dockeris koduarvutil',
+        t_massive: 'Päevahinnad ja ettevõtete suurus (tasuta pakett, 5 päringut minutis)',
+        t_av: 'Majandustulemuste kalender',
+        t_claude: 'Lühike tehisaru kommentaar tulemustele',
+        t_claude_cost: '&lt; 1 $ kuus',
+        t_tg: 'Raporti kohaletoimetamine',
+        free: 'Tasuta',
+        stack_note: 'Täielik käivitus kontrollib kogu nimekirja umbes üheksa minutiga: tasuta andmepakett lubab viis päringut minutis, seega teeb töövoog nende vahel pause.',
+        lim_tag: 'Ausad piirangud',
+        lim_h: 'Mida süsteem ei oska',
+        lim_1: 'See vaatab ainult päevaküünlaid. Kinnitust mitmel ajaraamil teen endiselt käsitsi.',
+        lim_2: 'See on minu meetodi mehaaniline lähend — filter, mis lühendab nimekirja, mitte kristallkuul.',
+        lim_3: 'Tasuta andmed on päeva lõpu seisuga, seega kirjeldab raport eilset sulgemist.',
+        lim_4: 'Kell 09:05 peab arvuti olema sees — muidu jääb selle päeva käivitus vahele.',
+        disc: 'Õppeprojekt. Miski sellel lehel ei ole investeerimissoovitus ega soovitus ühtegi väärtpaberit osta või müüa; leht näitab teadlikult ainult statistikat, ilma ettevõtete nimede ja hindadeta. Autor kaupleb oma arvel ja võib omada positsioone analüüsitavate sektorite ettevõtetes. Kauplemisega kaasneb kahjumi risk.',
+        foot_back: '← Tagasi portfooliosse'
+      }
+    };
+
+    const LBL = {
+      en: { last: 'Last run', close: 'Data as of close', checked: 'Stocks checked', trend: 'In uptrend', aplus: 'Top setups (A+)', watch: 'Watchlist', blocked: 'Blocked by rules', earn: 'Earnings within 7 days', live: (d, n) => 'Last run: ' + d + ' · ' + n + ' stocks checked', none: 'Statistics will appear after the first automatic run.', err: 'Statistics are temporarily unavailable.' },
+      ru: { last: 'Последний запуск', close: 'Данные на закрытие', checked: 'Проверено акций', trend: 'В восходящем тренде', aplus: 'Лучшие сетапы (A+)', watch: 'Наблюдение', blocked: 'Заблокировано правилами', earn: 'Отчёт в ближайшие 7 дней', live: (d, n) => 'Последний запуск: ' + d + ' · проверено акций: ' + n, none: 'Статистика появится после первого автоматического запуска.', err: 'Статистика временно недоступна.' },
+      et: { last: 'Viimane käivitus', close: 'Andmed sulgemise seisuga', checked: 'Kontrollitud aktsiaid', trend: 'Tõusutrendis', aplus: 'Parimad seadistused (A+)', watch: 'Jälgimisel', blocked: 'Reeglitega blokeeritud', earn: 'Tulemused 7 päeva jooksul', live: (d, n) => 'Viimane käivitus: ' + d + ' · kontrollitud aktsiaid: ' + n, none: 'Statistika ilmub pärast esimest automaatset käivitust.', err: 'Statistika on ajutiselt kättesaamatu.' }
+    };
+
+    let STATS = null, STATS_ERR = false, CUR = 'en';
+    const fmtDate = (iso, lang) => { try { return new Date(iso).toLocaleString(lang === 'ru' ? 'ru-RU' : lang === 'et' ? 'et-EE' : 'en-GB', { timeZone: 'Europe/Tallinn', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } };
+    const fmtDay = (d) => { const p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] : d; };
+
+    function renderStats(){
+      const L = LBL[CUR] || LBL.en;
+      const tiles = document.getElementById('tiles'), bars = document.getElementById('bars'), labels = document.getElementById('barLabels'), live = document.getElementById('liveText');
+      if (!STATS) {
+        const msg = STATS_ERR ? L.err : L.none;
+        tiles.innerHTML = '<p class="muted">' + msg + '</p>'; bars.innerHTML = ''; labels.innerHTML = '';
+        if (STATS_ERR || STATS === null) live.textContent = msg;
+        return;
+      }
+      const s = STATS;
+      live.textContent = L.live(fmtDate(s.updated, CUR), s.checked);
+      const tile = (cls, label, val) => '<div class="tile ' + cls + '"><span>' + label + '</span><b>' + val + '</b></div>';
+      tiles.innerHTML =
+        tile('', L.last, fmtDate(s.updated, CUR)) +
+        tile('', L.close, s.closeDate ? fmtDay(s.closeDate) + '.' + String(s.closeDate).slice(0, 4) : '—') +
+        tile('', L.checked, s.checked) +
+        tile('ok', L.trend, s.uptrend + ' / ' + s.checked) +
+        tile('ok', L.aplus, s.aplus) +
+        tile('warn', L.watch, s.watch) +
+        tile('no', L.blocked, s.blocked) +
+        tile('', L.earn, s.earningsSoon);
+      const hist = Array.isArray(s.history) ? s.history.slice(-20) : [];
+      const max = Math.max(1, ...hist.map(h => h.checked || 1));
+      bars.innerHTML = hist.map(h => {
+        const pct = Math.max(4, Math.round(100 * (h.uptrend || 0) / max));
+        const sig = (h.aplus || 0) + (h.watch || 0);
+        return '<div class="bar" style="height:' + pct + '%" title="' + h.date + ': ' + h.uptrend + '/' + h.checked + '">' + (sig ? '<span class="sig">' + sig + '</span>' : '') + '</div>';
+      }).join('');
+      labels.innerHTML = hist.map(h => '<span>' + fmtDay(h.date) + '</span>').join('');
+    }
+
+    function applyLang(lang){
+      CUR = lang;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k = el.getAttribute('data-i18n');
+        if(lang === 'en'){
+          if(el.dataset.en !== undefined) el.innerHTML = el.dataset.en;
+        } else if(dict && dict[k] !== undefined){
+          el.innerHTML = dict[k];
+        }
+      });
+      if(lang !== 'en' && dict && dict.page_title) document.title = dict.page_title;
+      else if(lang === 'en' && document._enTitle) document.title = document._enTitle;
+      document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+      try{ localStorage.setItem('siteLang', lang); }catch(e){}
+      renderStats();
+    }
+
+    document._enTitle = document.title;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{ el.dataset.en = el.innerHTML; });
+    document.querySelectorAll('.lang button').forEach(b=>{ b.addEventListener('click', ()=>applyLang(b.dataset.lang)); });
+
+    let saved = 'en';
+    try{ saved = localStorage.getItem('siteLang') || 'en'; }catch(e){}
+    applyLang(['en','ru','et'].includes(saved) ? saved : 'en');
+
+    fetch('data/dt-signals-stats.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(j => { STATS = j; renderStats(); })
+      .catch(() => { STATS = null; STATS_ERR = true; renderStats(); });
+  </script>
+</body>
+</html>
