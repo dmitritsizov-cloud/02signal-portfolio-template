@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-17T10:13:25Z",
-  "closeDate": "2026-12-16",
+  "updated": "2026-12-18T09:13:24Z",
+  "closeDate": "2026-12-17",
   "checked": 21,
   "uptrend": 6,
   "aplus": 0,
   "watch": 0,
   "blocked": 0,
   "skipped": 0,
-  "earningsSoon": 1,
+  "earningsSoon": 0,
   "history": [
     {
       "date": "2026-12-11",
@@ -35,6 +35,14 @@
     },
     {
       "date": "2026-12-16",
+      "checked": 21,
+      "uptrend": 6,
+      "aplus": 0,
+      "watch": 0,
+      "blocked": 0
+    },
+    {
+      "date": "2026-12-17",
       "checked": 21,
       "uptrend": 6,
       "aplus": 0,
