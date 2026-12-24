@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-23T07:13:24Z",
-  "closeDate": "2026-12-22",
+  "updated": "2026-12-24T17:13:25Z",
+  "closeDate": "2026-12-23",
   "checked": 21,
-  "uptrend": 6,
+  "uptrend": 5,
   "aplus": 0,
   "watch": 0,
   "blocked": 0,
@@ -69,6 +69,14 @@
       "date": "2026-12-22",
       "checked": 21,
       "uptrend": 6,
+      "aplus": 0,
+      "watch": 0,
+      "blocked": 0
+    },
+    {
+      "date": "2026-12-23",
+      "checked": 21,
+      "uptrend": 5,
       "aplus": 0,
       "watch": 0,
       "blocked": 0
