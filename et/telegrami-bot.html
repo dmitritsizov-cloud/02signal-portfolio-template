@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegrami bot ettev&#245;ttele Eestis | Dmitri Tsizov</title>
+  <meta name="description" content="Telegrami bot vastab klientide korduvatele k&#252;simustele eesti, vene ja inglise keeles ning suunab keerulised inimesele. V&#228;ikeettev&#245;tetele &#252;le Eesti." />
+  <link rel="canonical" href="https://www.dmitritsizov.eu/et/telegrami-bot.html" />
+  <link rel="alternate" hreflang="et" href="https://www.dmitritsizov.eu/et/telegrami-bot.html" />
+  <link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/telegram-bot.html" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#131517" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dmitri Tsizov — AI Automation" />
+  <meta property="og:title" content="Telegrami bot ettev&#245;ttele Eestis | Dmitri Tsizov" />
+  <meta property="og:description" content="Telegrami bot vastab klientide korduvatele k&#252;simustele eesti, vene ja inglise keeles ning suunab keerulised inimesele. V&#228;ikeettev&#245;tetele &#252;le Eesti." />
+  <meta property="og:url" content="https://www.dmitritsizov.eu/et/telegrami-bot.html" />
+  <meta property="og:locale" content="et_EE" />
+  <meta property="og:image" content="https://www.dmitritsizov.eu/assets/og-et.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "url": "https://www.dmitritsizov.eu/et/telegrami-bot.html",
+  "description": "Telegrami bot vastab klientide korduvatele küsimustele eesti, vene ja inglise keeles ning suunab keerulised inimesele. Väikeettevõtetele üle Eesti.",
+  "name": "Telegrami bot vastab klientidele, kui teie töötate",
+  "provider": {
+    "@id": "https://www.dmitritsizov.eu/#service"
+  },
+  "areaServed": "Estonia"
+}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7P75B79S3"></script>
+  <script>
+    if (/(^|\.)dmitritsizov\.eu$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Z7P75B79S3');
+    }
+  </script>
+  <style>
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --ink: #1E2124; --deep: #131517; --gold: #946A1C; --sun: #E3AE3A; --glow: #E9C46A; --paper: #F6F4F0; --sand: #EFEAE1; --text: #34373B; --mute: #6F6A62; --line: #DDD6CA; --onink: #D9D4CA; --lineink: rgba(241,236,227,.16); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: 'Onest', system-ui, 'Segoe UI', sans-serif; background: var(--paper); color: var(--text); font-size: 18px; line-height: 1.65; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; text-wrap: balance; }
+
+.top { background: var(--deep); color: #fff; }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; padding-bottom: 14px; }
+.top a { text-decoration: none; display: inline-block; padding: 8px 0; }
+.brand { font-weight: 700; font-size: 17px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px; color: var(--onink); }
+.top nav a:hover, .brand:hover { color: var(--glow); }
+
+.hero { color: var(--onink); background-color: var(--ink); background-image: radial-gradient(60% 90% at 88% 20%, rgba(227,174,58,.16), transparent 70%), linear-gradient(rgba(241,236,227,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(241,236,227,.045) 1px, transparent 1px); background-size: auto, 44px 44px, 44px 44px; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 64px; align-items: center; padding-top: 84px; padding-bottom: 92px; }
+.hero h1 { color: #fff; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; font-weight: 750; letter-spacing: -.032em; }
+.lead { font-size: 20px; line-height: 1.6; margin-top: 24px; max-width: 34em; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 36px; }
+.btn { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 650; font-size: 17px; line-height: 1.3; text-decoration: none; padding: 15px 28px; border-radius: 6px; transition: background .15s; }
+.btn:hover { background: #F0BE4E; }
+.more { color: #fff; font-weight: 550; text-underline-offset: 6px; text-decoration-color: var(--glow); text-decoration-thickness: 1px; padding: 10px 0; }
+
+/* рисунок в первом экране */
+.pic { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 22px; font-size: 15.5px; line-height: 1.45; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+.pic-h { display: flex; justify-content: space-between; gap: 12px; font-weight: 650; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pic-h span { font-weight: 450; color: var(--mute); }
+.msg { max-width: 84%; padding: 11px 15px; border-radius: 14px; margin-bottom: 10px; width: fit-content; }
+.msg.k { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.b { background: var(--ink); color: #F6F4F0; margin-left: auto; border-bottom-right-radius: 4px; }
+.msg.c { background: #FBF0D3; border: 1px solid var(--sun); margin-left: auto; border-bottom-right-radius: 4px; margin-bottom: 0; }
+.msg small { display: block; font-size: 13px; font-weight: 650; color: var(--gold); margin-bottom: 2px; }
+.msg.b small { color: var(--glow); }
+.flow { list-style: none; }
+.flow li { position: relative; padding: 0 0 20px 40px; }
+.flow li:last-child { padding-bottom: 0; }
+.flow li::before { content: ''; position: absolute; left: 5px; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink); z-index: 1; }
+.flow li::after { content: ''; position: absolute; left: 12px; top: 8px; bottom: -6px; width: 1px; background: #B9B1A3; }
+.flow li:last-child::after { display: none; }
+.flow li.man::before { background: var(--sun); box-shadow: 0 0 0 5px #FBF0D3; }
+.flow b { display: block; font-weight: 650; }
+.flow span { color: var(--mute); }
+.bars { display: grid; gap: 12px; margin-bottom: 18px; }
+.bar { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; }
+.bar i { display: block; height: 18px; border-radius: 3px; background: var(--ink); width: var(--w); }
+.bar.low i { background: var(--sun); }
+.note { background: #FBF0D3; border-radius: 8px; padding: 13px 15px; }
+.ticks { list-style: none; display: grid; gap: 13px; }
+.ticks li { padding-left: 34px; position: relative; }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border: 1.5px solid #B9B1A3; border-radius: 5px; }
+.ticks li.on::before { background: var(--ink); border-color: var(--ink); }
+.ticks li.on::after { content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 10px; border: solid var(--glow); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+
+/* разделы */
+.sec { padding: 84px 0; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.sec.dark + .sec, .sec + .sec.dark { border-top: 0; }
+.sec-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px 64px; }
+.sec h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.16; font-weight: 700; }
+.sec-b > * + * { margin-top: 20px; }
+.sec-b > p { max-width: 42em; }
+.sec-b ul.plain, .sec-b ol.plain { padding-left: 22px; display: grid; gap: 10px; max-width: 42em; }
+.sec-b ul.plain li::marker { color: var(--gold); }
+.sec h3 { font-size: 21px; line-height: 1.3; font-weight: 650; margin-top: 34px; }
+.sec-b a { color: var(--gold); text-underline-offset: 4px; }
+
+.cards { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.cards { margin-bottom: -18px; }
+.cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.cards li { border-top: 2px solid var(--ink); padding: 18px 0 30px; }
+.cards b { display: block; font-size: 20px; line-height: 1.3; font-weight: 650; color: var(--ink); margin-bottom: 8px; letter-spacing: -.01em; }
+
+.steps { list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 34px 76px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -6px; width: 46px; font-size: 42px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--gold); }
+.steps b { display: block; font-size: 20px; line-height: 1.3; font-weight: 650; color: var(--ink); margin-bottom: 4px; letter-spacing: -.01em; }
+
+.tab { width: 100%; border-collapse: collapse; }
+.tab th { text-align: left; font-size: 17px; font-weight: 650; color: var(--ink); padding: 0 24px 14px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.tab td { padding: 15px 24px 15px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.tab td:last-child, .tab th:last-child { padding-right: 0; }
+
+.say { font-size: 23px; line-height: 1.45; font-weight: 550; letter-spacing: -.01em; color: var(--ink); background: #FBF0D3; border-radius: 10px; padding: 26px 30px; }
+
+.sec.dark { background: var(--ink); color: var(--onink); }
+.sec.dark h2, .sec.dark h3, .sec.dark b, .sec.dark .tab th { color: #fff; }
+.sec.dark .cards li, .sec.dark .tab th { border-color: var(--glow); }
+.sec.dark .tab td { border-color: var(--lineink); }
+.sec.dark .sec-b a, .sec.dark .steps li::before { color: var(--glow); }
+.num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding-top: 12px; }
+.num strong { font-size: clamp(52px, 7vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -.045em; color: var(--gold); white-space: nowrap; }
+.num span { max-width: 20em; line-height: 1.5; }
+.sec.dark .num strong { color: var(--glow); }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 2px solid var(--ink); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 20px; line-height: 1.35; font-weight: 650; color: var(--ink); padding: 20px 0; letter-spacing: -.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: 0 0 11px; height: 11px; margin-right: 5px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.faq details > div { padding: 0 44px 24px 0; max-width: 42em; }
+.faq details > div > * + * { margin-top: 12px; }
+
+.end { background: var(--sun); color: var(--ink); padding: 76px 0; }
+.end-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; align-items: center; }
+.end h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+.end p { margin-bottom: 22px; }
+.end .btn { background: var(--ink); color: #fff; }
+.end .btn:hover { background: #000; }
+footer { background: var(--deep); color: #A9A398; padding: 30px 0; font-size: 16px; }
+footer a { display: inline-block; padding: 6px 0; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pic .msg { animation: in .45s both cubic-bezier(.2,.8,.3,1); animation-delay: calc(.25s + var(--i, 0) * .55s); }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: 1fr; gap: 48px; padding-top: 56px; padding-bottom: 64px; }
+  .pic { max-width: 520px; }
+  .sec { padding: 60px 0; }
+  .sec-in, .end-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 17px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .lead { font-size: 18px; }
+  .cards, .cards:has(> li:nth-child(3):last-child) { grid-template-columns: 1fr; }
+  .steps li { padding-left: 54px; }
+  .steps li::before { font-size: 34px; top: -3px; }
+  .say { font-size: 20px; padding: 22px; }
+  .tab, .tab tbody, .tab tr, .tab td { display: block; }
+  .tab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab tr { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .sec.dark .tab tr { border-color: var(--lineink); }
+  .tab td { border: 0; padding: 3px 0; }
+  .tab td::before { content: attr(data-h); display: block; font-size: 15px; font-weight: 650; color: var(--gold); }
+  .sec.dark .tab td::before { color: var(--glow); }
+}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/et/">Dmitri Tsizov</a>
+      <nav><a href="/et/#teenused">Teenused</a><a href="/et/#portfolio">Portfoolio</a><a href="/et/#contact">Kontakt</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-t">
+          <h1>Telegrami bot vastab klientidele, kui teie t&#246;&#246;tate</h1>
+          <p class="lead">Lahtiolekuajad, laoseis, tarne, tagastamine: bot v&#245;tab enda peale k&#252;simused, mis tulevad iga p&#228;ev. Mida ta ei tea, selle annab ta teile edasi ja klient saab vastuse inimeselt.</p>
+          <div class="acts"><a class="btn" href="/et/#contact">V&#245;ta &#252;hendust</a><a class="more" href="#voprosy">Korduvad k&#252;simused</a></div>
+        </div>
+        <div class="pic"><div class="pic-h">Poe vestlus <span>n&#228;ide</span></div><div class="msg k" style="--i:0">Kas olete p&#252;hap&#228;eval avatud?</div><div class="msg b" style="--i:1"><small>Bot</small>Jah, kell 10–18.</div><div class="msg k" style="--i:2">Kas saan jope ilma tšekita tagastada?</div><div class="msg b" style="--i:3"><small>Bot</small>Suunan k&#252;simuse t&#246;&#246;tajale, ta vastab siin.</div><div class="msg c" style="--i:4"><small>T&#246;&#246;taja</small>Tere! Vaatan ostu &#252;le ja kirjutan teile.</div></div>
+      </div>
+    </section>
+    <section class="sec"><div class="wrap sec-in"><h2>Millised k&#252;simused v&#245;ib anda botile</h2><div class="sec-b">
+<ul class="cards"><li><b>Lahtiolek ja aadress</b>Millal olete avatud, kuidas kohale j&#245;uda, kas p&#252;hade ajal t&#246;&#246;tate.</li><li><b>Tellimus ja tarne</b>Kuidas tellida, kuhu kaup tuuakse, mida teha, kui pakk hilineb.</li><li><b>Tagastamine ja vahetus</b>Millised on tingimused, mida kaasa v&#245;tta, kelle poole p&#246;&#246;rduda.</li><li><b>Broneering ja p&#228;ring</b>Bot k&#252;sib nime, teenuse ja sobiva aja ning annab teile valmis p&#228;ringu.</li></ul>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Mida teeb bot ja mis j&#228;&#228;b inimesele</h2><div class="sec-b">
+<table class="tab"><thead><tr><th>Bot</th><th>Inimene</th></tr></thead><tbody><tr><td data-h="Bot">Vastab teie k&#252;simuste nimekirja j&#228;rgi</td><td data-h="Inimene">Lahendab vaidlusi</td></tr><tr><td data-h="Bot">Kirjutab kliendi keeles</td><td data-h="Inimene">Lepib kokku soodustused ja erandid</td></tr><tr><td data-h="Bot">Suunab k&#252;simuse edasi, kui vastust nimekirjas pole</td><td data-h="Inimene">Vastab seal, kus on vaja kaastunnet</td></tr><tr><td data-h="Bot">J&#228;tab meelde, mida k&#252;siti</td><td data-h="Inimene">Lisab nimekirja uued vastused</td></tr></tbody></table>
+<p class="say">Bot ei m&#245;tle vastust v&#228;lja. Kui seda nimekirjas pole, l&#228;heb k&#252;simus inimesele.</p>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Kuidas koost&#246;&#246; k&#228;ib</h2><div class="sec-b">
+<ol class="steps"><li><b>Kogume k&#252;simused</b>Saadate kirjavahetuse v&#245;i lihtsalt r&#228;&#228;gite, mida k&#245;ige sagedamini k&#252;sitakse.</li><li><b>Kirjutame vastused</b>Mina koostan mustandi, teie parandate. Bot &#252;tleb ainult seda, mille olete heaks kiitnud.</li><li><b>Kontrollime koos</b>Esitame botile keerulisi k&#252;simusi ja vaatame, millal ta inimese appi kutsub.</li><li><b>K&#228;ivitame</b>Bot hakkab vastama. Vastuseta j&#228;&#228;nud k&#252;simusi n&#228;ete ise ja nende j&#228;rgi t&#228;iendame nimekirja.</li></ol>
+</div></div></section>
+    <section class="sec dark"><div class="wrap sec-in"><h2>N&#228;ide: &#245;ppeprojekt UrbanStyle.ltd</h2><div class="sec-b">
+<p>UrbanStyle.ltd on &#245;ppeprojekti jaoks loodud r&#245;ivakett: neli kauplust ja umbes 3000 klienti. Ehitasin sellele n8n-is boti. See vastab korduvatele k&#252;simustele eesti keeles ja kutsub inimese, kui vastust andmebaasis pole.</p>
+<div class="num"><strong>~600 tundi</strong><span>rutiini aastas v&#245;tavad arvutuse j&#228;rgi &#252;le bot, tekstide koostamine ja n&#228;dalaraport kokku</span></div>
+<p>L&#228;htekood on avalik ja seda saab vaadata <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template">GitHubis</a>.</p>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Korduvad k&#252;simused</h2><div class="sec-b">
+<div class="faq" id="voprosy">
+<details><summary>Kui palju see maksab?</summary><div><p>Hinna &#252;tlen p&#228;rast l&#252;hikest vestlust. See s&#245;ltub k&#252;simuste arvust ja sellest, millega tuleb bot &#252;hendada. Esimestele klientidele on hind soodsam.</p></div></details>
+<details><summary>Aga kui bot vastab valesti?</summary><div><p>Ta vastab ainult nimekirja j&#228;rgi, mille olete heaks kiitnud. Vea parandame nimekirjas ja bot vastab kohe &#245;igesti.</p></div></details>
+<details><summary>Mis keeltes ta vastab?</summary><div><p>Eesti, vene ja inglise keeles. K&#245;ik vastused kontrollite enne k&#228;ivitamist &#252;le.</p></div></details>
+<details><summary>Mida on vaja paigaldada?</summary><div><p>Teil mitte midagi. Klient avab boti Telegramis lingi v&#245;i QR-koodi kaudu, keerulised k&#252;simused j&#245;uavad teieni samas Telegramis.</p></div></details>
+</div>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>R&#228;&#228;kige, mida teilt iga p&#228;ev k&#252;sitakse</h2><div class="sec-b">
+<p>Saatke kolm k&#245;ige sagedasemat k&#252;simust. Vastan, kas bot saab nendega hakkama.</p>
+</div></div></section>
+    <section class="end">
+      <div class="wrap end-in">
+        <h2>R&#228;&#228;gi, milline rutiin v&#245;tab k&#245;ige rohkem aega</h2>
+        <div><p>Vastan, mida sellest saab automatiseerida ja mis on parem j&#228;tta inimesele.</p><a class="btn" href="/et/#contact">V&#245;ta &#252;hendust</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Dmitri Tsizov · Tartu, Eesti · <a href="/et/">dmitritsizov.eu</a></div></footer>
+</body>
+</html>

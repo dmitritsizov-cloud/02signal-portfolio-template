@@ -3,5 +3,13 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "02signal-portfolio-template-sooty.vercel.app" }],
+      "destination": "https://www.dmitritsizov.eu/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": []
 }
