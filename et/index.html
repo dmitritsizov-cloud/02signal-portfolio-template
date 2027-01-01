@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">AI-automaatika väikeettevõttele Eestis | Dmitri Tsizov</title>
+  <meta name="description" content="Telegrami botid, n8n-töövood ja AI-assistendid väikeettevõtetele Tartus ja üle Eesti. Avatud koodiga portfoolio, esimestele klientidele soodsam hind." />
+
+  <!-- Canonical: custom domain (www is the Vercel production domain; apex 308-redirects here) -->
+  <link rel="canonical" href="https://www.dmitritsizov.eu/et/" />
+  <link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/" />
+  <link rel="alternate" hreflang="et" href="https://www.dmitritsizov.eu/et/" />
+  <link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/" />
+  <meta name="author" content="Dmitri Tsizov" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1E2124" />
+
+  <!-- Open Graph (LinkedIn, Telegram, Facebook previews) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dmitri Tsizov — AI Automation" />
+  <meta property="og:title" content="Dmitri Tsizov — AI-automaatika väikeettevõtetele (Tartu)" />
+  <meta property="og:description" content="Telegrami botid, n8n-töövood ja AI-assistendid väikeettevõtetele Tartus ja üle Eesti. Avatud koodiga portfoolio, esimestele klientidele soodsam hind." />
+  <meta property="og:url" content="https://www.dmitritsizov.eu/et/" />
+  <meta property="og:locale" content="et_EE" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:image" content="https://www.dmitritsizov.eu/assets/og-et.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Dmitri Tsizov — AI-automaatika väikeettevõtetele (Tartu)" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dmitri Tsizov — AI-automaatika väikeettevõtetele (Tartu)" />
+  <meta name="twitter:description" content="Telegrami botid, n8n-töövood ja AI-assistendid väikeettevõtetele Tartus ja üle Eesti. Avatud koodiga portfoolio, esimestele klientidele soodsam hind." />
+  <meta name="twitter:image" content="https://www.dmitritsizov.eu/assets/og-et.png" />
+  <meta name="twitter:image:alt" content="Dmitri Tsizov — AI-automaatika väikeettevõtetele (Tartu)" />
+
+  <!-- Structured data: Person + ProfessionalService (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.dmitritsizov.eu/#person",
+        "name": "Dmitri Tsizov",
+        "alternateName": "Dmitri T\u0161i\u017eov",
+        "jobTitle": "AI Automation Consultant",
+        "url": "https://www.dmitritsizov.eu/",
+        "knowsAbout": [
+          "AI automation",
+          "n8n workflows",
+          "Telegram bots",
+          "AI assistants",
+          "Claude API",
+          "Groq",
+          "Process automation"
+        ],
+        "knowsLanguage": ["en", "et", "ru"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tartu",
+          "addressCountry": "EE"
+        },
+        "sameAs": [
+          "https://github.com/dmitritsizov-cloud"
+        ]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.dmitritsizov.eu/#service",
+        "name": "Dmitri Tsizov — AI Automation Consulting",
+        "description": "Practical AI automation for small businesses: n8n workflows, Telegram bots, AI assistants and data reporting automation.",
+        "url": "https://www.dmitritsizov.eu/",
+        "provider": { "@id": "https://www.dmitritsizov.eu/#person" },
+        "founder": { "@id": "https://www.dmitritsizov.eu/#person" },
+        "areaServed": { "@type": "Country", "name": "Estonia" },
+        "availableLanguage": ["en", "et", "ru"],
+        "serviceType": "AI automation consulting",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tartu",
+          "addressCountry": "EE"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "AI automation services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "n8n workflow automation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telegram bot development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI assistants & chatbots" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data reporting automation" } }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics 4 — Measurement ID G-Z7P75B79S3 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7P75B79S3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Z7P75B79S3');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/home.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#aboutme" class="logo logo-with-avatar" aria-label="Dmitri Tšižov — About me">
+        <img class="logo-avatar logo-star" src="../assets/logo-star.png" alt="Dmitri Tšižov"/>
+        </a>
+      <ul class="nav-links">
+        <li><a href="#about" class="active" data-i18n="nav_about">Minust</a></li>
+        <li><a href="#portfolio" data-i18n="nav_portfolio">Portfoolio</a></li>
+        <li><a href="#automations" data-i18n="nav_automations">Automatiseerimised</a></li>
+        <li><a href="#learning" data-i18n="nav_learning">Õppetunnid</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-icon" id="langBtn" aria-label="Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+          </svg>
+          <div class="lang-dropdown" id="langDropdown">
+            <a class="lang-option" data-lang="en" href="../" hreflang="en" lang="en"><span class="lang-flag">🇬🇧</span> English</a>
+            <a class="lang-option current" data-lang="et" href="../et/" hreflang="et" lang="et"><span class="lang-flag">🇪🇪</span> Eesti</a>
+            <a class="lang-option" data-lang="ru" href="../ru/" hreflang="ru" lang="ru"><span class="lang-flag">🇷🇺</span> Русский</a>
+          </div>
+        </button>
+        <a href="https://github.com/dmitritsizov-cloud" target="_blank" class="login-btn" data-i18n="nav_github">GitHubi profiil</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="about">
+    <div class="hero-image">
+      <div class="hero-overlay">
+        <div class="hero-tag" data-i18n="hero_tag">AI-automaatika · väikeettevõtted · Tartu</div>
+        <h2 class="hero-title" data-i18n="hero_title">Rutiini teeb masin. Otsus jääb inimesele.</h2>
+        <p class="hero-sub" data-i18n="hero_sub">n8n-töövood, Telegrami botid ja AI-assistendid väikeettevõtetele. Otsused teeb inimene.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary" data-i18n="hero_btn1">Võta ühendust</a>
+          <a href="#portfolio" class="btn btn-outline" data-i18n="hero_btn2">Vaata projekte</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-text">
+      <h1 data-i18n="hero_h1">Dmitri Tsizov — <span style="white-space:nowrap">AI-automaatika</span> Eesti väikeettevõtetele</h1>
+      <p data-i18n="hero_p1">Muudan Eesti väikeettevõtete korduva töö n8n-töövoogudeks ja AI-assistentideks — ning juhin oma kauplemissüsteeme samade põhimõtete järgi: andmed, kirjalikud reeglid, automaatika.</p>
+      <p data-i18n="hero_p2">Portfoolio põhineb 02Signali programmi õppeprojektil <strong>UrbanStyle.ltd</strong>: tinglik 4 kaupluse ja ~3000 kliendiga kett. Arvutuste järgi võtavad klienditeeninduse, sisuloome ja aruandluse töövood üle ~600 tundi rutiini aastas.</p>
+    </div>
+  </section>
+
+  <!-- ===== FACTS BAND (2026-12 redesign) ===== -->
+  <section class="facts-band" aria-label="Key facts">
+    <div class="section-inner">
+      <div class="facts-label" data-i18n="facts_tag">Numbrites</div>
+      <div class="facts-grid">
+        <div class="fact"><b data-i18n="fact1_n">~600 h</b><span data-i18n="fact1">rutiini aastas: arvutuslik sääst õppeprojektis UrbanStyle.ltd</span></div>
+        <div class="fact"><b data-i18n="fact2_n">3</b><span data-i18n="fact2">töötavat n8n-töövoogu, lähtekood on GitHubis avalik</span></div>
+        <div class="fact"><b data-i18n="fact3_n">21</b><span data-i18n="fact3">USA aktsiat kontrollib DT Signals igal kauplemishommikul</span></div>
+        <div class="fact"><b data-i18n="fact4_n">7 nädalat</b><span data-i18n="fact4">02Signal AI Automation programm, lõpetatud kiitusega</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ME SECTION (NEW) ===== -->
+  <section class="svc-section" id="teenused">
+    <div class="section-inner">
+      <div class="section-tag">Teenused</div>
+      <h2 class="section-title">Milles saan aidata</h2>
+      <ul class="svc-grid">
+        <li class="svc"><h3>Telegrami botid</h3><p>Vastavad klientide korduvatele küsimustele ja suunavad keerulised inimesele.</p><a class="svc-link" href="telegrami-bot.html" aria-label="Telegrami bot vastab klientidele, kui teie t&#246;&#246;tate">Loe lähemalt</a></li>
+        <li class="svc"><h3>Protsesside automatiseerimine</h3><p>Ühendan tabelid, e-posti, vormid ja sõnumirakendused n8n-is, et keegi ei peaks andmeid käsitsi tõstma.</p><!--usluga:avtomatizacija--></li>
+        <li class="svc"><h3>Andmeraportid</h3><p>Numbrid arvutab kood, selgituse kirjutab AI. Raport saabub ise, ajakava järgi.</p><!--usluga:otchety--></li>
+        <li class="svc"><h3>AI-assistendid</h3><p>Koostavad teie reeglite järgi tekstide ja vastuste mustandeid. Saadab inimene.</p><!--usluga:assistenty--></li>
+      </ul>
+      <div class="svc-articles"><!--statji--></div>
+    </div>
+  </section>
+
+  <section class="aboutme-section" id="aboutme">
+    <div class="section-inner">
+      <div class="section-tag" data-i18n="aboutme_tag">Minust</div>
+      <h2 class="section-title" data-i18n="aboutme_title">Inimene töövoogude taga</h2>
+
+      <div class="aboutme-card">
+        <div class="aboutme-media">
+          <!-- English -->
+          <div class="video-card" data-lang="en">
+            <video class="intro-video" controls playsinline preload="metadata" poster="../video/poster_en.jpg">
+              <source src="../video/intro_en.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div class="intro-caption"><span class="play-dot">▶</span> Watch my intro · 0:10</div>
+          </div>
+          <!-- Eesti -->
+          <div class="video-card" data-lang="et">
+            <video class="intro-video" controls playsinline preload="metadata" poster="../video/poster_et.jpg">
+              <source src="../video/intro_et.mp4" type="video/mp4" />
+              Sinu brauser ei toeta videot.
+            </video>
+            <div class="intro-caption"><span class="play-dot">▶</span> Vaata tutvustust · 0:06</div>
+          </div>
+          <!-- Русский -->
+          <div class="video-card" data-lang="ru">
+            <video class="intro-video" controls playsinline preload="metadata" poster="../video/poster_ru.jpg">
+              <source src="../video/intro_ru.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+            <div class="intro-caption"><span class="play-dot">▶</span> Смотреть видео · 0:10</div>
+          </div>
+
+          <!-- Gold member card (decorative; drawn on scroll, golden glint on hover) -->
+          <div class="gold-card" aria-hidden="true">
+            <div class="gc-tilt">
+              <div class="gc-face">
+                <div class="gc-top"><span class="gc-brand"><img class="gc-emblem" alt="">DT&nbsp;GOLD</span><svg class="gc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M8.5 7.8a6 6 0 0 1 0 8.4"/><path d="M12 5.2a9.6 9.6 0 0 1 0 13.6"/><path d="M15.5 2.6a13.2 13.2 0 0 1 0 18.8"/></svg></div>
+                <svg class="gc-chip" viewBox="0 0 58 44"><defs><linearGradient id="gcChipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7B8"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#EDD48E"/></linearGradient></defs><rect x="1" y="1" width="56" height="42" rx="7" fill="url(#gcChipG)" stroke="#7A5A17" stroke-width="1"/><path d="M1 15H20M1 29H20M38 15H57M38 29H57M20 1V43M38 1V43M20 22H38" stroke="#7A5A17" stroke-width="1" fill="none" opacity=".75"/></svg>
+                <div class="gc-number">AI · N8N · CLAUDE · TRADING</div>
+                <div class="gc-bottom"><div><span class="gc-small">AI AUTOMATION · TRADING SYSTEMS</span><span class="gc-name">DMITRI TŠIŽOV</span></div><div class="gc-since"><span class="gc-small">SINCE</span>2026</div></div>
+              </div>
+              <span class="gc-shine"></span>
+              <span class="gc-glint"></span>
+              <svg class="gc-draw" viewBox="0 0 400 252" preserveAspectRatio="none"><rect class="gc-outline" pathLength="1" x="2" y="2" width="396" height="248" rx="18"/><rect class="gc-outline gc-o2" pathLength="1" x="44" y="62" width="58" height="44" rx="8"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="aboutme-body">
+          <h3 class="aboutme-name">Dmitri Tšižov</h3>
+          <p class="aboutme-role" data-i18n="aboutme_role">AI-automaatika väikeettevõtetele · Tartu · n8n · Claude</p>
+          <p class="aboutme-lead" data-i18n="aboutme_lead">Muudan käsitsi tehtavad protsessid 24/7 töövoogudeks — inimesi asendamata. Ehitaja, mitte slaiditegija. Võtan esimesi kliente alandatud hinnaga.</p>
+
+          <div class="cert-card">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-program" data-i18n="aboutme_cert_prog">02Signal AI-automaatika programm</div>
+              <div class="cert-period" data-i18n="aboutme_cert_period">7-nädalane intensiivkursus · 2026 kohord · Eesti</div>
+              <span class="cert-badge" data-i18n="aboutme_cert_grade">Lõpetatud kiitusega</span>
+              <p class="cert-desc" data-i18n="aboutme_cert_desc">Kolm töötavat n8n-töövoogu programmi õppeandmetel: klienditeeninduse Telegrami bot, sisuloome töövoog (1 lähteülesanne → 5 kanalit) ja andmeraport. Kõik kolm näidati lõpudemol töös. Osalemine, 6 iganädalast projekti ja demo on täielikult sooritatud.</p>
+            </div>
+          </div>
+
+          <div class="aboutme-links">
+            <a href="#contact" class="btn btn-primary" data-i18n="aboutme_cta">Võta ühendust</a>
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="aboutme_cta_repo">Vaata portfoolio repo →</a>
+          </div>
+          <div class="aboutme-meta">
+            <span data-i18n="aboutme_meta_lang">🌐 EN · ET · RU</span>
+            <span data-i18n="aboutme_meta_loc">📍 Tartu, Eesti</span>
+            <span><a href="mailto:dmitritsizov@gmail.com" style="color:var(--purple-light);text-decoration:none;">✉️ dmitritsizov@gmail.com</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE SECTION (NEW) ===== -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-inner">
+      <div class="section-tag" data-i18n="timeline_tag">Teekaart</div>
+      <h2 class="section-title" data-i18n="timeline_title">Seitse nädalat, üks tee</h2>
+      <p class="section-intro" data-i18n="timeline_intro">Kliendi mõistmisest elava lõpudemoni. Iga nädal ehitab eelmisele — Shu → Ha → Strateegiline → Demo.</p>
+
+      <div class="timeline-wrap">
+        <!-- Desktop SVG timeline -->
+        <svg class="timeline-svg" viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-week portfolio timeline">
+          <defs>
+            <!-- Gradient for the strategic node (matches level-strategic badge) -->
+            <linearGradient id="grad-strategic" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E2124"/>
+              <stop offset="100%" stop-color="#946A1C"/>
+            </linearGradient>
+            <!-- Gradient for the demo/final node (matches level-demo badge) -->
+            <linearGradient id="grad-demo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D4A340"/>
+              <stop offset="100%" stop-color="#B4791E"/>
+            </linearGradient>
+            <!-- Subtle drop shadow on nodes -->
+            <filter id="node-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+              <feOffset dx="0" dy="2"/>
+              <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background motto line at the very top -->
+          <text x="600" y="22" text-anchor="middle" fill="#9095B0" font-size="11" letter-spacing="3" font-weight="500">MÜRAST SIGNAALIKS · KÄSITSITÖÖST AUTOMAATIKAKS</text>
+
+          <!-- The journey line — horizontal axis at y=180 -->
+          <line x1="90" y1="180" x2="1170" y2="180" stroke="#E5E7EE" stroke-width="2"/>
+
+          <!-- Phase backgrounds (subtle bands) -->
+          <rect x="90" y="160" width="270" height="40" fill="#E8F0FF" opacity="0.35" rx="20"/>
+          <rect x="370" y="160" width="500" height="40" fill="#FFF4E0" opacity="0.35" rx="20"/>
+          <rect x="880" y="160" width="120" height="40" fill="#EFEBFB" opacity="0.6" rx="20"/>
+          <rect x="1090" y="160" width="80" height="40" fill="#FFF3DB" opacity="0.55" rx="20"/>
+
+          <!-- Phase labels (above axis bands) -->
+          <text x="225" y="148" text-anchor="middle" fill="#2A4FBE" font-size="10" letter-spacing="2" font-weight="700">SHU · ÕPI</text>
+          <text x="620" y="148" text-anchor="middle" fill="#B4791E" font-size="10" letter-spacing="2" font-weight="700">HA · EHITA</text>
+          <text x="940" y="148" text-anchor="middle" fill="#946A1C" font-size="10" letter-spacing="2" font-weight="700">STRATEEGIA</text>
+          <text x="1130" y="148" text-anchor="middle" fill="#B4791E" font-size="10" letter-spacing="2" font-weight="700">DEMO</text>
+
+          <!-- WEEK 1 — Customer Segmentation -->
+          <g filter="url(#node-shadow)">
+            <circle cx="160" cy="180" r="26" fill="#E8F0FF" stroke="#2A4FBE" stroke-width="2"/>
+            <text x="160" y="186" text-anchor="middle" fill="#2A4FBE" font-size="14" font-weight="700">01</text>
+          </g>
+          <text x="160" y="232" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">Segmendid</text>
+          <text x="160" y="248" text-anchor="middle" fill="#5B6182" font-size="10.5">5 segmenti · ~60k€</text>
+          <text x="160" y="120" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 1</text>
+
+          <!-- WEEK 2 — Process Analysis (TÄPNE) -->
+          <g filter="url(#node-shadow)">
+            <circle cx="290" cy="180" r="26" fill="#E8F0FF" stroke="#2A4FBE" stroke-width="2"/>
+            <text x="290" y="186" text-anchor="middle" fill="#2A4FBE" font-size="14" font-weight="700">02</text>
+          </g>
+          <text x="290" y="232" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">TÄPNE</text>
+          <text x="290" y="248" text-anchor="middle" fill="#5B6182" font-size="10.5">10 protsessi · 5 tähtsaimat</text>
+          <text x="290" y="120" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 2</text>
+
+          <!-- WEEK 3 — Telegram bot (no AI yet) -->
+          <g filter="url(#node-shadow)">
+            <circle cx="430" cy="180" r="26" fill="#FFF4E0" stroke="#B4791E" stroke-width="2"/>
+            <text x="430" y="186" text-anchor="middle" fill="#B4791E" font-size="14" font-weight="700">03</text>
+          </g>
+          <text x="430" y="232" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">Telegrami bot</text>
+          <text x="430" y="248" text-anchor="middle" fill="#5B6182" font-size="10.5">n8n alus</text>
+          <text x="430" y="120" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 3</text>
+
+          <!-- WEEK 4.1 — FAQ Bot with AI -->
+          <g filter="url(#node-shadow)">
+            <circle cx="540" cy="180" r="22" fill="#FFF4E0" stroke="#B4791E" stroke-width="2"/>
+            <text x="540" y="185" text-anchor="middle" fill="#B4791E" font-size="11" font-weight="700">4.1</text>
+          </g>
+          <text x="540" y="232" text-anchor="middle" fill="#1A1B33" font-size="11.5" font-weight="600">FAQ + AI</text>
+          <text x="540" y="247" text-anchor="middle" fill="#5B6182" font-size="10">Groq · &lt;5s</text>
+
+          <!-- WEEK 4.2 — Content v1.0 -->
+          <g filter="url(#node-shadow)">
+            <circle cx="640" cy="180" r="22" fill="#EFEBFB" stroke="#946A1C" stroke-width="2"/>
+            <text x="640" y="185" text-anchor="middle" fill="#946A1C" font-size="11" font-weight="700">4.2</text>
+          </g>
+          <text x="640" y="232" text-anchor="middle" fill="#1A1B33" font-size="11.5" font-weight="600">Sisu v1.0</text>
+          <text x="640" y="247" text-anchor="middle" fill="#5B6182" font-size="10">Form → AI</text>
+
+          <!-- WEEK 4.3 — Content Hybrid v1.1 -->
+          <g filter="url(#node-shadow)">
+            <circle cx="740" cy="180" r="22" fill="#EFEBFB" stroke="#946A1C" stroke-width="2"/>
+            <text x="740" y="185" text-anchor="middle" fill="#946A1C" font-size="11" font-weight="700">4.3</text>
+          </g>
+          <text x="740" y="232" text-anchor="middle" fill="#1A1B33" font-size="11.5" font-weight="600">Hybrid v1.1</text>
+          <text x="740" y="247" text-anchor="middle" fill="#5B6182" font-size="10">1 briif → 5 kan.</text>
+          <text x="640" y="120" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 4 · 3 osa</text>
+
+          <!-- WEEK 5 — Data hybrid -->
+          <g filter="url(#node-shadow)">
+            <circle cx="840" cy="180" r="26" fill="#EFEBFB" stroke="#946A1C" stroke-width="2"/>
+            <text x="840" y="186" text-anchor="middle" fill="#946A1C" font-size="14" font-weight="700">05</text>
+          </g>
+          <text x="840" y="232" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">Andmeraport</text>
+          <text x="840" y="248" text-anchor="middle" fill="#5B6182" font-size="10.5">~250 h/a, arvutus</text>
+          <text x="840" y="120" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 5</text>
+
+          <!-- WEEK 6 — AI Strategy Synthesis (STRATEGIC node — larger) -->
+          <g filter="url(#node-shadow)">
+            <circle cx="990" cy="180" r="30" fill="url(#grad-strategic)" stroke="#1E2124" stroke-width="2"/>
+            <text x="990" y="186" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">06</text>
+          </g>
+          <text x="990" y="234" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">AI-strateegia</text>
+          <text x="990" y="250" text-anchor="middle" fill="#5B6182" font-size="10.5">~72,5k€ · arvutus</text>
+          <text x="990" y="118" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 6</text>
+
+          <!-- WEEK 7 — Final Demo (DEMO node — gold) -->
+          <g filter="url(#node-shadow)">
+            <circle cx="1130" cy="180" r="30" fill="url(#grad-demo)" stroke="#B4791E" stroke-width="2"/>
+            <text x="1130" y="186" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">07</text>
+          </g>
+          <text x="1130" y="234" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">Elav demo</text>
+          <text x="1130" y="250" text-anchor="middle" fill="#5B6182" font-size="10.5">Sertifikaat</text>
+          <text x="1130" y="118" text-anchor="middle" fill="#5B6182" font-size="10">Nädal 7</text>
+
+          <!-- Arrows along the path connecting major phases -->
+          <path d="M 360 180 L 380 180" stroke="#B4791E" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow-orange)" opacity="0.4"/>
+          <path d="M 765 180 L 815 180" stroke="#946A1C" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M 865 180 L 960 180" stroke="#1E2124" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <path d="M 1025 180 L 1095 180" stroke="#B4791E" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+          <!-- Bottom outcome strip — pulls eye to the result -->
+          <g transform="translate(0, 310)">
+            <text x="160" y="0" text-anchor="middle" fill="#9095B0" font-size="10" font-weight="500">ANALÜÜS</text>
+            <text x="430" y="0" text-anchor="middle" fill="#9095B0" font-size="10" font-weight="500">PROTOTÜÜP</text>
+            <text x="690" y="0" text-anchor="middle" fill="#9095B0" font-size="10" font-weight="500">TÖÖS</text>
+            <text x="990" y="0" text-anchor="middle" fill="#9095B0" font-size="10" font-weight="500">SÜNTEES</text>
+            <text x="1130" y="0" text-anchor="middle" fill="#9095B0" font-size="10" font-weight="500">KAITSMINE</text>
+          </g>
+
+          <!-- Final stat callout — bottom -->
+          <g transform="translate(600, 360)">
+            <text x="0" y="0" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">~600 tundi ja ~72 500€ aastas on õppeprojekti arvutus · 3 töötavat n8n-töövoogu</text>
+          </g>
+        </svg>
+
+        <!-- Mobile fallback list -->
+        <div class="timeline-mobile-list">
+          <div class="tm-row">
+            <div class="tm-num done">01</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w1_h">Klientide segmenteerimine</h5>
+              <span data-i18n="tm_w1_s">5 segmenti · ~60 000€ avatud</span>
+            </div>
+            <span class="level-badge level-shu">SHU</span>
+          </div>
+          <div class="tm-row">
+            <div class="tm-num done">02</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w2_h">TÄPNE protsessianalüüs</h5>
+              <span data-i18n="tm_w2_s">10 protsessi hinnatud · 5 tier-1</span>
+            </div>
+            <span class="level-badge level-shu">SHU</span>
+          </div>
+          <div class="tm-row">
+            <div class="tm-num done">03</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w3_h">Telegrami boti vundament</h5>
+              <span data-i18n="tm_w3_s">n8n + Telegram (veel ilma AI-ta)</span>
+            </div>
+            <span class="level-badge level-ha">HA</span>
+          </div>
+          <div class="tm-row">
+            <div class="tm-num done">04</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w4_h">KKK + Sisuloome hübriidid</h5>
+              <span data-i18n="tm_w4_s">AI lisatud · 3 osa · 1 briif → 5 kanalit</span>
+            </div>
+            <span class="level-badge level-haplus">HA+</span>
+          </div>
+          <div class="tm-row">
+            <div class="tm-num done">05</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w5_h">Andmed &amp; otsused hübriid</h5>
+              <span data-i18n="tm_w5_s">~250 tundi/aastas · Narva leid</span>
+            </div>
+            <span class="level-badge level-haplus">HA+</span>
+          </div>
+          <div class="tm-row">
+            <div class="tm-num done">06</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w6_h">AI strateegia süntees</h5>
+              <span data-i18n="tm_w6_s">~72 500€ · &lt;4 kuud tasuvus</span>
+            </div>
+            <span class="level-badge level-strategic">STRATEEGIA</span>
+          </div>
+          <div class="tm-row">
+            <div class="tm-num done">07</div>
+            <div class="tm-content">
+              <h5 data-i18n="tm_w7_h">Lõplik demo &amp; kaitsmine</h5>
+              <span data-i18n="tm_w7_s">3 töövoogu live · sertifikaat</span>
+            </div>
+            <span class="level-badge level-demo">DEMO</span>
+          </div>
+        </div>
+
+        <div class="timeline-legend">
+          <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#E8F0FF;border:2px solid #2A4FBE"></span><span data-i18n="tl_leg_shu">Shu — Õpi</span></div>
+          <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#FFF4E0;border:2px solid #B4791E"></span><span data-i18n="tl_leg_ha">Ha — Ehita</span></div>
+          <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#EFEBFB;border:2px solid #946A1C"></span><span data-i18n="tl_leg_haplus">Ha+ — Tootmine</span></div>
+          <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:linear-gradient(135deg,#1E2124,#946A1C)"></span><span data-i18n="tl_leg_strategic">Strateegiline</span></div>
+          <div class="timeline-legend-item"><span class="timeline-legend-dot" style="background:linear-gradient(135deg,#D4A340,#B4791E)"></span><span data-i18n="tl_leg_demo">Demo · Kaitstud</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SHEETS-TABS SECTION ===== -->
+  <section class="sheets-section">
+    <div class="section-inner">
+      <div class="section-tag" data-i18n="sheets_tag">Portfooliotööraamat</div>
+      <h2 class="section-title" data-i18n="sheets_title">Lahendused, mis sobivad sinu ärile</h2>
+      <p class="section-intro" data-i18n="sheets_intro">Iga nädal on tööraamatu üks leht. Vajuta vahekaardile, et projektide vahel liikuda — sama arhitektuur kui Google Sheetsil, koos auditit talunud mõõdikutega.</p>
+
+      <div class="sheet">
+        <div class="sheet-toolbar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="filename" data-i18n="sheet_filename">tsizov-portfolio-2026.xlsx — 02Signal</span>
+        </div>
+
+        <div class="sheet-content" id="sheetContent">
+          <div class="sheet-cell active" data-cell="w1">
+            <div class="sheet-ref">A1 · NÄDAL 01</div>
+            <h3 data-i18n="cell_w1_h">Klientide segmenteerimise raamistik</h3>
+            <p class="lead" data-i18n="cell_w1_p">Andmepõhine 5 kliendisegmendi raamistik õppeprojektile UrbanStyle.ltd, koostatud Claude'iga strateegilise konsultandina. Analüüs lõpeb 6-kuulise teekaardiga turundusjuhile.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>~60,000€</strong><span data-i18n="cell_w1_m1">Arvutuslik aastane tulumõju</span></div>
+              <div class="sheet-metric"><strong>1.4M€</strong><span data-i18n="cell_w1_m2">Lojaalsussegmendi tulu juhtumis</span></div>
+              <div class="sheet-metric"><strong>5</strong><span data-i18n="cell_w1_m3">Eristuvat kliendisegmenti</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w2">
+            <div class="sheet-ref">A2 · NÄDAL 02</div>
+            <h3 data-i18n="cell_w2_h">TÄPNE protsessianalüüs</h3>
+            <p class="lead" data-i18n="cell_w2_p">Süstemaatiline 1–5 hindamine 10 äriprotsessi kohta Eesti TÄPNE raamistiku järgi (sagedus, äratuntavus, struktuur, nähtav väärtus, ennustatavus). Raamistik sunnib ausat hindamist — ja paljastab, kus intuitsioon eksis.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>10/10</strong><span data-i18n="cell_w2_m1">Hinnatud protsessi</span></div>
+              <div class="sheet-metric"><strong>2×25/25</strong><span data-i18n="cell_w2_m2">Müügiaruanded, lojaalsusprogrammi haldus</span></div>
+              <div class="sheet-metric"><strong>5</strong><span data-i18n="cell_w2_m3">AI-prioriteediks valitud protsessi</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w3">
+            <div class="sheet-ref">A3 · NÄDAL 03</div>
+            <h3 data-i18n="cell_w3_h">FAQ Telegrami bot</h3>
+            <p class="lead" data-i18n="cell_w3_p">Brändiga Telegrami bot klienditeeninduseks õppeprojektis UrbanStyle.ltd, ühendatud n8n-töövooga. Alus AI-versioonile: õppeandmetes ~75% klientide küsimustest kordub ja sobib botile.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>@DmitriTsizov_bot</strong><span data-i18n="cell_w3_m1">Töötav demo</span></div>
+              <div class="sheet-metric"><strong>2 nodes</strong><span data-i18n="cell_w3_m2">Trigger + Action — n8n muster</span></div>
+              <div class="sheet-metric"><strong>75%</strong><span data-i18n="cell_w3_m3">Klientide päringutest botile vastatav</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w41">
+            <div class="sheet-ref">A4 · NÄDAL 04.1</div>
+            <h3 data-i18n="cell_w41_h">AI-toega FAQ bot</h3>
+            <p class="lead" data-i18n="cell_w41_p">Bot täiendatud AI-ga — mõistab klientide küsimusi eesti keeles ja vastab KKK teadmistebaasist, kasutades Groq llama-3.1-8b-instant mudelit. KKK-välised küsimused käivitavad viisaka „ma ei tea, võta ühendust inimesega" vastuse. Hallutsinatsioone pole.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>~5s</strong><span data-i18n="cell_w41_m1">Keskmine vastamisaeg</span></div>
+              <div class="sheet-metric"><strong>3/3</strong><span data-i18n="cell_w41_m2">Testistsenaariumi läbitud</span></div>
+              <div class="sheet-metric"><strong>0</strong><span data-i18n="cell_w41_m3">Hallutsinatsiooni (kaitstud prompti abil)</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w42">
+            <div class="sheet-ref">A5 · NÄDAL 04.2</div>
+            <h3 data-i18n="cell_w42_h">Sisuloome töövoog v1.0</h3>
+            <p class="lead" data-i18n="cell_w42_p">Form → Code (CSV otsing) → AI → Telegram. Brändihääle reeglid elavad koodis, mitte PDF-is. AI ei saa väljamõelda turundusväiteid, sest piirangud on sisendis sees, mitte lootuse kombel juhisesse lisatud.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>~10s</strong><span data-i18n="cell_w42_m1">Iga genereeritud kavandi kohta</span></div>
+              <div class="sheet-metric"><strong>llama-3.3-70b</strong><span data-i18n="cell_w42_m2">Groqi mudel töövoos</span></div>
+              <div class="sheet-metric"><strong>3</strong><span data-i18n="cell_w42_m3">Lõpust lõpuni testitud kampaaniat</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w43">
+            <div class="sheet-ref">A6 · NÄDAL 04.3</div>
+            <h3 data-i18n="cell_w43_h">Sisuloome Hybrid v1.1</h3>
+            <p class="lead" data-i18n="cell_w43_p">Kolm sisendtriggerit (Form, Telegram, Schedule) söödavad ühte AI-loogikat, genereerides ühest briifist viis kanalispetsiifilist kavandit. Täielik human-in-the-loop koos PARANDA: tagasisidega. „1 briif = 5 kanalit" töövoog.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>3 → 5</strong><span data-i18n="cell_w43_m1">Triggerit → väljundkanalit</span></div>
+              <div class="sheet-metric"><strong>75 min</strong><span data-i18n="cell_w43_m2">Säästetud iga käivituse kohta</span></div>
+              <div class="sheet-metric"><strong>Published</strong><span data-i18n="cell_w43_m3">Töötab Europe/Tallinna ajavööndis</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w5">
+            <div class="sheet-ref">A7 · NÄDAL 05</div>
+            <h3 data-i18n="cell_w5_h">Andmeraport Hybrid v1.0</h3>
+            <p class="lead" data-i18n="cell_w5_p">Töö jaotamine deterministliku loogika (Code node arvutab iga numbri) ja loomingulise AI vahel (kirjutab proosa numbrite ümber). Narva avastus: 5,96% käibest vs 12% KPI eesmärk — kuid see on tarne-, mitte nõudlusprobleem.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>~250 h/year</strong><span data-i18n="cell_w5_m1">Arvutuslik sääst aruandluses</span></div>
+              <div class="sheet-metric"><strong>~12,500€</strong><span data-i18n="cell_w5_m2">Arvutuslik aastane kulude sääst</span></div>
+              <div class="sheet-metric"><strong>11 cols</strong><span data-i18n="cell_w5_m3">Raportid logi = otsuste ajalugu</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w6">
+            <div class="sheet-ref">A8 · NÄDAL 06</div>
+            <h3 data-i18n="cell_w6_h">AI strateegia süntees</h3>
+            <p class="lead" data-i18n="cell_w6_p">Nädalad 1–5 üheks soovituseks õppeettevõtte nõukogule: kolm automaatikat, segmenteerimise järeldus ja TÄPNE prioriteedid. Otsus: AI-taristu toetab laienemist Riiga, kuid ainult kolm protsessi kümnest vajavad päriselt AI-d. Ülejäänud jäävad käsitsi või liiguvad SaaS-i.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>~72.5k€</strong><span data-i18n="cell_w6_m1">Arvutuslik väärtus aastas</span></div>
+              <div class="sheet-metric"><strong>&lt;4 mo</strong><span data-i18n="cell_w6_m2">Arvutuslik tasuvusaeg</span></div>
+              <div class="sheet-metric"><strong>3 of 10</strong><span data-i18n="cell_w6_m3">Protsessi, mis on tõeliselt AI</span></div>
+            </div>
+          </div>
+
+          <div class="sheet-cell" data-cell="w7">
+            <div class="sheet-ref">A9 · NÄDAL 07</div>
+            <h3 data-i18n="cell_w7_h">Lõplik demo — portfoolio kaitsmine</h3>
+            <p class="lead" data-i18n="cell_w7_p">02Signali programmi lõpudemo: kogu portfoolio elav esitlus, kus UrbanStyle'i tegevjuhi ja nõukogu rollid kuulusid õppeülesandesse. Kolm töötavat töövoogu, kuue nädala töö 30 minutiga. Mürast signaaliks. Käsitsitööst automaatikaks.</p>
+            <div class="sheet-metrics">
+              <div class="sheet-metric"><strong>30 min</strong><span data-i18n="cell_w7_m1">Elav lõpudemo</span></div>
+              <div class="sheet-metric"><strong>3 / 3</strong><span data-i18n="cell_w7_m2">Töövoogu näidati töös</span></div>
+              <div class="sheet-metric"><strong>Pass</strong><span data-i18n="cell_w7_m3">02Signal sertifitseerimine</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-tabs" id="sheetTabs">
+          <button class="sheet-tab-nav" aria-label="Scroll left">‹</button>
+          <button class="sheet-tab active" data-tab="w1">Nädal 01</button>
+          <button class="sheet-tab" data-tab="w2">Nädal 02</button>
+          <button class="sheet-tab" data-tab="w3">Nädal 03</button>
+          <button class="sheet-tab" data-tab="w41">Nädal 04.1</button>
+          <button class="sheet-tab" data-tab="w42">Nädal 04.2</button>
+          <button class="sheet-tab" data-tab="w43">Nädal 04.3</button>
+          <button class="sheet-tab" data-tab="w5">Nädal 05</button>
+          <button class="sheet-tab" data-tab="w6">Nädal 06</button>
+          <button class="sheet-tab" data-tab="w7">Nädal 07</button>
+          <button class="sheet-tab-nav" aria-label="Scroll right">›</button>
+          <button class="sheet-tab-add" aria-label="Coming soon" title="Coming soon">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3 CARDS ===== -->
+  <section id="portfolio">
+    <div class="section-inner">
+      <div class="section-tag" data-i18n="cards_tag">Portfoolio</div>
+      <h2 class="section-title" data-i18n="cards_title">Mida olen ehitanud</h2>
+      <p class="section-intro" data-i18n="cards_intro">n8n-automaatikad õppeprojektist UrbanStyle.ltd ja minu enda kauplemissüsteemid, mida ise kasutan.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-image cockpit">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg1" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl1" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="200" fill="url(#bg1)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">STRUCTURE · TOP-DOWN</text><rect x="20" y="138" width="270" height="18" fill="#2BB39A" fill-opacity=".09"/><path d="M20 52H300" stroke="#8FA3B8" stroke-opacity=".55" stroke-dasharray="4 4"/><path class="draw" pathLength="1" d="M20.0 170.0L300.0 62.0" fill="none" stroke="#D9A441" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85"/><path class="draw" pathLength="1" d="M22.0 158.0L52.0 126.0L72.0 140.0L104.0 100.0L124.0 116.0L158.0 78.0L178.0 96.0L214.0 58.0L234.0 72.0L292.0 40.0" fill="none" stroke="#7CF0C9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl1)"/><g class="pop" style="--d:0.1s"><circle cx="104" cy="100" r="2.4" fill="#7CF0C9"/><text x="104" y="94" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">HH</text></g><g class="pop" style="--d:0.1s"><circle cx="158" cy="78" r="2.4" fill="#7CF0C9"/><text x="158" y="72" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">HH</text></g><g class="pop" style="--d:0.1s"><circle cx="214" cy="58" r="2.4" fill="#7CF0C9"/><text x="214" y="52" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">HH</text></g><g class="pop" style="--d:0.25s"><circle cx="72" cy="140" r="2.4" fill="#D9A441"/><text x="72" y="152" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="middle">HL</text></g><g class="pop" style="--d:0.25s"><circle cx="124" cy="116" r="2.4" fill="#D9A441"/><text x="124" y="128" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="middle">HL</text></g><g class="pop" style="--d:0.25s"><circle cx="178" cy="96" r="2.4" fill="#D9A441"/><text x="178" y="108" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="middle">HL</text></g><g class="pop" style="--d:0.4s"><rect x="232" y="160" width="20" height="13" rx="2" fill="none" stroke="#7CF0C9" stroke-opacity=".6"/><text x="242" y="169.5" font-family="'DM Sans',Arial,sans-serif" font-size="6" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">W</text><rect x="256" y="160" width="20" height="13" rx="2" fill="none" stroke="#7CF0C9" stroke-opacity=".6"/><text x="266" y="169.5" font-family="'DM Sans',Arial,sans-serif" font-size="6" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">D</text><rect x="280" y="160" width="20" height="13" rx="2" fill="none" stroke="#7CF0C9" stroke-opacity=".6"/><text x="290" y="169.5" font-family="'DM Sans',Arial,sans-serif" font-size="6" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">H4</text></g></svg></div>
+            <div class="canopy card-image-1"><span class="hinge"></span><span class="glare"></span><div class="card-icon">STRATEGY</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag" data-i18n="card1_tag">Andmed oletuste asemel</div>
+            <h3 data-i18n="card1_title">Strateegia &amp; analüüs</h3>
+            <p data-i18n="card1_desc">Klientide segmenteerimine, Eesti TÄPNE protsessiraamistik ja andmepõhine teekaart. Õppeprojekt UrbanStyle.ltd.</p>
+            <a href="#case-week1" class="card-cta" data-i18n="card1_cta">Vaata analüüsi</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-image cockpit">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg2" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl2" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="200" fill="url(#bg2)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">AUTO · SIGNALS</text><rect x="23.9" y="179.1" width="6" height="6.9" fill="#8FA3B8" fill-opacity=".28"/><rect x="33.8" y="175.5" width="6" height="10.5" fill="#8FA3B8" fill-opacity=".28"/><rect x="43.6" y="177.6" width="6" height="8.4" fill="#8FA3B8" fill-opacity=".28"/><rect x="53.5" y="174.8" width="6" height="11.2" fill="#8FA3B8" fill-opacity=".28"/><rect x="63.4" y="174.5" width="6" height="11.5" fill="#8FA3B8" fill-opacity=".28"/><rect x="73.2" y="181.2" width="6" height="4.8" fill="#8FA3B8" fill-opacity=".28"/><rect x="83.1" y="181.8" width="6" height="4.2" fill="#8FA3B8" fill-opacity=".28"/><rect x="92.9" y="172.0" width="6" height="14.0" fill="#8FA3B8" fill-opacity=".28"/><rect x="102.8" y="178.9" width="6" height="7.1" fill="#8FA3B8" fill-opacity=".28"/><rect x="112.6" y="179.2" width="6" height="6.8" fill="#8FA3B8" fill-opacity=".28"/><rect x="122.5" y="170.1" width="6" height="15.9" fill="#8FA3B8" fill-opacity=".28"/><rect x="132.4" y="176.4" width="6" height="9.6" fill="#8FA3B8" fill-opacity=".28"/><rect x="142.2" y="172.0" width="6" height="14.0" fill="#8FA3B8" fill-opacity=".28"/><rect x="152.1" y="176.3" width="6" height="9.7" fill="#8FA3B8" fill-opacity=".28"/><rect x="161.9" y="174.3" width="6" height="11.7" fill="#8FA3B8" fill-opacity=".28"/><rect x="171.8" y="180.2" width="6" height="5.8" fill="#8FA3B8" fill-opacity=".28"/><rect x="181.6" y="174.4" width="6" height="11.6" fill="#8FA3B8" fill-opacity=".28"/><rect x="191.5" y="171.6" width="6" height="14.4" fill="#8FA3B8" fill-opacity=".28"/><rect x="201.4" y="175.7" width="6" height="10.3" fill="#8FA3B8" fill-opacity=".28"/><rect x="211.2" y="173.1" width="6" height="12.9" fill="#8FA3B8" fill-opacity=".28"/><rect x="221.1" y="173.9" width="6" height="12.1" fill="#8FA3B8" fill-opacity=".28"/><rect x="230.9" y="181.2" width="6" height="4.8" fill="#8FA3B8" fill-opacity=".28"/><rect x="240.8" y="172.9" width="6" height="13.1" fill="#8FA3B8" fill-opacity=".28"/><rect x="250.6" y="174.9" width="6" height="11.1" fill="#8FA3B8" fill-opacity=".28"/><rect x="260.5" y="178.4" width="6" height="7.6" fill="#8FA3B8" fill-opacity=".28"/><rect x="270.4" y="181.6" width="6" height="4.4" fill="#8FA3B8" fill-opacity=".28"/><rect x="280.2" y="171.6" width="6" height="14.4" fill="#8FA3B8" fill-opacity=".28"/><rect x="290.1" y="176.3" width="6" height="9.7" fill="#8FA3B8" fill-opacity=".28"/><g class="cdl"><path d="M26.9 137.5V143.2" stroke="#C85C6B" stroke-width=".9"/><rect x="24.1" y="138.4" width="5.7" height="2.1" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M36.8 137.8V142.2" stroke="#2BB39A" stroke-width=".9"/><rect x="33.9" y="140.1" width="5.7" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M46.6 134.8V140.7" stroke="#2BB39A" stroke-width=".9"/><rect x="43.8" y="137.0" width="5.7" height="3.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M56.5 128.6V137.7" stroke="#2BB39A" stroke-width=".9"/><rect x="53.6" y="129.2" width="5.7" height="7.8" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M66.4 122.7V130.0" stroke="#2BB39A" stroke-width=".9"/><rect x="63.5" y="126.0" width="5.7" height="3.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M76.2 122.4V129.7" stroke="#2BB39A" stroke-width=".9"/><rect x="73.4" y="125.0" width="5.7" height="1.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M86.1 115.7V128.8" stroke="#2BB39A" stroke-width=".9"/><rect x="83.2" y="117.5" width="5.7" height="7.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M95.9 114.1V123.3" stroke="#C85C6B" stroke-width=".9"/><rect x="93.1" y="117.5" width="5.7" height="4.4" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M105.8 121.1V125.0" stroke="#C85C6B" stroke-width=".9"/><rect x="102.9" y="121.9" width="5.7" height="1.6" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M115.6 117.3V125.9" stroke="#2BB39A" stroke-width=".9"/><rect x="112.8" y="118.3" width="5.7" height="5.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M125.5 116.6V125.4" stroke="#C85C6B" stroke-width=".9"/><rect x="122.6" y="118.3" width="5.7" height="4.8" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M135.4 122.5V133.7" stroke="#C85C6B" stroke-width=".9"/><rect x="132.5" y="123.1" width="5.7" height="9.5" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M145.2 126.2V134.1" stroke="#2BB39A" stroke-width=".9"/><rect x="142.4" y="128.1" width="5.7" height="4.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M155.1 123.2V129.5" stroke="#2BB39A" stroke-width=".9"/><rect x="152.2" y="125.2" width="5.7" height="2.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M164.9 114.6V126.4" stroke="#2BB39A" stroke-width=".9"/><rect x="162.1" y="117.5" width="5.7" height="7.7" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M174.8 112.6V120.9" stroke="#2BB39A" stroke-width=".9"/><rect x="171.9" y="114.8" width="5.7" height="2.6" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M184.6 106.4V118.7" stroke="#2BB39A" stroke-width=".9"/><rect x="181.8" y="107.8" width="5.7" height="7.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M194.5 105.9V112.8" stroke="#C85C6B" stroke-width=".9"/><rect x="191.6" y="107.8" width="5.7" height="2.0" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M204.4 102.0V110.3" stroke="#2BB39A" stroke-width=".9"/><rect x="201.5" y="104.1" width="5.7" height="5.6" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M214.2 90.0V106.5" stroke="#2BB39A" stroke-width=".9"/><rect x="211.4" y="93.1" width="5.7" height="11.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M224.1 87.0V96.0" stroke="#2BB39A" stroke-width=".9"/><rect x="221.2" y="88.5" width="5.7" height="4.6" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M233.9 86.1V91.6" stroke="#C85C6B" stroke-width=".9"/><rect x="231.1" y="88.5" width="5.7" height="1.1" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M243.8 80.8V91.7" stroke="#2BB39A" stroke-width=".9"/><rect x="240.9" y="84.6" width="5.7" height="5.1" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M253.6 83.9V87.4" stroke="#2BB39A" stroke-width=".9"/><rect x="250.8" y="84.5" width="5.7" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M263.5 78.6V87.8" stroke="#2BB39A" stroke-width=".9"/><rect x="260.6" y="82.5" width="5.7" height="2.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M273.4 80.7V87.3" stroke="#C85C6B" stroke-width=".9"/><rect x="270.5" y="82.5" width="5.7" height="2.1" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M283.2 82.5V86.5" stroke="#C85C6B" stroke-width=".9"/><rect x="280.4" y="84.6" width="5.7" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M293.1 81.6V88.6" stroke="#2BB39A" stroke-width=".9"/><rect x="290.2" y="82.2" width="5.7" height="3.3" rx=".6" fill="#2BB39A"/></g><path class="draw" pathLength="1" d="M26.9 140.5L36.8 140.3L46.6 139.2L56.5 136.7L66.4 133.1L76.2 129.3L86.1 124.4L95.9 122.6L105.8 122.0L115.6 120.3L125.5 121.7L135.4 124.4L145.2 125.5L155.1 127.2L164.9 125.8L174.8 121.4L184.6 116.3L194.5 112.5L204.4 109.1L214.2 103.7L224.1 98.9L233.9 93.8L243.8 89.0L253.6 86.8L263.5 85.3L273.4 84.0L283.2 84.2L293.1 83.7" fill="none" stroke="#D9A441" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl2)"/><g class="pop" style="--d:0.38s"><path d="M115.6 129.9l4.5 7h-9z" fill="#7CF0C9"/></g><g class="pop" style="--d:0.54s"><path d="M194.5 116.8l4.5 7h-9z" fill="#7CF0C9"/></g><g class="pop" style="--d:0.64s"><path d="M243.8 76.8l4.5-7h-9z" fill="#C85C6B"/></g><path class="draw" pathLength="1" d="M196.0 30.0L272.0 30.0" fill="none" stroke="#7CF0C9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><g class="pop" style="--d:0.05s"><rect x="184" y="21" width="24" height="18" rx="5" fill="#17191C" stroke="#7CF0C9" stroke-opacity=".75"/><text x="196" y="33" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">⚡</text></g><g class="pop" style="--d:0.05s"><rect x="222" y="21" width="24" height="18" rx="5" fill="#17191C" stroke="#7CF0C9" stroke-opacity=".75"/><text x="234" y="33" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">{ }</text></g><g class="pop" style="--d:0.05s"><rect x="260" y="21" width="24" height="18" rx="5" fill="#17191C" stroke="#7CF0C9" stroke-opacity=".75"/><text x="272" y="33" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">➤</text></g></svg></div>
+            <div class="canopy card-image-2"><span class="hinge"></span><span class="glare"></span><div class="card-icon">AUTOMATIONS</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag" data-i18n="card2_tag">Rutiin liigub töövoogudesse</div>
+            <h3 data-i18n="card2_title">Automaatikad n8n-is</h3>
+            <p data-i18n="card2_desc">Telegrami KKK-bot hallutsinatsioonikaitsega, sisuhübriid v1.1 (1 lähteülesanne → 5 kanalit) ja iganädalased aruanded: täpne matemaatika pluss AI-narratiiv.</p>
+            <a href="#case-week3" class="card-cta" data-i18n="card2_cta">Vaata töövoogusid</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-image cockpit">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg3" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl3" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="cone3" x1="0" x2="1"><stop offset="0" stop-color="#7CF0C9" stop-opacity=".22"/><stop offset="1" stop-color="#7CF0C9" stop-opacity=".02"/></linearGradient></defs><rect width="320" height="200" fill="url(#bg3)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">SCENARIOS · NEXT</text><path d="M172.0 105.2L300 40V172Z" fill="url(#cone3)"/><path d="M172.0 36V186" stroke="#EFE6CF" stroke-opacity=".45" stroke-dasharray="3 3"/><text x="176" y="44" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="start">NOW</text><path class="draw" pathLength="1" d="M22.0 127.0L28.0 127.4L34.0 132.6L40.0 131.7L46.0 131.4L52.0 132.2L58.0 127.6L64.0 127.4L70.0 128.7L76.0 132.1L82.0 126.4L88.0 123.4L94.0 117.6L100.0 121.3L106.0 123.4L112.0 117.0L118.0 122.9L124.0 128.7L130.0 130.3L136.0 131.4L142.0 126.5L148.0 119.7L154.0 119.7L160.0 113.5L166.0 109.0L172.0 105.2" fill="none" stroke="#7CF0C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)"/><path class="draw" pathLength="1" d="M172.0 105.2L236.0 86.6L274.0 56.0" fill="none" stroke="#2BB39A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)" style="transition-delay:0.9s"/><g class="pop" style="--d:1.1s"><circle cx="274" cy="56" r="2.4" fill="#2BB39A"/><text x="280" y="58.5" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#2BB39A" text-anchor="start">BULL</text></g><path class="draw" pathLength="1" d="M172.0 105.2L236.0 105.2L274.0 99.2" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)" style="transition-delay:1.02s"/><g class="pop" style="--d:1.2200000000000002s"><circle cx="274" cy="99.17669857072197" r="2.4" fill="#D9A441"/><text x="280" y="101.67669857072197" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="start">BASE</text></g><path class="draw" pathLength="1" d="M172.0 105.2L236.0 128.6L274.0 160.0" fill="none" stroke="#C85C6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)" style="transition-delay:1.1400000000000001s"/><g class="pop" style="--d:1.34s"><circle cx="274" cy="160" r="2.4" fill="#C85C6B"/><text x="280" y="162.5" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#C85C6B" text-anchor="start">BEAR</text></g></svg></div>
+            <div class="canopy card-image-3"><span class="hinge"></span><span class="glare"></span><div class="card-icon">SÜNTEES</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag" data-i18n="card3_tag">Viis nädalat analüüsi, üks otsus</div>
+            <h3 data-i18n="card3_title">Strateegiline süntees</h3>
+            <p data-i18n="card3_desc">Viis nädalat analüüsi ühes soovituses õppeettevõtte laienemiseks Riiga: arvutuslikult ~72 500 € aastas, tasuvus alla 4 kuu ja aus osa „mida AI ei lahenda“.</p>
+            <a href="#case-week6" class="card-cta" data-i18n="card3_cta">Vaata strateegiat</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-image cockpit">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg4" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl4" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="200" fill="url(#bg4)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">POSITION · RISK 1%</text><g class="cdl"><path d="M24.5 89.4V100.0" stroke="#2BB39A" stroke-width=".9"/><rect x="21.9" y="93.5" width="5.2" height="2.1" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M33.5 89.4V99.9" stroke="#C85C6B" stroke-width=".9"/><rect x="30.9" y="93.5" width="5.2" height="1.4" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M42.5 92.1V122.1" stroke="#C85C6B" stroke-width=".9"/><rect x="39.9" y="94.9" width="5.2" height="22.1" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M51.5 108.4V118.0" stroke="#2BB39A" stroke-width=".9"/><rect x="48.9" y="113.3" width="5.2" height="3.7" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M60.5 111.6V126.2" stroke="#C85C6B" stroke-width=".9"/><rect x="57.9" y="113.3" width="5.2" height="9.8" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M69.5 122.5V129.6" stroke="#C85C6B" stroke-width=".9"/><rect x="66.9" y="123.1" width="5.2" height="5.0" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M78.5 123.1V140.7" stroke="#C85C6B" stroke-width=".9"/><rect x="75.9" y="128.0" width="5.2" height="8.5" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M87.5 130.1V137.7" stroke="#2BB39A" stroke-width=".9"/><rect x="84.9" y="134.5" width="5.2" height="2.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M96.5 121.6V135.0" stroke="#2BB39A" stroke-width=".9"/><rect x="93.9" y="122.7" width="5.2" height="11.7" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M105.5 112.9V124.3" stroke="#2BB39A" stroke-width=".9"/><rect x="102.9" y="114.4" width="5.2" height="8.3" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M114.5 103.7V116.3" stroke="#2BB39A" stroke-width=".9"/><rect x="111.9" y="108.5" width="5.2" height="5.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M123.5 105.4V113.6" stroke="#C85C6B" stroke-width=".9"/><rect x="120.9" y="108.5" width="5.2" height="1.3" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M132.5 104.7V131.5" stroke="#C85C6B" stroke-width=".9"/><rect x="129.9" y="109.8" width="5.2" height="17.8" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M141.5 115.0V129.5" stroke="#2BB39A" stroke-width=".9"/><rect x="138.9" y="119.8" width="5.2" height="7.7" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M150.5 118.5V136.3" stroke="#C85C6B" stroke-width=".9"/><rect x="147.9" y="119.8" width="5.2" height="15.2" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M159.5 133.1V148.5" stroke="#C85C6B" stroke-width=".9"/><rect x="156.9" y="135.1" width="5.2" height="10.0" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M168.5 139.8V147.2" stroke="#2BB39A" stroke-width=".9"/><rect x="165.9" y="143.6" width="5.2" height="1.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M177.5 129.5V146.5" stroke="#2BB39A" stroke-width=".9"/><rect x="174.9" y="134.0" width="5.2" height="9.6" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M186.5 126.7V138.0" stroke="#2BB39A" stroke-width=".9"/><rect x="183.9" y="129.5" width="5.2" height="4.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M195.5 124.2V130.1" stroke="#2BB39A" stroke-width=".9"/><rect x="192.9" y="129.4" width="5.2" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="pop" style="--d:0s"><rect x="204" y="81.4" width="92" height="48.0" fill="#2BB39A" fill-opacity=".22" stroke="#2BB39A" stroke-opacity=".6"/><rect x="204" y="129.4" width="92" height="16.0" fill="#C85C6B" fill-opacity=".25" stroke="#C85C6B" stroke-opacity=".6"/></g><path class="draw" pathLength="1" d="M204.0 129.4L296.0 129.4" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9"/><path class="draw" pathLength="1" d="M204.0 129.4L232.0 115.4L252.0 123.4L278.0 95.4L292.0 85.4" fill="none" stroke="#7CF0C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl4)" stroke-dasharray="0" style="transition-delay:.8s"/><g class="pop" style="--d:0.3s"><text x="292" y="77.44238438379872" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#2BB39A" text-anchor="end">TARGET</text><text x="292" y="126.44238438379872" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#FFFFFF" text-anchor="end">ENTRY</text><text x="292" y="154.44238438379872" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#C85C6B" text-anchor="end">STOP</text></g><g class="pop" style="--d:0.6s"><rect x="222" y="98.4" width="46" height="14" rx="7" fill="#17191C" stroke="#D9A441"/><text x="245" y="108.04238438379872" font-family="'DM Sans',Arial,sans-serif" font-size="6.8" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="middle">R:R 3:1</text></g></svg></div>
+            <div class="canopy card-image-4"><span class="hinge"></span><span class="glare"></span><div class="card-icon">CALCULATOR</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag" data-i18n="card4_tag">Mitu aktsiat — sekundiga</div>
+            <h3 data-i18n="card4_title">Tehingukalkulaator</h3>
+            <p data-i18n="card4_desc">Arvutab, mitu täisaktsiat su kapitali eest osta saab, ja näitab ülejäävat raha. EKP kursid reaalajas, töötab otse brauseris.</p>
+            <a href="../trading-calculator.html" class="card-cta" data-i18n="card4_cta">Ava tööriist</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-image cockpit">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg5" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl5" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="320" height="200" fill="url(#bg5)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">TRADE PLAN · LIQUIDITY</text><g class="cdl"><path d="M24.7 101.1V107.1" stroke="#C85C6B" stroke-width=".9"/><rect x="22.0" y="102.9" width="5.4" height="2.5" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M34.0 104.4V109.3" stroke="#C85C6B" stroke-width=".9"/><rect x="31.3" y="105.4" width="5.4" height="1.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M43.3 105.8V110.5" stroke="#C85C6B" stroke-width=".9"/><rect x="40.6" y="107.3" width="5.4" height="1.8" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M52.7 108.6V118.7" stroke="#C85C6B" stroke-width=".9"/><rect x="50.0" y="109.1" width="5.4" height="8.4" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M62.0 116.8V121.1" stroke="#C85C6B" stroke-width=".9"/><rect x="59.3" y="117.5" width="5.4" height="1.6" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M71.3 118.2V121.5" stroke="#C85C6B" stroke-width=".9"/><rect x="68.6" y="119.1" width="5.4" height="1.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M80.7 110.1V123.2" stroke="#2BB39A" stroke-width=".9"/><rect x="78.0" y="112.0" width="5.4" height="9.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M90.0 110.9V113.1" stroke="#2BB39A" stroke-width=".9"/><rect x="87.3" y="111.4" width="5.4" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M99.3 108.2V113.8" stroke="#2BB39A" stroke-width=".9"/><rect x="96.6" y="108.9" width="5.4" height="2.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M108.7 107.7V111.0" stroke="#2BB39A" stroke-width=".9"/><rect x="106.0" y="108.5" width="5.4" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M118.0 106.2V115.1" stroke="#C85C6B" stroke-width=".9"/><rect x="115.3" y="108.5" width="5.4" height="5.1" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M127.3 112.5V115.4" stroke="#C85C6B" stroke-width=".9"/><rect x="124.6" y="113.7" width="5.4" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M136.7 113.4V122.1" stroke="#C85C6B" stroke-width=".9"/><rect x="134.0" y="113.9" width="5.4" height="6.0" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M146.0 117.9V123.9" stroke="#C85C6B" stroke-width=".9"/><rect x="143.3" y="120.0" width="5.4" height="3.0" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M155.3 112.9V124.9" stroke="#2BB39A" stroke-width=".9"/><rect x="152.6" y="115.1" width="5.4" height="7.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M164.7 112.2V117.0" stroke="#2BB39A" stroke-width=".9"/><rect x="162.0" y="113.8" width="5.4" height="1.3" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M174.0 112.4V117.8" stroke="#C85C6B" stroke-width=".9"/><rect x="171.3" y="113.8" width="5.4" height="1.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M183.3 110.0V117.9" stroke="#2BB39A" stroke-width=".9"/><rect x="180.6" y="112.3" width="5.4" height="3.4" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M192.7 110.4V113.7" stroke="#2BB39A" stroke-width=".9"/><rect x="190.0" y="111.6" width="5.4" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M202.0 109.1V116.1" stroke="#C85C6B" stroke-width=".9"/><rect x="199.3" y="111.6" width="5.4" height="3.3" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M211.3 114.2V122.6" stroke="#C85C6B" stroke-width=".9"/><rect x="208.6" y="114.9" width="5.4" height="5.8" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M220.7 114.7V122.1" stroke="#2BB39A" stroke-width=".9"/><rect x="218.0" y="116.1" width="5.4" height="4.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M230.0 113.7V139.0" stroke="#C85C6B" stroke-width=".9"/><rect x="227.3" y="116.1" width="5.4" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M239.3 112.5V119.6" stroke="#2BB39A" stroke-width=".9"/><rect x="236.6" y="114.7" width="5.4" height="2.3" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M248.7 110.1V116.5" stroke="#2BB39A" stroke-width=".9"/><rect x="246.0" y="111.5" width="5.4" height="3.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M258.0 96.9V113.8" stroke="#2BB39A" stroke-width=".9"/><rect x="255.3" y="98.7" width="5.4" height="12.8" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M267.3 94.6V99.9" stroke="#2BB39A" stroke-width=".9"/><rect x="264.6" y="95.9" width="5.4" height="2.8" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M276.7 82.2V97.7" stroke="#2BB39A" stroke-width=".9"/><rect x="274.0" y="84.8" width="5.4" height="11.1" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M286.0 76.0V87.7" stroke="#2BB39A" stroke-width=".9"/><rect x="283.3" y="78.4" width="5.4" height="6.4" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M295.3 67.2V81.4" stroke="#2BB39A" stroke-width=".9"/><rect x="292.6" y="69.0" width="5.4" height="9.4" rx=".6" fill="#2BB39A"/></g><path class="draw" pathLength="1" d="M20.0 124.3L234.0 124.3" fill="none" stroke="#C85C6B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0" stroke-opacity=".8"/><g class="pop" style="--d:0.1s"><text x="24" y="134.32385900132851" font-family="'DM Sans',Arial,sans-serif" font-size="6.3" font-weight="700" letter-spacing=".8" fill="#C85C6B" text-anchor="start">LIQUIDITY</text></g><g class="pop" style="--d:0.35s"><circle cx="230.0" cy="139.0" r="5" fill="none" stroke="#7CF0C9" stroke-width="1.2"/><text x="238.0" y="141.96385900132853" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#7CF0C9" text-anchor="start">SWEEP</text></g><path class="draw" pathLength="1" d="M118.0 106.2L300.0 106.2" fill="none" stroke="#D9A441" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="transition-delay:.9s"/><g class="pop" style="--d:0.9s"><text x="298" y="102.23327934062978" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="end">BOS</text></g></svg></div>
+            <div class="canopy card-image-5"><span class="hinge"></span><span class="glare"></span><div class="card-icon">RESEARCH</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag" data-i18n="card5_tag">Plaan enne sisenemist</div>
+            <h3 data-i18n="card5_title">Aktsiate uuring & kauplemisplaanid</h3>
+            <p data-i18n="card5_desc">Ülevalt-alla analüüs, likviidsus ja turustruktuur, ranged riskireeglid — üheks kirjalikuks tehinguplaaniks. Päris NVDA juhtum. Hariv materjal, mitte investeerimisnõu.</p>
+            <a href="../stock-research.html" class="card-cta" data-i18n="card5_cta">Loe peatükki</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-image cockpit">
+            <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg6" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl6" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="sw6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7CF0C9" stop-opacity="0"/><stop offset="1" stop-color="#7CF0C9" stop-opacity=".55"/></linearGradient></defs><rect width="320" height="200" fill="url(#bg6)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">LIVE · DAILY SCAN</text><circle class="blink" cx="104" cy="27.5" r="2.4" fill="#7CF0C9"/><g class="cdl"><path d="M23.8 151.2V153.4" stroke="#C85C6B" stroke-width=".9"/><rect x="21.6" y="152.4" width="4.4" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M31.5 146.8V154.1" stroke="#2BB39A" stroke-width=".9"/><rect x="29.3" y="147.2" width="4.4" height="5.4" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M39.2 143.8V148.8" stroke="#2BB39A" stroke-width=".9"/><rect x="36.9" y="144.5" width="4.4" height="2.8" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M46.8 143.4V145.7" stroke="#2BB39A" stroke-width=".9"/><rect x="44.6" y="143.9" width="4.4" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M54.5 139.4V145.7" stroke="#2BB39A" stroke-width=".9"/><rect x="52.3" y="140.7" width="4.4" height="3.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M62.2 139.8V142.7" stroke="#C85C6B" stroke-width=".9"/><rect x="59.9" y="140.7" width="4.4" height="1.3" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M69.8 134.8V143.6" stroke="#2BB39A" stroke-width=".9"/><rect x="67.6" y="137.0" width="4.4" height="5.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M77.5 131.4V138.9" stroke="#2BB39A" stroke-width=".9"/><rect x="75.3" y="132.6" width="4.4" height="4.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M85.2 131.5V136.5" stroke="#C85C6B" stroke-width=".9"/><rect x="82.9" y="132.6" width="4.4" height="2.2" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M92.8 126.5V135.4" stroke="#2BB39A" stroke-width=".9"/><rect x="90.6" y="127.8" width="4.4" height="7.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M100.5 126.9V129.5" stroke="#C85C6B" stroke-width=".9"/><rect x="98.3" y="127.8" width="4.4" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M108.2 121.7V130.6" stroke="#2BB39A" stroke-width=".9"/><rect x="105.9" y="122.5" width="4.4" height="6.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M115.8 119.4V123.7" stroke="#2BB39A" stroke-width=".9"/><rect x="113.6" y="120.0" width="4.4" height="2.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M123.5 119.5V122.0" stroke="#C85C6B" stroke-width=".9"/><rect x="121.3" y="120.0" width="4.4" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M131.2 115.0V122.3" stroke="#2BB39A" stroke-width=".9"/><rect x="128.9" y="115.7" width="4.4" height="5.0" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M138.8 114.2V121.4" stroke="#C85C6B" stroke-width=".9"/><rect x="136.6" y="115.7" width="4.4" height="3.5" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M146.5 116.1V119.9" stroke="#2BB39A" stroke-width=".9"/><rect x="144.3" y="116.6" width="4.4" height="2.7" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M154.2 110.9V117.2" stroke="#2BB39A" stroke-width=".9"/><rect x="151.9" y="111.4" width="4.4" height="5.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M161.8 106.6V112.6" stroke="#2BB39A" stroke-width=".9"/><rect x="159.6" y="108.8" width="4.4" height="2.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M169.5 105.0V109.5" stroke="#2BB39A" stroke-width=".9"/><rect x="167.3" y="106.7" width="4.4" height="2.2" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M177.2 101.7V108.3" stroke="#2BB39A" stroke-width=".9"/><rect x="174.9" y="102.5" width="4.4" height="4.1" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M184.8 96.4V104.1" stroke="#2BB39A" stroke-width=".9"/><rect x="182.6" y="97.0" width="4.4" height="5.5" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M192.5 96.3V98.9" stroke="#C85C6B" stroke-width=".9"/><rect x="190.3" y="97.0" width="4.4" height="0.9" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M200.2 95.0V98.6" stroke="#2BB39A" stroke-width=".9"/><rect x="197.9" y="97.4" width="4.4" height="0.9" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M207.8 95.1V102.6" stroke="#C85C6B" stroke-width=".9"/><rect x="205.6" y="97.4" width="4.4" height="4.3" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M215.5 101.1V105.4" stroke="#C85C6B" stroke-width=".9"/><rect x="213.3" y="101.7" width="4.4" height="2.6" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M223.2 99.3V120.9" stroke="#2BB39A" stroke-width=".9"/><rect x="220.9" y="100.9" width="4.4" height="3.4" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M230.8 99.2V104.8" stroke="#C85C6B" stroke-width=".9"/><rect x="228.6" y="100.9" width="4.4" height="1.3" rx=".6" fill="#C85C6B"/></g><g class="cdl"><path d="M238.5 93.8V104.0" stroke="#2BB39A" stroke-width=".9"/><rect x="236.3" y="95.7" width="4.4" height="6.4" rx=".6" fill="#2BB39A"/></g><g class="cdl"><path d="M246.2 87.8V96.8" stroke="#2BB39A" stroke-width=".9"/><rect x="243.9" y="90.0" width="4.4" height="5.8" rx=".6" fill="#2BB39A"/></g><path class="draw" pathLength="1" d="M23.8 152.7L31.5 150.0L39.2 148.1L46.8 147.1L54.5 145.8L62.2 143.7L69.8 141.6L77.5 139.2L85.2 137.4L92.8 134.8L100.5 132.1L108.2 129.2L115.8 126.7L123.5 123.9L131.2 121.5L138.8 119.6L146.5 118.5L154.2 116.7L161.8 114.4L169.5 112.5L177.2 109.2L184.8 105.3L192.5 102.6L200.2 100.3L207.8 99.3L215.5 99.6L223.2 100.4L230.8 101.3L238.5 100.9L246.2 98.6" fill="none" stroke="#D9A441" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl6)"/><path class="draw" pathLength="1" d="M23.8 159.7L31.5 157.0L39.2 155.2L46.8 154.1L54.5 152.9L62.2 152.3L69.8 151.1L77.5 149.7L85.2 148.8L92.8 147.4L100.5 146.3L108.2 144.9L115.8 143.6L123.5 142.4L131.2 139.8L138.8 137.8L146.5 135.8L154.2 133.5L161.8 131.2L169.5 128.7L177.2 126.2L184.8 123.7L192.5 121.0L200.2 118.9L207.8 117.0L215.5 115.6L223.2 114.3L230.8 113.0L238.5 111.5L246.2 109.4" fill="none" stroke="#8FA3B8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl6)" style="transition-delay:.55s"/><g class="pop" style="--d:0.5s"><path d="M223.2 126.9l5 8h-10z" fill="#7CF0C9"/><rect x="204.2" y="136.9" width="38" height="12" rx="6" fill="#17191C" stroke="#7CF0C9"/><text x="223.16666666666669" y="145.39290552564393" font-family="'DM Sans',Arial,sans-serif" font-size="6.3" font-weight="700" letter-spacing=".8" fill="#7CF0C9" text-anchor="middle">SIGNAL</text></g><g><circle cx="276" cy="70" r="26" fill="#7CF0C9" fill-opacity=".05" stroke="#7CF0C9" stroke-opacity=".45"/><circle cx="276" cy="70" r="15.6" fill="none" stroke="#7CF0C9" stroke-opacity=".25"/><circle cx="276" cy="70" r="5.7" fill="none" stroke="#7CF0C9" stroke-opacity=".25"/><path d="M250 70H302M276 44V96" stroke="#7CF0C9" stroke-opacity=".18"/><path class="sweep" d="M276 70L302 70A26 26 0 0 0 292.7 50.1Z" fill="url(#sw6)"/></g><g class="pop" style="--d:0.7s"><circle cx="285" cy="58" r="2" fill="#7CF0C9"/><circle cx="263" cy="77" r="1.6" fill="#D9A441"/></g><g class="pop" style="--d:0.8s"><text x="276" y="108" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="middle">21 / 21</text></g></svg></div>
+            <div class="canopy card-image-6"><span class="hinge"></span><span class="glare"></span><div class="card-icon">LIVE · SIGNALS</div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-tag" data-i18n="card6_tag">Reeglid koodis, otsus minu</div>
+            <h3 data-i18n="card6_title">DT Signals — kauplemise automatiseerimine</h3>
+            <p data-i18n="card6_desc">Igal kauplemishommikul kontrollib n8n-i töövoog USA aktsiaid minu riskireeglite järgi, lisab Claude’i kommentaari ja saadab raporti Telegrami. Sees on elav statistika.</p>
+            <a href="../dt-signals.html" class="card-cta" data-i18n="card6_cta">Vaata, kuidas see töötab</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WEEKS TABLE ===== -->
+  <section class="weeks-section" id="automations">
+    <div class="section-inner">
+      <div class="section-tag" data-i18n="weeks_tag">Portfoolio ülevaade</div>
+      <h2 class="section-title" data-i18n="weeks_title">Seitse nädalat, üks tehnoloogiapakk</h2>
+      <p class="section-intro" data-i18n="weeks_intro">02Signal teekond: iga nädal ehitab eelmise peale. Shu → Ha → Ri.</p>
+      <div class="weeks-list">
+        <div class="week-row">
+          <div class="week-num">01</div>
+          <div class="week-content">
+            <h4 data-i18n="w1_title">Klientide segmenteerimine</h4>
+            <p data-i18n="w1_desc">UrbanStyle'i 5 segmendi raamistik, koostatud Claude'iga strateegilise konsultandina. Õppeprojekt.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w1_meta_t">Claude · Strateegia</strong>
+            <span data-i18n="w1_meta_v">~60 000€ aastas, arvutuslik</span>
+          </div>
+          <span class="level-badge level-shu">SHU</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">02</div>
+          <div class="week-content">
+            <h4 data-i18n="w2_title">Protsessianalüüs (TÄPNE)</h4>
+            <p data-i18n="w2_desc">10 äriprotsessi süstemaatiline hindamine Eesti TÄPNE raamistiku järgi.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w2_meta_t">Claude · Raamistik</strong>
+            <span data-i18n="w2_meta_v">5 prioriteetset protsessi</span>
+          </div>
+          <span class="level-badge level-shu">SHU</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">03</div>
+          <div class="week-content">
+            <h4 data-i18n="w3_title">FAQ Telegrami bot</h4>
+            <p data-i18n="w3_desc">Brändiline Telegrami bot, mis on ühendatud n8n töövooga — alus AI-integratsiooniks.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w3_meta_t">n8n · Telegram</strong>
+            <span data-i18n="w3_meta_v">@DmitriTsizov_bot</span>
+          </div>
+          <span class="level-badge level-ha">HA</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">04.1</div>
+          <div class="week-content">
+            <h4 data-i18n="w41_title">AI-toega FAQ bot</h4>
+            <p data-i18n="w41_desc">Groq llama-3.1-8b-instant vastab eesti keeles klientide küsimustele koos hallutsinatsioonikaitsega.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w41_meta_t">n8n · Groq · Telegram</strong>
+            <span data-i18n="w41_meta_v">~5s vastamisaeg</span>
+          </div>
+          <span class="level-badge level-ha">HA</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">04.2</div>
+          <div class="week-content">
+            <h4 data-i18n="w42_title">Sisuloome v1.0</h4>
+            <p data-i18n="w42_desc">Form → Code (CSV otsing) → AI → Telegram. Brändihääl koodis, mitte PDF-is.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w42_meta_t">n8n · llama-3.3-70b</strong>
+            <span data-i18n="w42_meta_v">~10s kavandi kohta</span>
+          </div>
+          <span class="level-badge level-haplus">HA+</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">04.3</div>
+          <div class="week-content">
+            <h4 data-i18n="w43_title">Sisuloome Hybrid v1.1</h4>
+            <p data-i18n="w43_desc">3 triggerit → 1 loogika → 5 kanalit. Form + Telegram + Schedule, täielik human-in-the-loop.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w43_meta_t">n8n · 3 käivitit</strong>
+            <span data-i18n="w43_meta_v">75 min säästetud / käivitus</span>
+          </div>
+          <span class="level-badge level-haplus">HA+</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">05</div>
+          <div class="week-content">
+            <h4 data-i18n="w5_title">Andmed &amp; otsused Hybrid v1.0</h4>
+            <p data-i18n="w5_desc">3 triggerit → Sheets lugemine → Code agregaator → AI narratiiv → Sheets logi + Telegram. Narva tarneahela avastus.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w5_meta_t">n8n · Google Sheets · Groq</strong>
+            <span data-i18n="w5_meta_v">~250 tundi aastas, arvutuslik</span>
+          </div>
+          <span class="level-badge level-haplus">HA+</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">06</div>
+          <div class="week-content">
+            <h4 data-i18n="w6_title">AI strateegia süntees</h4>
+            <p data-i18n="w6_desc">Esitlus, mis seob segmenteerimise, TÄPNE prioriteedid ja kolm automaatikat üheks põhjenduseks õppeettevõtte laienemisele Riiga. Sisaldab ausat osa „mida AI ei lahenda“.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w6_meta_t">Juhtkonna esitlus · 18 slaidi</strong>
+            <span data-i18n="w6_meta_v">~72,5k€ aastas, arvutuslik</span>
+          </div>
+          <span class="level-badge level-strategic">STRATEEGIA</span>
+        </div>
+        <div class="week-row">
+          <div class="week-num">07</div>
+          <div class="week-content">
+            <h4 data-i18n="w7_title">Lõplik demo — portfoolio kaitsmine</h4>
+            <p data-i18n="w7_desc">02Signali programmi lõpudemo: kolm töötavat töövoogu ja kuue nädala analüüs, elavalt 30 minutiga.</p>
+          </div>
+          <div class="week-meta">
+            <strong data-i18n="w7_meta_t">Elav demo · 30 min</strong>
+            <span data-i18n="w7_meta_v">Mürast signaaliks</span>
+          </div>
+          <span class="level-badge level-demo">DEMO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETAILED CASES ===== -->
+  <section class="cases-section" id="learning">
+    <div class="section-inner">
+      <div class="section-tag" data-i18n="cases_tag">Valitud juhtumid</div>
+      <h2 class="section-title" data-i18n="cases_title">Lähemalt töö juurde</h2>
+      <p class="section-intro" data-i18n="cases_intro">UrbanStyle.ltd on 02Signali programmi õppeettevõte. Töövood on päris ja nende kood on avalik. Ettevõte, selle inimesed ja rahasummad pärinevad õppestsenaariumist: need on arvutuslikud, mitte kliendi juures saavutatud.</p>
+
+      <div class="case" id="case-week1">
+        <div class="case-header">
+          <h3 data-i18n="case1_title">Nädal 1 — Klientide segmenteerimise raamistik</h3>
+          <span class="level-badge level-shu">SHU</span>
+        </div>
+        <div class="case-body">
+          <p data-i18n="case1_p1"><strong>Mida ehitasin:</strong> Andmepõhine klientide segmenteerimise raamistik õppeprojektile UrbanStyle.ltd, koostatud Claude'iga AI strateegilise konsultandina.</p>
+          <p data-i18n="case1_p2">Viis eristuvat kliendisegmenti (Eco-Kadri, Klubi-Maret, Trendi-Liisa, Narva-Olga, Ühekordne-Andres) koos täieliku demograafilise, käitumusliku ja väärtusprofiiliga. Iga segment sisaldab turundussoovitust ja selget AI-automatiseerimise prioriteeti. Analüüs lõpeb 6-kuulise strateegilise teekaardiga turundusjuht Anna Metsale.</p>
+          <dl class="case-grid">
+            <dt data-i18n="case1_dt1">Põhitähelepanek</dt>
+            <dd data-i18n="case1_dd1">Klubi-Maret = vaid 15% klientidest, kuid 35% käibest. Lahkumise ärahoidmine siin on kõrgeima ROI-ga AI-kasutusjuht.</dd>
+            <dt data-i18n="case1_dt2">Arvutuslik mõju</dt>
+            <dd data-i18n="case1_dd2">~60 000€ täiendavat aastast tulu + riski maandamine 1,4M€ tulule lojaalsussegmendist.</dd>
+            <dt data-i18n="case1_dt3">Konsultandi käik</dt>
+            <dd data-i18n="case1_dd3">Tähelepanu juhtimine sellele, et Narva 2,1% konversioon <strong>ei ole</strong> AI probleem — see on lokaliseerimise/personali probleem.</dd>
+          </dl>
+          <div class="case-links">
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/docs/week1.md" target="_blank" class="case-link" data-i18n="case1_l1">📄 Täielik segmenteerimisanalüüs</a>
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/prompts/week1-segmentation-prompt.md" target="_blank" class="case-link" data-i18n="case1_l2">🎯 Kasutatud täpne prompt</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case" id="case-week3">
+        <div class="case-header">
+          <h3 data-i18n="case3_title">Nädal 4 (3. osa) — Sisuloome Hybrid v1.1</h3>
+          <span class="level-badge level-haplus">HA+</span>
+        </div>
+        <div class="case-body">
+          <p data-i18n="case3_p1"><strong>Mida ehitasin:</strong> Tootmisastme sisuloome töövoog — kolm sisendtriggerit söödavad ühte AI-loogikat, genereerides ühest briifist viis kanalispetsiifilist kavandit, koos Telegrami tagasisideringiga.</p>
+          <p data-i18n="case3_p2">Sisemiselt turundatud kui <strong>„1 briif = 5 kanalit"</strong> töövoog. Form + Telegram (<code>/reklaam</code>, <code>PARANDA:</code>) + Schedule triggerid koonduvad ühte Normalize sõlme. Brändihääle reeglid elavad koodis, mitte PDF-is — iga kampaania uuendus muudab AI käitumist automaatselt.</p>
+          <dl class="case-grid">
+            <dt data-i18n="case3_dt1">Arhitektuur</dt>
+            <dd data-i18n="case3_dd1">3 triggerit → Normalize → CSV otsing (tooted + kampaaniad + segmendid + laoseis) → AI (Groq llama-3.3-70b) → 5 kanaliväljundit.</dd>
+            <dt data-i18n="case3_dt2">Väljundkanalid</dt>
+            <dd data-i18n="case3_dd2">Telegram / Instagram / Facebook / Email / Tootekirjeldus — kõik ühest briifist ~10 sekundiga.</dd>
+            <dt data-i18n="case3_dt3">Säästetud aeg</dt>
+            <dd data-i18n="case3_dd3">~75 minutit iga käivituse kohta, n8n jälgib automaatselt. Brändihääle järjepidevus tagatud koodi tasemel piirangutega.</dd>
+            <dt data-i18n="case3_dt4">Tegevusõpetus</dt>
+            <dd data-i18n="case3_dd4">Volitused on liides töövoo ja reaalsuse vahel — eksporditud JSON ei suuda seda liidest keskkondade vahel kaasa võtta.</dd>
+          </dl>
+          <div class="case-links">
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/workflows/week4-sisuloome.json" target="_blank" class="case-link" data-i18n="case3_l1">📁 Töövoo JSON</a>
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/docs/week4-brand-voice-et.md" target="_blank" class="case-link" data-i18n="case3_l2">📄 Brändihääle dokument</a>
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/docs/week4-tagasiside.md" target="_blank" class="case-link" data-i18n="case3_l3">📄 Human-in-the-loop ülevaatuse logi</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case" id="case-week5">
+        <div class="case-header">
+          <h3 data-i18n="case5_title">Nädal 5 — Andmeraport Hybrid v1.0</h3>
+          <span class="level-badge level-haplus">HA+</span>
+        </div>
+        <div class="case-body">
+          <p data-i18n="case5_p1"><strong>Mida ehitasin:</strong> Iganädalane müügiandmete raporti töövoog, mis eraldab <strong>deterministliku loogika</strong> (Code node arvutab iga numbri) <strong>loomingulisest AI-st</strong> (kirjutab proosa numbrite ümber).</p>
+          <p data-i18n="case5_p2">Code node arvutab iga numbri — kogutulu, Narva osa, stock_risk arv, KPI saavutus. AI saab need struktureeritud sisendina ja kirjutab ainult proosa nende ümber. <strong>AI ei saa väljamõelda arve, sest ta ei näe kunagi toorridu — ta näeb agregaate.</strong></p>
+          <dl class="case-grid">
+            <dt data-i18n="case5_dt1">Narva avastus</dt>
+            <dd data-i18n="case5_dd1">5,96% käibest vs 12% KPI eesmärk — kuid probleem ei ole nõudluses. Kõik neli <code>stock_risk = high</code> rida tulid ühest kombinatsioonist: Narva × naiste rõivad × Spring Wardrobe. <strong>Tarne-, mitte nõudlusprobleem.</strong></dd>
+            <dt data-i18n="case5_dt2">Nõukogu tasandi soovitus</dt>
+            <dd data-i18n="case5_dd2">Ärge rahastage Riga laienemist enne, kui Narva tarneahel on auditeeritud. See pole genereeritud sisu — see on avastus, mis kestab auditeerimist.</dd>
+            <dt data-i18n="case5_dt3">Sheets-mäluna</dt>
+            <dd data-i18n="case5_dd3">Iga raport kirjutab rea Raportid lehele 11 veeruga, sealhulgas <code>human_check</code>. Nädalate jooksul muutub logi otsitavaks otsuste ajalooks.</dd>
+            <dt data-i18n="case5_dt4">Arvutuslik mõju</dt>
+            <dd data-i18n="case5_dd4">~250 tundi aastas säästetud, umbes 12 500€ direktoritasandi kulu tagasi võidetud. Lisaks otsuste logi liituv väärtus.</dd>
+          </dl>
+          <div class="case-links">
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/workflows/week5-andmeraport-hybrid.json" target="_blank" class="case-link" data-i18n="case5_l1">📁 N5 töövoo JSON</a>
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/docs/week5-hybrid-setup.md" target="_blank" class="case-link" data-i18n="case5_l2">📄 Seadistamise &amp; juurutamise juhend</a>
+            <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template/blob/main/docs/week5-narva-finding.md" target="_blank" class="case-link" data-i18n="case5_l3">📄 Narva analüüs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="case" id="case-week6">
+        <div class="case-header">
+          <h3 data-i18n="case6_title">Nädal 6 — AI-strateegia süntees UrbanStyle.ltd jaoks (õppeprojekt)</h3>
+          <span class="level-badge level-strategic">STRATEEGIA</span>
+        </div>
+        <div class="case-body">
+          <p data-i18n="case6_p1"><strong>Õppeülesanne:</strong> UrbanStyle'i nõukogu soovib põhjendatud AI-strateegiat enne Riia laienemise (5. kauplus) heakskiitmist. Aega on 7 nädalat. Nädalad 1–5 andsid analüüsi ja kolm automaatikat. Nädal 6 muudab kõik selle üheks esitluseks — ja üheks ausaks vastuseks.</p>
+
+          <p data-i18n="case6_p2"><strong>Vastus ühes lauses:</strong> AI infrastruktuur avab Riia laienemise, sest see neelab operatiivset kasvu ilma proportsionaalse personalita — kuid ainult kolm kümnest kandidaatprotsessist on tõeliselt AI probleemid. Ülejäänud on kas SaaS-i probleemid või inimmõistuse probleemid, ja nende „AI-na" käsitlemine raiskab eelarvet.</p>
+
+          <h4 data-i18n="case6_h_pillars">Kolm sammast (ehitatud ja testitud)</h4>
+
+          <dl class="case-grid">
+            <dt data-i18n="case6_dt1">Sammas 1 — Klienditeenindus</dt>
+            <dd data-i18n="case6_dd1">Telegrami KKK-bot (Nädal 4) vastab korduvale ~75%-le küsimustest eesti keeles, koos hallutsinatsioonikaitsega. TÄPNE skoor 20/25. Arvutuslikult vabastab ~120 tundi kuus e-poe ja kaupluste töötajate ajast.</dd>
+
+            <dt data-i18n="case6_dt2">Sammas 2 — Sisuturundus</dt>
+            <dd data-i18n="case6_dd2">Hybrid v1.1 (Nädal 4.3): 3 triggerit → 1 loogika → 5 kanalit. Anna pudelikael — 5 ühikut/nädalas, vajadus 20 — laheneb ilma 4× personalita. Strateegiline eeltingimus Riiale: brändijärjepidev sisu 4× mahus peab olemas olema enne uue turu avamist.</dd>
+
+            <dt data-i18n="case6_dt3">Sammas 3 — Andmed &amp; otsused</dt>
+            <dd data-i18n="case6_dd3">Hybrid v1.0 (Nädal 5): deterministlik Code-sõlm arvutab iga numbri, AI kirjutab nende ümber teksti. Arvutuslikult säästab ~250 tundi aruandlust aastas (~12 500€). Õppeandmetest leidis Narva vahe: 5,96% tulust 12% KPI vastu — tarneprobleem väärtusega ~60k€ aastas.</dd>
+          </dl>
+
+          <h4 data-i18n="case6_h_honesty">Mida AI ei lahenda — ja miks see oluline on</h4>
+
+          <p data-i18n="case6_p3">Nädala 2 TÄPNE skoorimise distsipliin kandus edasi. Kolm kõrge skooriga protsessi <strong>ei</strong> soovitatud AI-le:</p>
+
+          <ul class="case-list">
+            <li data-i18n="case6_l1"><strong>Narva 2,1% konversioonimäär</strong> — näeb välja nagu turundus-AI probleem, on tegelikult lokaliseerimine, lahtiolekuajad ja keelega personal. AI peidaks tõelise probleemi.</li>
+            <li data-i18n="case6_l2"><strong>Laojääkide jälgimine</strong> (TÄPNE 22/25) — kõrge skoor, kuid lahendab korralik ERP, mitte AI. Selle „AI-na" sildistamine raiskab eelarvet.</li>
+            <li data-i18n="case6_l3"><strong>Värbamine &amp; personali graafikud</strong> — inimmõistuse territoorium. Standardne SaaS (Planday) katab graafikuid; AI ei lisa midagi.</li>
+          </ul>
+
+          <p data-i18n="case6_p4">See on see osa, mida investorid päriselt loevad. Strateegia, mis lubab AI-l lahendada kõike, signaliseerib kogenematust. Strateegia, mis nimetab, mida AI <em>ei</em> puuduta, signaliseerib operatiivse tasandi mõtlemist.</p>
+
+          <h4 data-i18n="case6_h_money">Investeeringu põhjendus (õppearvutus)</h4>
+
+          <dl class="case-grid">
+            <dt data-i18n="case6_dt4">Väärtus aastas</dt>
+            <dd data-i18n="case6_dd4">~60 000€ tagasi võidetud tulu (Narva tarneahela parandus) + ~12 500€ direktori-aja kulu tagasi võidetud = <strong>~72 500€/aastas</strong> korduvat.</dd>
+
+            <dt data-i18n="case6_dt5">Kaitstud tulu</dt>
+            <dd data-i18n="case6_dd5">~1,4M€ Klubi-Mareti lojaalsussegmendist (15% klientidest, 35% tulust). Lahkumise ärahoidmine AI-personaalse hoidmise kaudu on tuvastatud kõrgeima ROI-ga kasutusjuht.</dd>
+
+            <dt data-i18n="case6_dt6">Juurutamise kulu</dt>
+            <dd data-i18n="case6_dd6">~15–20 000€ esimene aasta: n8n ise-majutatud, Groq/Claude API-d SME mahtudes, seadistamine &amp; dokumentatsioon. Tarnija risk maandatud n8n abstraktsiooniga — vaheta LLM ühes sõlmes, mitte ümberkirjutamine.</dd>
+
+            <dt data-i18n="case6_dt7">Tasuvus</dt>
+            <dd data-i18n="case6_dd7"><strong>&lt;4 kuud</strong>, esimesed mõõdetavad säästud esimesel kuul (klienditeeninduse tunnid).</dd>
+          </dl>
+
+          <h4 data-i18n="case6_h_roll">Etapiline juurutamine — 9 kuud Riia-valmiduseni</h4>
+
+          <ul class="case-list">
+            <li data-i18n="case6_r1"><strong>Q2 2026 — Vundamendid:</strong> Klienditeeninduse bot tootmises. Sisuloome v1 inimüle vaatamise režiimis. Nädalane andmeraport iga esmaspäev.</li>
+            <li data-i18n="case6_r2"><strong>Q3 2026 — Skaalal:</strong> Sisuloome 4× mahus üle 5 kanali. Igapäevased andmeraportid asendavad nädalaseid. Klubi-Mareti hoidmiskampaaniad automatiseeritud.</li>
+            <li data-i18n="case6_r3"><strong>Q4 2026 — Riia avamine:</strong> 5. kauplus avaneb AI-valmis ops-malli peal. Sama personali arv kui 4-kaupluse baasjoonel. Strateegia valideeritud aasta lõpu mõõdikutega.</li>
+          </ul>
+
+          <h4 data-i18n="case6_h_risk">Riskid ausalt nimetatud</h4>
+
+          <ul class="case-list">
+            <li data-i18n="case6_risk1"><strong>Klientidele nähtavad AI vead</strong> — maandatud inimüle vaatamisega väljuvate sisude puhul; bot vastab „suunan selle inimesele" väljaspool oma KKK-skoopi.</li>
+            <li data-i18n="case6_risk2"><strong>API tarnija risk</strong> (Groq, Claude rate-limit) — n8n abstraheerib mudeli; tarnijate vahetamine ilma töövoogude ümberkirjutamiseta. Testitud Nädala 4 osana.</li>
+            <li data-i18n="case6_risk3"><strong>Personali vastupanu</strong> — esitatud kui „vabastatud kõrgema väärtusega tööks, mitte asendatud". Anna säilitab loomingulise suuna; bot teeb kavandid. Marko säilitab analüütilise autoriteedi; AI kirjutab proosa tema numbrite ümber.</li>
+          </ul>
+
+          <p data-i18n="case6_p5"><strong>Olek:</strong> esitletud 02Signali programmi 6. nädalal. Soovitus: GO Riia laienemisele, kui AI-taristu täidab ülal toodud Q2/Q3 verstapostid. Täielik esitlus (18 slaidi) on saadaval soovi korral.</p>
+        </div>
+      </div>
+
+      <div class="case" id="case-week7">
+        <div class="case-header">
+          <h3 data-i18n="case7_title">Nädal 7 — Programmi lõpudemo</h3>
+          <span class="level-badge level-demo">DEMO</span>
+        </div>
+        <div class="case-body">
+          <p data-i18n="case7_p1"><strong>Lõpp:</strong> elav 30-minutiline esitlus, kus UrbanStyle'i tegevjuht ja nõukogu on õppestsenaariumi rollid. 6. nädala strateegia ei ole enam slaidipakk, vaid kolm töötavat töövoogu. Siin kohtub seitsme nädala töö ainsa testiga, mis loeb: kas see päriselt töötab?</p>
+
+          <p data-i18n="case7_p2"><strong>Mida näidati:</strong> mitte slaide, vaid töötavaid töövooge. Kliendi küsimus läheb Telegrami botile ja eestikeelne vastus tuleb alla viie sekundiga. Sisubriif muutub viieks kanalivalmis kavandiks. Esmaspäevane raport jõuab Telegrami koos Narva tarneleiuga, mis on märgitud ülevaatamiseks. Kolm elavat demot, ilma ekraanipiltideta.</p>
+
+          <h4 data-i18n="case7_h_videos">Vaata demot</h4>
+
+          <p data-i18n="case7_videos_intro">Täielik esitlus on salvestatud eesti, vene ja inglise keeles. Sama õppeprojekt, kolm keelt — vali oma ja vaata, kuidas töövood töötavad.</p>
+
+          <div class="videos-grid">
+            <a href="https://youtu.be/ANA5Gr9d9Ik" target="_blank" rel="noopener" class="video-card" data-lang="et" style="padding:24px 20px; background:var(--white); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease; text-decoration:none;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)';" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)';">
+              <div style="font-size:36px; line-height:1; margin-bottom:12px;">🇪🇪</div>
+              <div style="font-family:var(--serif); font-size:20px; font-weight:600; color:var(--navy); margin-bottom:4px;">Eesti keeles</div>
+              <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">UrbanStyle AI-automaatika täisdemo</div>
+              <div style="font-size:13px; color:var(--purple-light); font-weight:600;">▶ <span data-i18n="case7_video_btn">Vaata YouTube'is</span></div>
+            </a>
+            <a href="https://youtu.be/OplE_z5BVPk" target="_blank" rel="noopener" class="video-card" data-lang="ru" style="padding:24px 20px; background:var(--white); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease; text-decoration:none;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)';" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)';">
+              <div style="font-size:36px; line-height:1; margin-bottom:12px;">🇷🇺</div>
+              <div style="font-family:var(--serif); font-size:20px; font-weight:600; color:var(--navy); margin-bottom:4px;">На русском</div>
+              <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Полная демонстрация AI-автоматизации UrbanStyle</div>
+              <div style="font-size:13px; color:var(--purple-light); font-weight:600;">▶ <span data-i18n="case7_video_btn">Watch on YouTube</span></div>
+            </a>
+            <a href="https://youtu.be/b8xyNC6mAEc" target="_blank" rel="noopener" class="video-card" data-lang="en" style="padding:24px 20px; background:var(--white); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease; text-decoration:none;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)';" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)';">
+              <div style="font-size:36px; line-height:1; margin-bottom:12px;">🇬🇧</div>
+              <div style="font-family:var(--serif); font-size:20px; font-weight:600; color:var(--navy); margin-bottom:4px;">In English</div>
+              <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Full UrbanStyle AI automation walkthrough</div>
+              <div style="font-size:13px; color:var(--purple-light); font-weight:600;">▶ <span data-i18n="case7_video_btn">Watch on YouTube</span></div>
+            </a>
+          </div>
+
+          <p style="font-size:13px; color:var(--text-muted); margin-top:8px; margin-bottom:8px;">📚 <a href="https://notebooklm.google.com/notebook/eaace308-c722-4920-9fa3-ac0f1a6a3dd0" target="_blank" rel="noopener" style="color:var(--purple-light); text-decoration:underline;" data-i18n="case7_video_nblm">Allikmaterjalid ja ristviited NotebookLM-is</a></p>
+
+          <h4 data-i18n="case7_h_program">30-minutiline kava</h4>
+
+          <dl class="case-grid">
+            <dt data-i18n="case7_dt1">0:00 – 0:05 · Küsimus</dt>
+            <dd data-i18n="case7_dd1">Õppeülesande kordus: nõukogu soovib AI-strateegiat enne Riia laienemise heakskiitmist. Seitse nädalat ühe põhjendatud vastuse jaoks.</dd>
+
+            <dt data-i18n="case7_dt2">0:05 – 0:15 · Live demo #1 — Klienditeeninduse bot</dt>
+            <dd data-i18n="case7_dd2">Nõukogu liige avab @DmitriTsizov_bot oma telefonis ja küsib päris-küsimuse eesti keeles. Vastus saabub &lt;5s koos viitega KKK teadmusbaasile. Seejärel „hallutsinatsioonikaitsme" demo: küsi küsimus väljaspool skoopi, bot vastab „suunan selle inimesele." Usaldus võidetud 90 sekundiga.</dd>
+
+            <dt data-i18n="case7_dt3">0:15 – 0:22 · Live demo #2 — Sisuloome hübriid</dt>
+            <dd data-i18n="case7_dd3">Anna Mets täidab ekraanil sisubriifi. ~10 sekundit hiljem: 5 kanaliks valmis kavandit Telegramis (Instagram pealkiri, Facebook postitus, e-maili subject + sisu, Instagram Story copy, toote kirjeldus). Seejärel PARANDA loop — nõukogu liige soovitab parandust, AI kirjutab 30 sekundiga ümber, säilitades brändi hääle. 75 minutit tööd surutud live'i.</dd>
+
+            <dt data-i18n="case7_dt4">0:22 – 0:27 · Live demo #3 — Andmed &amp; otsused</dt>
+            <dd data-i18n="case7_dd4">Käivita esmaspäevane raport käsitsi. AI narratiiv saabub Telegrami pealkirja-leiuga: Narva annab vaid 5,96% tulust 12% KPI eesmärgi vastu. Nõukogu näeb, et AI EI soovitanud turunduskulusid — see märkis selle kui tarneprobleemi (4 stock_risk rida 4-st ühest kombinatsioonist). Otsustusvõim säilinud, otsustamise kiirus mitmekordistatud.</dd>
+
+            <dt data-i18n="case7_dt5">0:27 – 0:30 · Soovitus</dt>
+            <dd data-i18n="case7_dd5">Üks slaid. Üks lause. <strong>GO Riiale, tingimusel 6. nädala Q2/Q3 AI infrastruktuuri väravate täitmine.</strong> Mitte kahevahel. Aluseks arvutuslik 72 500€ aastas, &lt;4 kuud tasuvusega ja seitsme nädala dokumenteeritud arhitektuuriga GitHubi repos taga.</dd>
+          </dl>
+
+          <h4 data-i18n="case7_h_lessons">Mida seitse nädalat tõestasid</h4>
+
+          <ul class="case-list">
+            <li data-i18n="case7_l1"><strong>Mürast signaaliks.</strong> Nädal 1 segmenteerimine muutis 3000 anonüümset klienti 5 tegevuskõlbulikuks segmendiks, kus üks kannab 35% tulust. Nõukogu lahkus teades, kust kaitsta esimesena.</li>
+            <li data-i18n="case7_l2"><strong>Käsitsitööst automaatikaks.</strong> Arvutuslikult võtavad kolm töövoogu õppeettevõtte meeskonnalt ~600 tundi korduvat tööd aastas. Inimesi ei asendata — nad vabanevad tööks, mida suudavad ainult inimesed.</li>
+            <li data-i18n="case7_l3"><strong>Hüpest distsipliinini.</strong> Kolm kümnest kandidaatprotsessist lükati tagasi kui „mitte AI". Distsipliin öelda AI-le „ei" on see, mis muudab „jah" usaldusväärseks.</li>
+            <li data-i18n="case7_l4"><strong>Prototüübist töötava süsteemini.</strong> Iga töövoog jooksis töötaval n8n-il koos päris Google Sheetsi ja Telegramiga, mitte maketil. Neli viga Nädala 4 silumislogist on osa põhjusest, miks kõik demopäeval vastu pidas.</li>
+          </ul>
+
+          <h4 data-i18n="case7_h_method">Demo meetod — miks see live'i läbi sai</h4>
+
+          <ul class="case-list">
+            <li data-i18n="case7_m1"><strong>Elav demo, mitte lavastus.</strong> Kõik kolm töövoogu töötasid UrbanStyle'i õppeandmetel päris Telegrami ja Google Sheetsi kaudu.</li>
+            <li data-i18n="case7_m2"><strong>Neli dokumenteeritud varuplaani.</strong> Üks töövoo kohta + „näita execution canvas't" tagavari. Nädala 4 debug log oli proov — Nädala 7 ajaks oli igal levinud vealiigil taastumistee.</li>
+            <li data-i18n="case7_m3"><strong>Aus osa enne optimistlikku osa.</strong> Mida AI ei lahenda esitleti enne numbreid. Investori kogemus: inimesed, kes alustavad piirangutest, on need, kellele saab usaldada kapitali.</li>
+            <li data-i18n="case7_m4"><strong>Üheslauseline soovitus lõpus.</strong> Mitte 18 slaidi järeldusi — üks rida, üks otsus, üks suund. Nõukogud mäletavad otsuseid, mitte slaidipakke.</li>
+          </ul>
+
+          <h4 data-i18n="case7_h_outcome">Tulemus &amp; mis edasi</h4>
+
+          <p data-i18n="case7_p3">02Signal programm lõpeb läbiv/mitteläbiv sertifitseerimisega — läbi vajab 70% sessioonidel osalemist, 6 iganädalast portfoolio artefakti ja lõpupresentatsiooni. <strong>Läbi saavutatud.</strong> Kõik kolm töövoogu on open-source'is <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template" target="_blank">github.com/dmitritsizov-cloud/02signal-portfolio-template</a> — JSON eksportid, dokumentatsioon, debug logid ja originaal-promptid. Reprodutseeritav, auditeeritav, ülekantav.</p>
+
+          <p data-i18n="case7_p4"><strong>Mis edasi:</strong> õppeprojekti lahendustest on saanud mall. Klienditeeninduse boti, sisuloome töövoo ja andmeraporti saab kohandada sarnaste kitsaskohtadega Eesti väikeettevõttele. Kolm esimest klienti võtan vastu soodsama hinnaga — <a href="#contact">võta ühendust</a>.</p>
+
+          <p data-i18n="case7_p5" style="margin-top:24px; padding:16px 20px; background:var(--purple-pale); border-left:4px solid var(--purple-light); border-radius:4px; font-style:italic;">„Mürast signaaliks. Käsitsi tehtavast automaatseks." — 02Signal programmi motto, muudetud seitsmeks nädalaks tõenduseks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUPPORT ===== -->
+  <section class="support" id="support">
+    <div class="support-card">
+      <h2 class="support-title" data-i18n="support_title">Toeta projekti</h2>
+      <div class="support-lead" data-i18n="support_lead"><p>Aitäh, et kasutad neid tööriistu. Teen neid selleks, et sul oleks alati kiire, täpne ja täiesti tasuta ligipääs reaalajas EKP kurssidele ja hindadele — ilma reklaami, andmekogumise ja varjatud motiivideta.</p><p>Et need töötaks, maksan tasuliste API-de eest iga kuu oma taskust. Kuni kõik kulud on minu kanda, lisanduvad uued võimalused aeglasemalt kui sooviksin.</p><p>Kui need on sulle aega säästnud, oleksin toetuse eest tänulik. Isegi väike ühekordne annetus aitab hoida projekti töös ja annab mulle võimaluse rohkem arendamisse panustada. See on märk, et selline töö on vajalik.</p></div>
+      <p class="support-sign" data-i18n="support_sign">Lugupidamisega, Dmitri</p>
+      <a class="support-btn" href="https://paypal.me/dmitritsizov" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span data-i18n="support_btn">Toeta PayPaliga</span>
+      </a>
+      <div class="support-foot" data-i18n="support_foot">Ühekordne · PayPali kontot pole vaja · ka kaardiga</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>TSIZOV</h4>
+        <p data-i18n="footer_brand">Praktiline AI-automaatika Eesti ettevõtetele. Ehitatud 02Signal programmi ajal. Avatud koostööks n8n töövoogude, AI-integratsioonide ja väikeettevõtete automatiseerimise alal.</p>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_h1">Tehnoloogiapakk</h5>
+        <ul>
+          <li>n8n</li>
+          <li>Telegram</li>
+          <li>Claude · Groq</li>
+          <li>Google Workspace</li>
+          <li>GitHub</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer_h2">Ühendus</h5>
+        <ul>
+          <li><a href="https://github.com/dmitritsizov-cloud" target="_blank">GitHub</a></li>
+          <li><a href="https://t.me/DmitriTsizov_bot" target="_blank">Telegram bot demo</a></li>
+          <li><a href="mailto:dmitritsizov@gmail.com">Email</a></li>
+          <li><span data-i18n="footer_loc">📍 Eesti</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer_copy">© 2026 Dmitri Tsizov · Ehitatud 02Signal portfoolio malliga · Disain inspireeritud Alphabet Consultingust</span>
+    </div>
+  </footer>
+
+  <script src="../assets/home.js"></script>
+</body>
+</html>

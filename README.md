@@ -4,7 +4,7 @@
 
 Hi! I'm **Dmitri Tsizov**, and I'm building practical AI automations for small businesses in Estonia.
 
-In this portfolio I document my work in the **02Signal program** — a 7-week journey applying AI and n8n workflows to real business problems. My current case study: **UrbanStyle.ltd** (4 stores across Estonia, ~3000 active customers, ~600 hours/year currently spent on repetitive customer service that AI can handle).
+In this portfolio I document my work in the **02Signal program** — a 7-week journey applying AI and n8n workflows to real business problems. The case study is **UrbanStyle.ltd**, a training project from the program: a fictional clothing chain with 4 stores and ~3000 active customers. All figures here (hours, revenue, conversion) are calculated for that exercise; they are not results of a real client.
 
 **My focus:** turning manual processes into 24/7 automation — without replacing people, but freeing them from routine work.
 

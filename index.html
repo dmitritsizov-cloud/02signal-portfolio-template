@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="page_title">Dmitri Tsizov — AI Automation Consultant | n8n, Telegram Bots & AI Assistants (Tartu, Estonia)</title>
-  <meta name="description" content="AI Automation Consultant in Tartu, Estonia. Practical n8n workflows, Telegram bots and AI assistants for small businesses. Real case study: ~600 hours/year saved for the UrbanStyle.ltd retail chain. See portfolio, demos and source code." />
+  <title data-i18n="page_title">AI automation for small businesses in Estonia | Dmitri Tsizov</title>
+  <meta name="description" content="n8n workflows, Telegram bots and AI assistants for small businesses in Tartu and across Estonia. Open-source portfolio. First clients at reduced rates." />
 
   <!-- Canonical: custom domain (www is the Vercel production domain; apex 308-redirects here) -->
   <link rel="canonical" href="https://www.dmitritsizov.eu/" />
+  <link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/" />
+  <link rel="alternate" hreflang="et" href="https://www.dmitritsizov.eu/et/" />
+  <link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/" />
   <meta name="author" content="Dmitri Tsizov" />
 
   <!-- Icons -->
@@ -22,24 +26,24 @@
   <!-- Open Graph (LinkedIn, Telegram, Facebook previews) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Dmitri Tsizov — AI Automation" />
-  <meta property="og:title" content="Dmitri Tsizov — AI Automation Consultant (Tartu, Estonia)" />
-  <meta property="og:description" content="Practical n8n workflows, Telegram bots and AI assistants for small businesses. Case study: ~600 hours/year saved for a retail chain." />
+  <meta property="og:title" content="Dmitri Tsizov — AI automation for small businesses (Tartu, Estonia)" />
+  <meta property="og:description" content="n8n workflows, Telegram bots and AI assistants for small businesses in Tartu and across Estonia. Open-source portfolio. First clients at reduced rates." />
   <meta property="og:url" content="https://www.dmitritsizov.eu/" />
   <meta property="og:locale" content="en_GB" />
-  <meta property="og:locale:alternate" content="et_EE" />
   <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:locale:alternate" content="et_EE" />
   <meta property="og:image" content="https://www.dmitritsizov.eu/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Dmitri Tsizov — AI Automation Consultant, Tartu, Estonia. ~600 hours per year saved, ~72 500 EUR value unlocked." />
+  <meta property="og:image:alt" content="Dmitri Tsizov — AI automation for small businesses (Tartu, Estonia)" />
 
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dmitri Tsizov — AI Automation Consultant" />
-  <meta name="twitter:description" content="n8n workflows, Telegram bots and AI assistants for small businesses in Estonia." />
+  <meta name="twitter:title" content="Dmitri Tsizov — AI automation for small businesses (Tartu, Estonia)" />
+  <meta name="twitter:description" content="n8n workflows, Telegram bots and AI assistants for small businesses in Tartu and across Estonia. Open-source portfolio. First clients at reduced rates." />
   <meta name="twitter:image" content="https://www.dmitritsizov.eu/og-image.png" />
-  <meta name="twitter:image:alt" content="Dmitri Tsizov — AI Automation Consultant, Tartu, Estonia." />
+  <meta name="twitter:image:alt" content="Dmitri Tsizov — AI automation for small businesses (Tartu, Estonia)" />
 
   <!-- Structured data: Person + ProfessionalService (JSON-LD) -->
   <script type="application/ld+json">
@@ -116,1246 +120,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --navy: #1E2124;
-      --navy-deep: #131517;
-      --purple-light: #946A1C;
-      --purple-soft: #E2B95A;
-      --purple-pale: #F1ECE3;
-      --bg: #F6F4F0;
-      --white: #FFFFFF;
-      --text: #1E2124;
-      --text-body: #34373B;
-      --text-muted: #6F6A62;
-      --border: #E4DFD6;
-      --shadow-sm: 0 1px 2px rgba(30,33,36,0.06);
-      --shadow-md: 0 4px 16px rgba(30,33,36,0.08);
-      --shadow-lg: 0 12px 40px rgba(30,33,36,0.12);
-      --serif: 'DM Sans', system-ui, sans-serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text-body);
-      line-height: 1.55;
-      font-size: 15px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-
-    /* ===== NAV ===== */
-    .nav {
-      background: var(--navy);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .nav-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 18px 32px;
-      display: flex;
-      align-items: center;
-      gap: 48px;
-    }
-    .logo {
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      flex-shrink: 0;
-    }
-    .logo-with-avatar {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: inherit;
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-    .logo-with-avatar:hover { opacity: 0.85; }
-    .logo-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--purple-pale);
-      box-shadow: 0 2px 8px rgba(30, 33, 36, 0.12);
-      transition: border-color 0.25s, transform 0.25s;
-      flex-shrink: 0;
-    }
-    .logo-with-avatar:hover .logo-avatar {
-      border-color: var(--purple-light);
-      transform: scale(1.04);
-    }
-    @keyframes logoSpin {
-      to { transform: rotate(360deg); }
-    }
-    .logo-avatar.logo-star {
-      border-radius: 0;
-      border: 0;
-      box-shadow: none;
-      object-fit: contain;
-      background: transparent;
-      animation: logoSpin 16s linear infinite;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .logo-avatar.logo-star { animation: none; }
-    }
-    .logo-text {
-      font-size: 20px;
-      letter-spacing: 0.18em;
-      line-height: 1;
-    }
-    .nav-links {
-      display: flex;
-      gap: 36px;
-      flex: 1;
-      justify-content: center;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 500;
-      padding: 6px 0;
-      position: relative;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--purple-soft); }
-    .nav-links a.active::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: -2px;
-      height: 2px;
-      background: var(--white);
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .nav-icon {
-      background: none;
-      border: none;
-      color: var(--white);
-      cursor: pointer;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      transition: opacity 0.2s;
-      position: relative;
-    }
-    .nav-icon:hover { opacity: 0.7; }
-    .nav-icon svg { width: 18px; height: 18px; }
-    .lang-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      background: var(--white);
-      color: var(--text);
-      border-radius: 6px;
-      box-shadow: var(--shadow-lg);
-      min-width: 140px;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-4px);
-      transition: all 0.2s;
-      overflow: hidden;
-    }
-    .lang-dropdown.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    .lang-option {
-      padding: 11px 16px;
-      cursor: pointer;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: background 0.15s;
-    }
-    .lang-option:hover { background: var(--purple-pale); }
-    .lang-option.current { background: var(--purple-pale); font-weight: 600; }
-    .lang-flag { font-size: 16px; }
-    .login-btn {
-      background: var(--white);
-      color: var(--navy);
-      padding: 9px 18px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .login-btn:hover { background: var(--purple-pale); }
-
-    /* ===== HERO ===== */
-    .hero {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 32px 32px 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .hero-image {
-      position: relative;
-      aspect-ratio: 16/10;
-      background: linear-gradient(135deg, #2A2D31 0%, #1E2124 50%, #131517 100%);
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-    }
-    .hero-image::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(201,162,75,0.25) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(148,106,28,0.3) 0%, transparent 55%);
-    }
-    .hero-image::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      padding: 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      color: var(--white);
-      z-index: 2;
-    }
-    .hero-avatar {
-      position: absolute;
-      bottom: 32px;
-      right: 32px;
-      width: 88px;
-      height: 88px;
-      overflow: hidden;
-      z-index: 3;
-    }
-    .hero-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      display: block;
-      opacity: 0.25;
-    }
-    .hero-tag {
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      opacity: 0.85;
-      margin-bottom: 12px;
-    }
-    .hero-title {
-      font-family: var(--serif);
-      font-size: 36px;
-      line-height: 1.15;
-      font-weight: 500;
-      margin-bottom: 16px;
-      max-width: 480px;
-    }
-    .hero-sub {
-      font-size: 14px;
-      line-height: 1.55;
-      opacity: 0.85;
-      max-width: 440px;
-      margin-bottom: 24px;
-    }
-    .hero-buttons { display: flex; gap: 12px; }
-    .btn {
-      padding: 11px 22px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-      display: inline-block;
-      font-family: var(--sans);
-    }
-    .btn-primary { background: var(--purple-light); color: var(--white); }
-    .btn-primary:hover { background: #7E5A16; transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid var(--white); }
-    .btn-outline:hover { background: rgba(255,255,255,0.1); }
-
-    .hero-text { padding: 24px 0; }
-    .hero-text h1 {
-      font-family: var(--serif);
-      font-size: 44px;
-      line-height: 1.12;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 28px;
-      max-width: 480px;
-    }
-    .hero-text p {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text-body);
-      margin-bottom: 16px;
-      max-width: 460px;
-    }
-
-    /* ===== SECTIONS ===== */
-    section { padding: 80px 32px; }
-    .section-inner { max-width: 1400px; margin: 0 auto; }
-    .section-tag {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-align: center;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-    .section-title {
-      font-family: var(--serif);
-      font-size: 42px;
-      font-weight: 500;
-      text-align: center;
-      color: var(--text);
-      margin-bottom: 18px;
-      line-height: 1.15;
-    }
-    .section-intro {
-      max-width: 620px;
-      margin: 0 auto 56px;
-      text-align: center;
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: var(--text-body);
-    }
-
-    /* ===== SHEETS-STYLE TABS ===== */
-    .sheets-section {
-      background: var(--bg);
-      padding: 90px 32px;
-    }
-    .sheets-section .section-tag,
-    .sheets-section .section-title,
-    .sheets-section .section-intro { text-align: left; }
-    .sheets-section .section-intro { margin-left: 0; max-width: 640px; }
-
-    .sheet {
-      max-width: 1200px;
-      margin: 36px auto 0;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-    .sheet-toolbar {
-      background: #F8F9FA;
-      border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-family: 'DM Sans', monospace;
-    }
-    .sheet-toolbar .dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #DADCE0;
-    }
-    .sheet-toolbar .dot:nth-child(1) { background: #EA4335; }
-    .sheet-toolbar .dot:nth-child(2) { background: #FBBC04; }
-    .sheet-toolbar .dot:nth-child(3) { background: #34A853; }
-    .sheet-toolbar .filename {
-      margin-left: 10px;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .sheet-content {
-      padding: 44px 48px 48px;
-      min-height: 380px;
-      position: relative;
-      background-image:
-        linear-gradient(rgba(30,33,36,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30,33,36,0.025) 1px, transparent 1px);
-      background-size: 140px 44px;
-    }
-    .sheet-cell {
-      display: none;
-      animation: cellIn 0.25s ease-out;
-    }
-    .sheet-cell.active { display: block; }
-    @keyframes cellIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .sheet-ref {
-      font-family: 'DM Sans', monospace;
-      font-size: 11px;
-      color: var(--purple-light);
-      letter-spacing: 0.12em;
-      margin-bottom: 14px;
-      padding: 4px 10px;
-      background: var(--purple-pale);
-      display: inline-block;
-      border-radius: 3px;
-      font-weight: 600;
-    }
-    .sheet-cell h3 {
-      font-family: var(--serif);
-      font-size: 34px;
-      color: var(--text);
-      margin-bottom: 14px;
-      font-weight: 500;
-      line-height: 1.15;
-      max-width: 720px;
-    }
-    .sheet-cell .lead {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text-body);
-      margin-bottom: 28px;
-      max-width: 680px;
-    }
-    .sheet-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 28px;
-      max-width: 720px;
-    }
-    .sheet-metric {
-      border-left: 3px solid var(--purple-light);
-      padding: 4px 0 4px 16px;
-    }
-    .sheet-metric strong {
-      font-family: var(--serif);
-      font-size: 28px;
-      color: var(--navy);
-      display: block;
-      margin-bottom: 4px;
-      font-weight: 600;
-      line-height: 1.1;
-    }
-    .sheet-metric span {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .sheet-tabs {
-      background: #F1F3F4;
-      border-top: 1px solid var(--border);
-      padding: 0 10px;
-      display: flex;
-      align-items: stretch;
-      gap: 1px;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-    .sheet-tabs::-webkit-scrollbar { height: 4px; }
-    .sheet-tabs::-webkit-scrollbar-thumb { background: #DADCE0; }
-
-    .sheet-tab-nav {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      padding: 0 10px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: color 0.15s;
-      flex-shrink: 0;
-    }
-    .sheet-tab-nav:hover { color: var(--navy); }
-
-    .sheet-tab {
-      background: #E8EAED;
-      border: none;
-      padding: 11px 18px;
-      cursor: pointer;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-      border-radius: 4px 4px 0 0;
-      transition: background 0.15s, color 0.15s;
-      position: relative;
-      white-space: nowrap;
-      border-right: 1px solid #DADCE0;
-      margin-top: 4px;
-      flex-shrink: 0;
-    }
-    .sheet-tab:hover {
-      background: #DADCE0;
-      color: var(--text);
-    }
-    .sheet-tab.active {
-      background: var(--white);
-      color: var(--navy);
-      font-weight: 600;
-      margin-top: 0;
-      padding-top: 15px;
-    }
-    .sheet-tab.active::before {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; top: 0;
-      height: 3px;
-      background: var(--purple-light);
-      border-radius: 4px 4px 0 0;
-    }
-
-    .sheet-tab-add {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      padding: 0 14px;
-      cursor: pointer;
-      font-size: 18px;
-      margin-left: 4px;
-      font-weight: 300;
-      transition: color 0.15s;
-      flex-shrink: 0;
-    }
-    .sheet-tab-add:hover { color: var(--purple-light); }
-
-    /* ===== CARDS 3-COLUMN ===== */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-    }
-    .card {
-      background: var(--white);
-      border-radius: 4px;
-      overflow: hidden;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .card-image {
-      aspect-ratio: 16/10;
-      position: relative;
-      overflow: hidden;
-    }
-    .card-image-1 { background: linear-gradient(135deg, #946A1C 0%, #1E2124 100%); }
-    .card-image-2 { background: linear-gradient(135deg, #C9A24B 0%, #946A1C 100%); }
-    .card-image-3 { background: linear-gradient(135deg, #3A3D42 0%, #26292D 100%); }
-    .card-image-4 { background: linear-gradient(135deg, #2BB39A 0%, #1E2124 100%); }
-    .card-image-5 { background: linear-gradient(135deg, #D9A441 0%, #1E2124 100%); }
-    .card-image-6 { background: linear-gradient(135deg, #946A1C 0%, #2BB39A 100%); }
-    .card-image::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 50%),
-        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.1) 0%, transparent 40%);
-    }
-    .card-icon {
-      position: absolute;
-      bottom: 24px;
-      left: 24px;
-      color: var(--white);
-      font-family: var(--serif);
-      font-size: 28px;
-      letter-spacing: 0.04em;
-      z-index: 2;
-    }
-    .card-body { padding: 26px 26px 30px; }
-    .card-body h3 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-    .card-body p {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--text-body);
-      margin-bottom: 20px;
-      min-height: 84px;
-    }
-    .card-cta {
-      display: inline-block;
-      padding: 10px 18px;
-      border: 1.5px solid var(--navy);
-      color: var(--navy);
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .card-cta:hover { background: var(--navy); color: var(--white); }
-
-    /* ===== COCKPIT CARDS: trading HUD under a 3D canopy (opens like a jet canopy) ===== */
-    .card-image.cockpit { background: #06071c; perspective: 1300px; perspective-origin: 50% 0%; isolation: isolate; }
-    .card-image.cockpit::before { display: none; }
-    .cockpit .scene { position: absolute; inset: 0; filter: brightness(.5) saturate(.6); transition: filter .8s ease .15s; }
-    .cockpit .scene svg { width: 100%; height: 100%; display: block; }
-    .cockpit .scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0) 38%); opacity: 0; transition: opacity .9s ease; pointer-events: none; }
-    .cockpit .canopy { position: absolute; inset: 0; transform-origin: 50% 0; transform: rotateX(0deg); transition: transform 1.15s cubic-bezier(.55,.05,.22,1), filter 1.15s ease; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 -40px 60px rgba(10,11,12,.22); backface-visibility: hidden; will-change: transform; overflow: hidden; }
-    .cockpit .canopy::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(255,255,255,0.1) 0%, transparent 40%); }
-    .cockpit .canopy .card-icon { transition: opacity .35s ease .1s; }
-    .cockpit .glare { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.26) 45%, transparent 60%); transform: translateX(-110%); transition: transform 1.1s ease; pointer-events: none; }
-    .cockpit .hinge { position: absolute; left: 0; right: 0; top: 0; height: 7px; background: linear-gradient(180deg, rgba(10,11,12,.55), rgba(10,11,12,0)); }
-    .cockpit .hinge::before, .cockpit .hinge::after { content: ''; position: absolute; top: 1px; width: 34px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.38); }
-    .cockpit .hinge::before { left: 16%; }
-    .cockpit .hinge::after { right: 16%; }
-    .canopy.card-image-1 { background: linear-gradient(135deg, rgba(148,106,28,.9) 0%, rgba(30,33,36,.93) 100%); }
-    .canopy.card-image-2 { background: linear-gradient(135deg, rgba(201,162,75,.9) 0%, rgba(148,106,28,.92) 100%); }
-    .canopy.card-image-3 { background: linear-gradient(135deg, rgba(74,75,127,.9) 0%, rgba(42,43,95,.93) 100%); }
-    .canopy.card-image-4 { background: linear-gradient(135deg, rgba(43,179,154,.88) 0%, rgba(30,33,36,.93) 100%); }
-    .canopy.card-image-5 { background: linear-gradient(135deg, rgba(217,164,65,.88) 0%, rgba(30,33,36,.93) 100%); }
-    .canopy.card-image-6 { background: linear-gradient(135deg, rgba(148,106,28,.88) 0%, rgba(43,179,154,.9) 100%); }
-    .card:hover .cockpit .canopy, .card:focus-within .cockpit .canopy, .card.is-open .cockpit .canopy { transform: rotateX(-84deg) scale(.92); filter: brightness(1.35); }
-    .card:hover .cockpit .canopy .card-icon, .card:focus-within .cockpit .canopy .card-icon, .card.is-open .cockpit .canopy .card-icon { opacity: 0; transition-delay: 0s; }
-    .card:hover .cockpit .glare, .card:focus-within .cockpit .glare, .card.is-open .cockpit .glare { transform: translateX(110%); }
-    .card:hover .cockpit .scene, .card:focus-within .cockpit .scene, .card.is-open .cockpit .scene { filter: none; }
-    .card:hover .cockpit .scene::after, .card:focus-within .cockpit .scene::after, .card.is-open .cockpit .scene::after { opacity: 1; }
-    .scene .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .35s; }
-    .card:hover .scene .draw, .card:focus-within .scene .draw, .card.is-open .scene .draw { stroke-dashoffset: 0; }
-    .scene .pop { opacity: 0; transform: translateY(3px); transition: opacity .5s ease, transform .5s ease; transition-delay: calc(.55s + var(--d, 0s)); }
-    .card:hover .scene .pop, .card:focus-within .scene .pop, .card.is-open .scene .pop { opacity: 1; transform: none; }
-    .scene .sweep { transform-box: view-box; transform-origin: 276px 70px; }
-    .card:hover .scene .sweep, .card:focus-within .scene .sweep, .card.is-open .scene .sweep { animation: radarSweep 2.6s linear infinite; }
-    .scene .blink { animation: hudBlink 1.4s steps(2, start) infinite; }
-    @keyframes radarSweep { to { transform: rotate(-360deg); } }
-    @keyframes hudBlink { to { visibility: hidden; } }
-    @media (prefers-reduced-motion: reduce) {
-      .cockpit .canopy, .cockpit .glare, .cockpit .scene, .cockpit .canopy .card-icon, .scene .draw, .scene .pop { transition: none !important; }
-      .scene .sweep, .scene .blink { animation: none !important; }
-    }
-
-    /* ===== TABLE / WEEKS ===== */
-    .weeks-section { background: var(--white); }
-    .weeks-list {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .week-row {
-      background: var(--white);
-      padding: 24px 32px;
-      display: grid;
-      grid-template-columns: 80px 1fr 220px 80px;
-      gap: 24px;
-      align-items: center;
-      transition: background 0.15s;
-    }
-    .week-row:hover { background: var(--purple-pale); }
-    .week-num {
-      font-family: var(--serif);
-      font-size: 22px;
-      color: var(--purple-light);
-      font-weight: 600;
-    }
-    .week-content h4 {
-      font-family: var(--serif);
-      font-size: 19px;
-      color: var(--text);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .week-content p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-    .week-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .week-meta strong { color: var(--text); display: block; margin-bottom: 2px; font-weight: 600; }
-    .level-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .level-shu { background: #E8F0FF; color: #2A4FBE; }
-    .level-ha { background: #FFF4E0; color: #B4791E; }
-    .level-haplus { background: var(--purple-pale); color: var(--purple-light); }
-    .level-strategic { background: linear-gradient(135deg, var(--navy), var(--purple-light)); color: var(--white); }
-    .level-demo { background: linear-gradient(135deg, #D4A340, #B4791E); color: var(--white); }
-    .level-soon { background: #F0F0F0; color: var(--text-muted); }
-
-    /* ===== DETAILED CASES ===== */
-    .cases-section { background: var(--bg); }
-    .case {
-      background: var(--white);
-      border-radius: 4px;
-      padding: 40px 44px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-      max-width: 1100px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .case-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .case-header h3 {
-      font-family: var(--serif);
-      font-size: 26px;
-      color: var(--text);
-      font-weight: 600;
-      flex: 1;
-      min-width: 280px;
-    }
-    .case-body { font-size: 14px; line-height: 1.7; color: var(--text-body); }
-    .case-body p { margin-bottom: 14px; }
-    .case-body a { color: var(--purple-light); text-decoration: underline; text-underline-offset: 2px; }
-    .case-body a:hover { color: var(--navy); }
-    .case-body strong { color: var(--text); font-weight: 600; }
-    .case-grid {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 12px 24px;
-      margin: 18px 0;
-    }
-    .case-grid dt { font-weight: 600; color: var(--text); font-size: 13.5px; }
-    .case-grid dd { font-size: 13.5px; color: var(--text-body); }
-    .case-body h4 {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--text);
-      margin: 28px 0 14px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-    .case-body h4:first-of-type { margin-top: 24px; }
-    .case-list {
-      margin: 14px 0 18px;
-      padding-left: 0;
-      list-style: none;
-    }
-    .case-list li {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--text-body);
-      padding: 6px 0 6px 20px;
-      position: relative;
-    }
-    .case-list li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--purple-light);
-      font-weight: 600;
-    }
-    .case-list li + li { margin-top: 2px; }
-    .case-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-    .case-link {
-      padding: 8px 14px;
-      background: var(--purple-pale);
-      color: var(--navy);
-      border-radius: 4px;
-      font-size: 12.5px;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-    .case-link:hover { background: var(--purple-light); color: var(--white); }
-
-    /* ===== FOOTER ===== */
-    footer {
-      background: var(--navy-deep);
-      color: rgba(255,255,255,0.85);
-      padding: 60px 32px 30px;
-    }
-    .footer-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 40px;
-    }
-    .footer-brand h4 {
-      font-family: var(--serif);
-      font-size: 22px;
-      color: var(--white);
-      margin-bottom: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-    }
-    .footer-brand p { font-size: 13px; opacity: 0.8; max-width: 360px; line-height: 1.6; }
-    .footer-col h5 {
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      color: var(--purple-soft);
-      margin-bottom: 14px;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 9px; }
-    .footer-col a { font-size: 13px; opacity: 0.85; transition: opacity 0.2s; }
-    .footer-col a:hover { opacity: 1; color: var(--purple-soft); }
-    .footer-bottom {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      font-size: 12px;
-      opacity: 0.65;
-      text-align: center;
-    }
-
-    /* ===== TIMELINE SECTION (NEW) ===== */
-    .timeline-section {
-      background: linear-gradient(180deg, var(--bg) 0%, var(--white) 100%);
-      padding: 80px 32px 60px;
-    }
-    .timeline-section .section-tag,
-    .timeline-section .section-title,
-    .timeline-section .section-intro { text-align: left; }
-    .timeline-section .section-intro { margin-left: 0; max-width: 680px; }
-    .timeline-wrap {
-      max-width: 1280px;
-      margin: 40px auto 0;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 36px 28px 28px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-    }
-    .timeline-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      font-family: var(--sans);
-    }
-    .timeline-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      justify-content: center;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .timeline-legend-item { display: flex; align-items: center; gap: 6px; }
-    .timeline-legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .timeline-mobile-list {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .timeline-section { padding: 60px 20px 40px; }
-      .timeline-wrap { padding: 24px 16px; }
-      .timeline-svg { display: none; }
-      .timeline-mobile-list { display: block; }
-      .timeline-mobile-list .tm-row {
-        display: grid;
-        grid-template-columns: 36px 1fr auto;
-        gap: 12px;
-        align-items: center;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .timeline-mobile-list .tm-row:last-child { border-bottom: none; }
-      .timeline-mobile-list .tm-num {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: var(--purple-pale);
-        color: var(--navy);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 13px;
-      }
-      .timeline-mobile-list .tm-num.done { background: var(--navy); color: var(--white); }
-      .timeline-mobile-list .tm-content h5 {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text);
-        margin: 0 0 2px;
-      }
-      .timeline-mobile-list .tm-content span {
-        font-size: 12px;
-        color: var(--text-muted);
-        line-height: 1.4;
-      }
-    }
-
-    /* ===== RESPONSIVE (original) ===== */
-    @media (max-width: 968px) {
-      .nav-links { display: none; }
-      .logo-text { display: none; }
-      .logo-avatar { width: 38px; height: 38px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; padding: 24px 20px 0; }
-      .hero-text h1 { font-size: 32px; }
-      .hero-avatar { bottom: 20px; right: 20px; width: 72px; height: 72px; }
-      .cards { grid-template-columns: 1fr; }
-      .section-title { font-size: 30px; }
-      section { padding: 56px 20px; }
-      .week-row { grid-template-columns: 50px 1fr; gap: 14px; padding: 18px 20px; }
-      .week-meta, .week-row .level-badge { grid-column: 2; }
-      .case { padding: 26px 20px; }
-      .case-grid { grid-template-columns: 1fr; gap: 4px; }
-      .case-grid dt { margin-top: 10px; }
-      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
-      .hero-title { font-size: 26px; }
-      .hero-overlay { padding: 28px; }
-      /* Sheets section mobile */
-      .sheets-section { padding: 60px 20px; }
-      .sheet-content { padding: 28px 22px 32px; min-height: 320px; }
-      .sheet-cell h3 { font-size: 24px; }
-      .sheet-cell .lead { font-size: 14px; }
-      .sheet-metrics { grid-template-columns: 1fr; gap: 16px; }
-      .sheet-metric strong { font-size: 22px; }
-      .sheet-tab { padding: 10px 14px; font-size: 12px; }
-    }
-
-    /* ===== ABOUT ME SECTION (added) ===== */
-    .aboutme-section {
-      background: linear-gradient(180deg, var(--white) 0%, var(--bg) 100%);
-      padding: 80px 32px 60px;
-    }
-    .aboutme-section .section-tag,
-    .aboutme-section .section-title { text-align: left; margin-left: 0; }
-    .aboutme-card {
-      max-width: 1100px;
-      margin: 40px auto 0;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-    .aboutme-photo {
-      width: 240px;
-      height: 240px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 3px solid var(--purple-pale);
-      box-shadow: 0 6px 24px rgba(30, 33, 36, 0.12);
-      background: var(--purple-pale);
-    }
-    .aboutme-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .aboutme-name {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 6px 0;
-    }
-    .aboutme-role {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin: 0 0 18px 0;
-    }
-    .aboutme-lead {
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text);
-      margin: 0 0 24px 0;
-    }
-    .cert-card {
-      background: linear-gradient(135deg, var(--purple-pale) 0%, #fff 100%);
-      border: 1px solid var(--purple-light);
-      border-left: 5px solid var(--purple-light);
-      border-radius: 8px;
-      padding: 20px 22px;
-      margin: 0 0 22px 0;
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    .cert-icon {
-      font-size: 40px;
-      line-height: 1;
-      margin-top: 2px;
-    }
-    .cert-program {
-      font-family: var(--serif);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0 0 4px 0;
-    }
-    .cert-period {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin: 0 0 10px 0;
-    }
-    .cert-badge {
-      display: inline-block;
-      background: var(--purple-light);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border-radius: 20px;
-      margin-bottom: 12px;
-    }
-    .cert-desc {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text);
-      margin: 0;
-    }
-    .aboutme-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .aboutme-links .btn { font-size: 14px; padding: 10px 20px; }
-    .aboutme-meta {
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-    @media (max-width: 768px) {
-      .aboutme-section { padding: 60px 20px 40px; }
-      .aboutme-card { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
-      .aboutme-photo { width: 180px; height: 180px; margin: 0 auto; }
-      .aboutme-name { font-size: 24px; text-align: center; }
-      .aboutme-role { text-align: center; }
-      .cert-card { grid-template-columns: 1fr; gap: 10px; text-align: center; }
-      .cert-icon { text-align: center; }
-    }
-
-    /* ===== LANGUAGE-AWARE INTRO VIDEO (replaces the static About photo) ===== */
-    /* Only the card whose data-lang matches <html lang> is shown — driven by the
-       existing language switcher, no extra JS needed. */
-    .video-card { display: none; }
-    html[lang="en"] .video-card[data-lang="en"],
-    html[lang="et"] .video-card[data-lang="et"],
-    html[lang="ru"] .video-card[data-lang="ru"] { display: block; }
-
-    .aboutme-media { width: 100%; }
-    .aboutme-media .intro-video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      display: block;
-      border-radius: 12px;
-      border: 3px solid var(--purple-pale);
-      box-shadow: 0 6px 24px rgba(30, 33, 36, 0.12);
-      background: var(--navy-deep);
-      object-fit: cover;
-    }
-    .aboutme-media .intro-caption {
-      margin-top: 10px;
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .aboutme-media .play-dot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: var(--purple-light);
-      color: #fff;
-      font-size: 8px;
-      padding-left: 1px;
-      flex-shrink: 0;
-    }
-    @media (max-width: 768px) {
-      .aboutme-media { max-width: 420px; margin: 0 auto; }
-    }
-
-    /* ===== ABOUT ME: gold member card that draws itself + video sliding out from behind it ===== */
-    .aboutme-media { position: relative; }
-    .aboutme-media .video-card { position: relative; z-index: 1; }
-    .aboutme-media .intro-video { border: 3px solid transparent; background: linear-gradient(#131517, #131517) padding-box, linear-gradient(135deg, #8A6A1F, #F7E2A0 45%, #B8892F) border-box; }
-    .gold-card { position: relative; z-index: 2; margin-top: 20px; width: 100%; aspect-ratio: 1.586; perspective: 900px; container-type: inline-size; user-select: none; }
-    .gc-tilt { position: absolute; inset: 0; border-radius: 4.6cqw; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
-    .gc-face { position: absolute; inset: 0; border-radius: 4.6cqw; overflow: hidden; color: #3B2A0B;
-      background: radial-gradient(120% 90% at 18% 8%, rgba(255,250,230,.55), transparent 45%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36'%3E%3Cpath d='M0 18 Q15 4 30 18 T60 18 T90 18 T120 18' fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='.7'/%3E%3Cpath d='M0 26 Q15 12 30 26 T60 26 T90 26 T120 26' fill='none' stroke='%236b4c12' stroke-opacity='.16' stroke-width='.7'/%3E%3C/svg%3E"),
-        repeating-linear-gradient(100deg, rgba(255,255,255,.06) 0 1px, rgba(0,0,0,.035) 1px 3px),
-        linear-gradient(135deg, #7A5A17 0%, #D9A441 18%, #F7E2A0 34%, #C9982F 52%, #F1D58A 68%, #9C7524 100%);
-      box-shadow: 0 18px 38px rgba(30,33,36,.28), 0 2px 6px rgba(30,33,36,.25), inset 0 0 0 1px rgba(255,240,200,.6), inset 0 -10px 24px rgba(90,60,10,.25); }
-    .gc-top { position: absolute; left: 6.5%; right: 6.5%; top: 7.5%; display: flex; justify-content: space-between; align-items: center; }
-    .gc-brand { display: flex; align-items: center; gap: 2.2cqw; font: 700 3.6cqw/1 var(--sans); letter-spacing: .32em; }
-    .gc-emblem { width: 7.4cqw; height: 7.4cqw; border-radius: 50%; filter: sepia(1) saturate(2.4) brightness(.72) contrast(1.15); }
-    .gc-emblem:not([src]) { display: none; }
-    .gc-wave { width: 6.4cqw; height: 6.4cqw; opacity: .8; }
-    .gc-chip { position: absolute; left: 11%; top: 24.6%; width: 14.5%; height: 17.5%; filter: drop-shadow(0 1px 0 rgba(255,255,255,.35)); }
-    .gc-number { position: absolute; left: 6.5%; right: 4%; top: 52%; font: 700 4.3cqw/1 'Courier New', ui-monospace, monospace; letter-spacing: .14em; white-space: nowrap; }
-    .gc-bottom { position: absolute; left: 6.5%; right: 6.5%; bottom: 8%; display: flex; justify-content: space-between; align-items: flex-end; }
-    .gc-small { display: block; font: 700 2.3cqw/1.2 var(--sans); letter-spacing: .18em; opacity: .72; margin-bottom: 1.3cqw; }
-    .gc-name { display: block; font: 700 4.6cqw/1 var(--sans); letter-spacing: .12em; }
-    .gc-since { text-align: right; font: 700 3.6cqw/1 var(--sans); letter-spacing: .12em; }
-    .gc-number, .gc-name, .gc-since, .gc-brand { text-shadow: 0 1px 0 rgba(255,246,214,.65), 0 -1px 0 rgba(80,52,8,.35); }
-    .gc-shine { position: absolute; inset: 0; border-radius: 4.6cqw; pointer-events: none; background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,252,235,.7), rgba(255,236,170,.18) 28%, transparent 55%); mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s ease; }
-    .gold-card:hover .gc-shine { opacity: 1; }
-    .gc-glint { position: absolute; inset: 0; border-radius: 4.6cqw; overflow: hidden; pointer-events: none; }
-    .gc-glint::before, .gc-glint::after { content: ''; position: absolute; top: -35%; bottom: -35%; left: -50%; width: 44%; transform: skewX(-18deg); background: linear-gradient(100deg, transparent 0%, rgba(255,214,120,0) 22%, rgba(255,232,160,.6) 44%, rgba(255,252,235,.95) 50%, rgba(255,232,160,.6) 56%, rgba(255,214,120,0) 78%, transparent 100%); mix-blend-mode: color-dodge; opacity: 0; }
-    .gold-card:hover .gc-glint::before, .gold-card.flash .gc-glint::before { animation: gcGlint 1.4s cubic-bezier(.45,.05,.35,1); }
-    @keyframes gcGlint { 0% { left: -50%; opacity: 0; } 15% { opacity: 1; } 100% { left: 115%; opacity: 0; } }
-    .gc-draw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-    .gc-outline { fill: none; stroke: #E9C46A; stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0; }
-    /* entrance: only when JS has armed it (.pre), so the card is always visible without JS */
-    .aboutme-card.pre .gc-outline { opacity: 1; stroke-dashoffset: 1; }
-    .aboutme-card.pre .gc-face { clip-path: inset(0 100% 0 0 round 4.6cqw); }
-    .aboutme-card.pre .gc-top, .aboutme-card.pre .gc-chip, .aboutme-card.pre .gc-number, .aboutme-card.pre .gc-bottom { opacity: 0; transform: translateY(6px); }
-    .aboutme-card.pre .video-card { opacity: 0; transform: translateY(58%) scale(.9); }
-    .aboutme-card.is-in .gc-outline { stroke-dashoffset: 0; opacity: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.6,0,.3,1), opacity .7s ease 2s; }
-    .aboutme-card.is-in .gc-o2 { transition: stroke-dashoffset .8s ease .45s, opacity .7s ease 2s; }
-    .aboutme-card.is-in .gc-face { clip-path: inset(0 0 0 0 round 4.6cqw); transition: clip-path 1s cubic-bezier(.65,0,.35,1) .8s; }
-    .aboutme-card.is-in .gc-top, .aboutme-card.is-in .gc-chip, .aboutme-card.is-in .gc-number, .aboutme-card.is-in .gc-bottom { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; }
-    .aboutme-card.is-in .gc-top { transition-delay: 1.3s; }
-    .aboutme-card.is-in .gc-chip { transition-delay: 1.4s; }
-    .aboutme-card.is-in .gc-number { transition-delay: 1.5s; }
-    .aboutme-card.is-in .gc-bottom { transition-delay: 1.6s; }
-    .aboutme-card.is-in .gc-glint::after { animation: gcGlint 1.5s cubic-bezier(.45,.05,.35,1) 2.05s; }
-    .aboutme-card.is-in .video-card { opacity: 1; transform: none; transition: opacity .8s ease 1.45s, transform 1.2s cubic-bezier(.2,.8,.2,1) 1.35s; }
-    @media (prefers-reduced-motion: reduce) {
-      .gc-tilt { transition: none; transform: none !important; }
-      .gold-card .gc-glint::before, .gold-card .gc-glint::after { animation: none !important; }
-    }
-
-    /* ===== SUPPORT / DONATE ===== */
-    .support { max-width: 1400px; margin: 0 auto; padding: 40px 32px 72px; }
-    .support-card {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--purple-light) 100%);
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
-      color: #fff;
-      text-align: center;
-      padding: 48px 40px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .support-title { font-family: var(--serif); font-size: 34px; font-weight: 600; color: #fff; line-height: 1.15; margin: 0 0 16px; }
-    .support-lead { max-width: 560px; margin: 0 auto 6px; }
-    .support-lead p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.92); margin: 0 auto 12px; }
-    .support-sign { max-width: 560px; margin: 0 auto 24px; font-size: 14px; font-style: italic; color: rgba(255,255,255,0.85); }
-    .support-btn {
-      display: inline-flex; align-items: center; gap: 9px;
-      background: #fff; color: var(--navy);
-      border-radius: 8px; padding: 14px 30px;
-      font-size: 15px; font-weight: 700; text-decoration: none; font-family: var(--sans);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .support-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(19,21,23,0.28); }
-    .support-btn svg { flex: none; }
-    .support-foot { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.72); }
-    @media (max-width: 768px) {
-      .support { padding: 32px 20px 56px; }
-      .support-card { padding: 34px 22px; }
-      .support-title { font-size: 27px; }
-    }
-  
-    /* ===== REDESIGN 2026-12 · graphite / warm beige / gold — Nordic engineering style ===== */
-    h1, h2, h3, .section-title, .hero-title { letter-spacing: -0.015em; }
-    .section-tag { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 700; color: var(--purple-light); }
-    .section-title { font-weight: 700; font-size: 40px; }
-    .hero-image { background: linear-gradient(135deg, #2C2F33 0%, #1E2124 55%, #111214 100%); }
-    .hero-image::before { background: radial-gradient(circle at 18% 26%, rgba(226,185,90,.16) 0%, transparent 52%), radial-gradient(circle at 82% 74%, rgba(226,185,90,.09) 0%, transparent 55%); }
-    .hero-tag { text-transform: uppercase; letter-spacing: .18em; font-size: 11.5px; font-weight: 700; color: #E9C46A; opacity: 1; }
-    .hero-title { font-weight: 700; font-size: 38px; line-height: 1.1; max-width: 520px; }
-    .hero-text h1 { font-weight: 700; font-size: 40px; line-height: 1.1; }
-    .btn-primary { background: #E3AE3A; color: #1E2124; }
-    .btn-primary:hover { background: #F0BE4E; color: #1E2124; }
-    #portfolio { background: #EFEAE2; }
-    .card { border-radius: 2px; }
-    .card-tag { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--purple-light); margin-bottom: 8px; }
-    .card-body h3 { font-weight: 700; font-size: 21px; letter-spacing: -0.01em; }
-    .card-body p { min-height: 66px; }
-    .cockpit .card-icon { font-family: var(--sans); font-weight: 700; font-size: 19px; letter-spacing: .2em; }
-    .canopy.card-image-1 { background: linear-gradient(135deg, rgba(66,69,74,.93) 0%, rgba(24,26,29,.95) 100%); }
-    .canopy.card-image-2 { background: linear-gradient(135deg, rgba(86,80,68,.92) 0%, rgba(30,32,35,.95) 100%); }
-    .canopy.card-image-3 { background: linear-gradient(135deg, rgba(52,55,60,.93) 0%, rgba(17,18,20,.96) 100%); }
-    .canopy.card-image-4 { background: linear-gradient(135deg, rgba(72,68,58,.92) 0%, rgba(22,24,26,.95) 100%); }
-    .canopy.card-image-5 { background: linear-gradient(135deg, rgba(126,94,34,.9) 0%, rgba(28,28,26,.95) 100%); }
-    .canopy.card-image-6 { background: linear-gradient(135deg, rgba(150,112,36,.88) 0%, rgba(24,26,29,.95) 100%); }
-    .facts-band { background: #1E2124; color: #F1ECE3; padding: 56px 32px 60px; }
-    .facts-label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #E9C46A; font-weight: 700; margin-bottom: 24px; }
-    .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(241,236,227,.16); }
-    .fact { padding: 24px 28px 4px 0; }
-    .fact + .fact { padding-left: 28px; border-left: 1px solid rgba(241,236,227,.12); }
-    .fact b { display: block; font-size: 42px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; color: #E9C46A; margin-bottom: 10px; white-space: nowrap; }
-    .fact span { display: block; font-size: 14px; line-height: 1.5; color: rgba(241,236,227,.78); max-width: 250px; }
-    @media (max-width: 900px) {
-      .facts-grid { grid-template-columns: 1fr 1fr; }
-      .fact, .fact + .fact { padding: 20px 14px 4px 0; border-left: none; }
-      .fact b { font-size: 32px; }
-    }
-    .cert-card { background: linear-gradient(135deg, #F1ECE3 0%, #FFFFFF 100%); border-color: #D8C7A0; border-left-color: var(--purple-light); }
-      .hero-title { font-size: 34px; }
-    .hero-text h1 { font-size: 36px; }
-    @media (max-width: 768px) {
-      .hero-image { aspect-ratio: auto; min-height: 360px; }
-      .hero-overlay { position: relative; padding: 32px 24px; }
-      .hero-title { font-size: 27px; }
-      .hero-text h1 { font-size: 29px; }
-      .section-title { font-size: 30px; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/home.css" />
 </head>
 <body>
 
@@ -1363,7 +128,7 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="#aboutme" class="logo logo-with-avatar" aria-label="Dmitri Tšižov — About me">
-        <img class="logo-avatar logo-star" src="data:image/png;base64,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" alt="Dmitri Tšižov"/>
+        <img class="logo-avatar logo-star" src="assets/logo-star.png" alt="Dmitri Tšižov"/>
         </a>
       <ul class="nav-links">
         <li><a href="#about" class="active" data-i18n="nav_about">About</a></li>
@@ -1379,9 +144,9 @@
             <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
           </svg>
           <div class="lang-dropdown" id="langDropdown">
-            <div class="lang-option current" data-lang="en"><span class="lang-flag">🇬🇧</span> English</div>
-            <div class="lang-option" data-lang="et"><span class="lang-flag">🇪🇪</span> Eesti</div>
-            <div class="lang-option" data-lang="ru"><span class="lang-flag">🇷🇺</span> Русский</div>
+            <a class="lang-option current" data-lang="en" href="./" hreflang="en" lang="en"><span class="lang-flag">🇬🇧</span> English</a>
+            <a class="lang-option" data-lang="et" href="et/" hreflang="et" lang="et"><span class="lang-flag">🇪🇪</span> Eesti</a>
+            <a class="lang-option" data-lang="ru" href="ru/" hreflang="ru" lang="ru"><span class="lang-flag">🇷🇺</span> Русский</a>
           </div>
         </button>
         <a href="https://github.com/dmitritsizov-cloud" target="_blank" class="login-btn" data-i18n="nav_github">GitHub Profile</a>
@@ -1393,9 +158,9 @@
   <section class="hero" id="about">
     <div class="hero-image">
       <div class="hero-overlay">
-        <div class="hero-tag" data-i18n="hero_tag">AI automation · trading systems · Tartu</div>
+        <div class="hero-tag" data-i18n="hero_tag">AI automation · small business · Tartu</div>
         <h2 class="hero-title" data-i18n="hero_title">The machine does the routine. The decision stays human.</h2>
-        <p class="hero-sub" data-i18n="hero_sub">n8n workflows, AI assistants and trading systems that run 24/7 on real data — while a person makes the decisions.</p>
+        <p class="hero-sub" data-i18n="hero_sub">n8n workflows, Telegram bots and AI assistants for small businesses. People make the decisions.</p>
         <div class="hero-buttons">
           <a href="#contact" class="btn btn-primary" data-i18n="hero_btn1">Get in touch</a>
           <a href="#portfolio" class="btn btn-outline" data-i18n="hero_btn2">See the projects</a>
@@ -1403,9 +168,9 @@
       </div>
     </div>
     <div class="hero-text">
-      <h1 data-i18n="hero_h1">Dmitri Tsizov — AI automation for business and trading</h1>
+      <h1 data-i18n="hero_h1">Dmitri Tsizov — AI automation for small businesses in Estonia</h1>
       <p data-i18n="hero_p1">I turn repetitive work in Estonian small businesses into n8n workflows and AI assistants — and run my own trading systems on the same principles: data, written rules, automation.</p>
-      <p data-i18n="hero_p2">Main case: <strong>UrbanStyle.ltd</strong> — 4 stores across Estonia, ~3,000 active customers, ~600 hours a year of routine moving to AI in customer service, content and reporting.</p>
+      <p data-i18n="hero_p2">The portfolio is built on <strong>UrbanStyle.ltd</strong>, a training project of the 02Signal program: a model chain with 4 stores and ~3,000 customers. By calculation, the customer service, content and reporting workflows take over ~600 hours of routine a year.</p>
     </div>
   </section>
 
@@ -1414,8 +179,8 @@
     <div class="section-inner">
       <div class="facts-label" data-i18n="facts_tag">In numbers</div>
       <div class="facts-grid">
-        <div class="fact"><b data-i18n="fact1_n">~600 h</b><span data-i18n="fact1">of routine a year moving to AI at UrbanStyle.ltd</span></div>
-        <div class="fact"><b data-i18n="fact2_n">≈ €72,500</b><span data-i18n="fact2">unlocked in the Riga expansion case, payback under 4 months</span></div>
+        <div class="fact"><b data-i18n="fact1_n">~600 h</b><span data-i18n="fact1">of routine a year: calculated saving in the UrbanStyle.ltd training project</span></div>
+        <div class="fact"><b data-i18n="fact2_n">3</b><span data-i18n="fact2">working n8n workflows, source code open on GitHub</span></div>
         <div class="fact"><b data-i18n="fact3_n">21</b><span data-i18n="fact3">US stocks checked by DT Signals every trading morning</span></div>
         <div class="fact"><b data-i18n="fact4_n">7 weeks</b><span data-i18n="fact4">02Signal AI Automation program, completed with distinction</span></div>
       </div>
@@ -1423,6 +188,20 @@
   </section>
 
   <!-- ===== ABOUT ME SECTION (NEW) ===== -->
+  <section class="svc-section" id="services">
+    <div class="section-inner">
+      <div class="section-tag">Services</div>
+      <h2 class="section-title">What I can build for you</h2>
+      <ul class="svc-grid">
+        <li class="svc"><h3>Telegram bots</h3><p>Answer frequent customer questions and hand the difficult ones to a person.</p><!--usluga:telegram-bot--></li>
+        <li class="svc"><h3>Process automation</h3><p>I connect spreadsheets, e-mail, forms and messengers in n8n, so nobody copies data by hand.</p><!--usluga:avtomatizacija--></li>
+        <li class="svc"><h3>Data reports</h3><p>Code calculates the numbers, AI writes the explanation. The report arrives on schedule.</p><!--usluga:otchety--></li>
+        <li class="svc"><h3>AI assistants</h3><p>Draft texts and replies by your rules. A person presses send.</p><!--usluga:assistenty--></li>
+      </ul>
+      <div class="svc-articles"><!--statji--></div>
+    </div>
+  </section>
+
   <section class="aboutme-section" id="aboutme">
     <div class="section-inner">
       <div class="section-tag" data-i18n="aboutme_tag">About me</div>
@@ -1472,7 +251,7 @@
         </div>
         <div class="aboutme-body">
           <h3 class="aboutme-name">Dmitri Tšižov</h3>
-          <p class="aboutme-role" data-i18n="aboutme_role">AI automation &amp; trading systems · Tartu · n8n · Claude</p>
+          <p class="aboutme-role" data-i18n="aboutme_role">AI automation for small businesses · Tartu · n8n · Claude</p>
           <p class="aboutme-lead" data-i18n="aboutme_lead">I turn manual processes into 24/7 workflows — without replacing people. Builder, not slide-maker. Taking on first clients at reduced rates.</p>
 
           <div class="cert-card">
@@ -1481,7 +260,7 @@
               <div class="cert-program" data-i18n="aboutme_cert_prog">02Signal AI Automation Program</div>
               <div class="cert-period" data-i18n="aboutme_cert_period">7-week intensive · 2026 cohort · Estonia</div>
               <span class="cert-badge" data-i18n="aboutme_cert_grade">Completed with distinction</span>
-              <p class="cert-desc" data-i18n="aboutme_cert_desc">Production-grade AI workflows on real business data: customer service Telegram bot, content hybrid (1 brief → 5 channels), and data-decision report. All three demoed live to UrbanStyle.ltd's CEO and investor board. Pass criteria — 70% attendance + 6 weekly artifacts + final demo — all delivered above expectation.</p>
+              <p class="cert-desc" data-i18n="aboutme_cert_desc">Three working n8n workflows built on the program's training data: a customer service Telegram bot, a content workflow (1 brief → 5 channels) and a data report. All three were shown in a live final demo. Attendance, 6 weekly projects and the demo are all completed.</p>
             </div>
           </div>
 
@@ -1504,7 +283,7 @@
     <div class="section-inner">
       <div class="section-tag" data-i18n="timeline_tag">Roadmap</div>
       <h2 class="section-title" data-i18n="timeline_title">Seven weeks, one path</h2>
-      <p class="section-intro" data-i18n="timeline_intro">From customer understanding to live board defense. Every week builds on the last — Shu → Ha → Strategic → Demo. Same architecture, growing capability.</p>
+      <p class="section-intro" data-i18n="timeline_intro">From understanding the customer to a live final demo. Every week builds on the last — Shu → Ha → Strategic → Demo.</p>
 
       <div class="timeline-wrap">
         <!-- Desktop SVG timeline -->
@@ -1643,7 +422,7 @@
 
           <!-- Final stat callout — bottom -->
           <g transform="translate(600, 360)">
-            <text x="0" y="0" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">600+ hours/year freed · ~72,500€ unlocked · 3 production workflows · 1 board pass</text>
+            <text x="0" y="0" text-anchor="middle" fill="#1A1B33" font-size="12" font-weight="600">~600 hours and ~72,500€ a year are calculated in the training project · 3 working n8n workflows</text>
           </g>
         </svg>
 
@@ -1693,7 +472,7 @@
             <div class="tm-num done">06</div>
             <div class="tm-content">
               <h5 data-i18n="tm_w6_h">AI Strategy Synthesis</h5>
-              <span data-i18n="tm_w6_s">~72.5k€ · &lt;4mo payback</span>
+              <span data-i18n="tm_w6_s">~72.5k€, calculated</span>
             </div>
             <span class="level-badge level-strategic">STRATEGIC</span>
           </div>
@@ -1735,10 +514,10 @@
           <div class="sheet-cell active" data-cell="w1">
             <div class="sheet-ref">A1 · WEEK 01</div>
             <h3 data-i18n="cell_w1_h">Customer Segmentation Framework</h3>
-            <p class="lead" data-i18n="cell_w1_p">A data-driven 5-segment customer framework for UrbanStyle.ltd — generated with Claude as a strategic consultant. The analysis ends with a 6-month strategic roadmap for marketing director Anna Mets.</p>
+            <p class="lead" data-i18n="cell_w1_p">A data-driven 5-segment customer framework for the UrbanStyle.ltd training project, built with Claude as a strategic consultant. The analysis ends with a 6-month roadmap for the marketing director.</p>
             <div class="sheet-metrics">
-              <div class="sheet-metric"><strong>~60,000€</strong><span data-i18n="cell_w1_m1">Annual revenue impact</span></div>
-              <div class="sheet-metric"><strong>1.4M€</strong><span data-i18n="cell_w1_m2">Loyalty segment protected</span></div>
+              <div class="sheet-metric"><strong>~60,000€</strong><span data-i18n="cell_w1_m1">Calculated annual revenue effect</span></div>
+              <div class="sheet-metric"><strong>1.4M€</strong><span data-i18n="cell_w1_m2">Loyalty segment revenue in the case</span></div>
               <div class="sheet-metric"><strong>5</strong><span data-i18n="cell_w1_m3">Distinct customer segments</span></div>
             </div>
           </div>
@@ -1757,7 +536,7 @@
           <div class="sheet-cell" data-cell="w3">
             <div class="sheet-ref">A3 · WEEK 03</div>
             <h3 data-i18n="cell_w3_h">FAQ Telegram Bot</h3>
-            <p class="lead" data-i18n="cell_w3_p">Branded Telegram bot for UrbanStyle.ltd customer service, connected to an n8n workflow. Foundation for upcoming AI integration — ~75% of customer queries are repetitive and bot-answerable.</p>
+            <p class="lead" data-i18n="cell_w3_p">Branded Telegram bot for customer service in the UrbanStyle.ltd training project, connected to an n8n workflow. Foundation for the AI version: in the training data ~75% of customer questions repeat and suit a bot.</p>
             <div class="sheet-metrics">
               <div class="sheet-metric"><strong>@DmitriTsizov_bot</strong><span data-i18n="cell_w3_m1">Live demo</span></div>
               <div class="sheet-metric"><strong>2 nodes</strong><span data-i18n="cell_w3_m2">Trigger + Action — the n8n pattern</span></div>
@@ -1782,7 +561,7 @@
             <p class="lead" data-i18n="cell_w42_p">Form → Code (CSV lookup) → AI → Telegram. Brand voice rules live in code, not PDF. AI cannot fabricate marketing claims because the constraints are baked into its input, not added as a hopeful instruction.</p>
             <div class="sheet-metrics">
               <div class="sheet-metric"><strong>~10s</strong><span data-i18n="cell_w42_m1">Per draft generated</span></div>
-              <div class="sheet-metric"><strong>llama-3.3-70b</strong><span data-i18n="cell_w42_m2">Groq model in production</span></div>
+              <div class="sheet-metric"><strong>llama-3.3-70b</strong><span data-i18n="cell_w42_m2">Groq model in the workflow</span></div>
               <div class="sheet-metric"><strong>3</strong><span data-i18n="cell_w42_m3">Campaigns tested end-to-end</span></div>
             </div>
           </div>
@@ -1794,7 +573,7 @@
             <div class="sheet-metrics">
               <div class="sheet-metric"><strong>3 → 5</strong><span data-i18n="cell_w43_m1">Triggers → output channels</span></div>
               <div class="sheet-metric"><strong>75 min</strong><span data-i18n="cell_w43_m2">Saved per execution</span></div>
-              <div class="sheet-metric"><strong>Published</strong><span data-i18n="cell_w43_m3">Production with Europe/Tallinn timezone</span></div>
+              <div class="sheet-metric"><strong>Published</strong><span data-i18n="cell_w43_m3">Runs on the Europe/Tallinn time zone</span></div>
             </div>
           </div>
 
@@ -1803,8 +582,8 @@
             <h3 data-i18n="cell_w5_h">Andmeraport Hybrid v1.0</h3>
             <p class="lead" data-i18n="cell_w5_p">Splitting work between deterministic logic (Code node calculates every number) and creative AI (writes prose around the numbers). The Narva discovery: 5.96% revenue vs 12% KPI — but it's a supply problem, not a demand problem.</p>
             <div class="sheet-metrics">
-              <div class="sheet-metric"><strong>~250 h/year</strong><span data-i18n="cell_w5_m1">Director-level time saved</span></div>
-              <div class="sheet-metric"><strong>~12,500€</strong><span data-i18n="cell_w5_m2">Annual cost recovery</span></div>
+              <div class="sheet-metric"><strong>~250 h/year</strong><span data-i18n="cell_w5_m1">Calculated reporting time saved</span></div>
+              <div class="sheet-metric"><strong>~12,500€</strong><span data-i18n="cell_w5_m2">Calculated annual cost recovery</span></div>
               <div class="sheet-metric"><strong>11 cols</strong><span data-i18n="cell_w5_m3">Raportid log = decision history</span></div>
             </div>
           </div>
@@ -1812,10 +591,10 @@
           <div class="sheet-cell" data-cell="w6">
             <div class="sheet-ref">A8 · WEEK 06</div>
             <h3 data-i18n="cell_w6_h">AI Strategy Synthesis</h3>
-            <p class="lead" data-i18n="cell_w6_p">Board-ready synthesis of Weeks 1–5 into a single recommendation: three production automations + segmentation insight + TÄPNE prioritization. Verdict: AI infrastructure unlocks the Riga expansion — but only three of ten candidate processes are genuine AI problems. The rest stay manual or move to SaaS.</p>
+            <p class="lead" data-i18n="cell_w6_p">Weeks 1–5 turned into one recommendation for the training company's board: three automations, segmentation insight and TÄPNE prioritisation. Verdict: AI infrastructure supports the Riga expansion, but only three of ten candidate processes are genuine AI problems. The rest stay manual or move to SaaS.</p>
             <div class="sheet-metrics">
-              <div class="sheet-metric"><strong>~72.5k€</strong><span data-i18n="cell_w6_m1">Annual value unlocked</span></div>
-              <div class="sheet-metric"><strong>&lt;4 mo</strong><span data-i18n="cell_w6_m2">Investment payback</span></div>
+              <div class="sheet-metric"><strong>~72.5k€</strong><span data-i18n="cell_w6_m1">Calculated annual value</span></div>
+              <div class="sheet-metric"><strong>&lt;4 mo</strong><span data-i18n="cell_w6_m2">Calculated payback</span></div>
               <div class="sheet-metric"><strong>3 of 10</strong><span data-i18n="cell_w6_m3">Processes that are truly AI</span></div>
             </div>
           </div>
@@ -1823,10 +602,10 @@
           <div class="sheet-cell" data-cell="w7">
             <div class="sheet-ref">A9 · WEEK 07</div>
             <h3 data-i18n="cell_w7_h">Final Demo — Portfolio Defense</h3>
-            <p class="lead" data-i18n="cell_w7_p">Live walkthrough of the complete 02Signal portfolio to UrbanStyle's CEO and board. Three production workflows running on real data, all six weeks of work compressed into 30 minutes. From noise to signal. From manual to automated.</p>
+            <p class="lead" data-i18n="cell_w7_p">The final demo of the 02Signal program: a live walkthrough of the whole portfolio, with course roles for UrbanStyle's CEO and board. Three working workflows, six weeks of work in 30 minutes. From noise to signal. From manual to automated.</p>
             <div class="sheet-metrics">
-              <div class="sheet-metric"><strong>30 min</strong><span data-i18n="cell_w7_m1">Live board defense</span></div>
-              <div class="sheet-metric"><strong>3 / 3</strong><span data-i18n="cell_w7_m2">Workflows live on real data</span></div>
+              <div class="sheet-metric"><strong>30 min</strong><span data-i18n="cell_w7_m1">Live final demo</span></div>
+              <div class="sheet-metric"><strong>3 / 3</strong><span data-i18n="cell_w7_m2">Workflows shown live</span></div>
               <div class="sheet-metric"><strong>Pass</strong><span data-i18n="cell_w7_m3">02Signal certification</span></div>
             </div>
           </div>
@@ -1854,8 +633,8 @@
   <section id="portfolio">
     <div class="section-inner">
       <div class="section-tag" data-i18n="cards_tag">Portfolio</div>
-      <h2 class="section-title" data-i18n="cards_title">Systems in real use</h2>
-      <p class="section-intro" data-i18n="cards_intro">Business automation built for UrbanStyle.ltd and my own trading systems. No demos — each one runs on real data.</p>
+      <h2 class="section-title" data-i18n="cards_title">What I have built</h2>
+      <p class="section-intro" data-i18n="cards_intro">n8n automations from the UrbanStyle.ltd training project and my own trading systems, which I use myself.</p>
       <div class="cards">
         <div class="card">
           <div class="card-image cockpit">
@@ -1865,7 +644,7 @@
           <div class="card-body">
             <div class="card-tag" data-i18n="card1_tag">Data instead of guesswork</div>
             <h3 data-i18n="card1_title">Strategy &amp; Analysis</h3>
-            <p data-i18n="card1_desc">Customer segmentation, the Estonian TÄPNE process framework and a data-backed roadmap for UrbanStyle.ltd.</p>
+            <p data-i18n="card1_desc">Customer segmentation, the Estonian TÄPNE process framework and a data-backed roadmap. Training project UrbanStyle.ltd.</p>
             <a href="#case-week1" class="card-cta" data-i18n="card1_cta">See the analysis</a>
           </div>
         </div>
@@ -1876,7 +655,7 @@
           </div>
           <div class="card-body">
             <div class="card-tag" data-i18n="card2_tag">Routine moves into workflows</div>
-            <h3 data-i18n="card2_title">Production Automations</h3>
+            <h3 data-i18n="card2_title">n8n automations</h3>
             <p data-i18n="card2_desc">Telegram FAQ bot with hallucination guards, content hybrid v1.1 (1 brief → 5 channels) and weekly reports: deterministic math plus an AI narrative.</p>
             <a href="#case-week3" class="card-cta" data-i18n="card2_cta">View the workflows</a>
           </div>
@@ -1884,12 +663,12 @@
         <div class="card">
           <div class="card-image cockpit">
             <div class="scene" aria-hidden="true"><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bg3" cx="55%" cy="38%" r="85%"><stop offset="0" stop-color="#2C2F33"/><stop offset=".55" stop-color="#17191C"/><stop offset="1" stop-color="#0B0C0D"/></radialGradient><filter id="gl3" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="cone3" x1="0" x2="1"><stop offset="0" stop-color="#7CF0C9" stop-opacity=".22"/><stop offset="1" stop-color="#7CF0C9" stop-opacity=".02"/></linearGradient></defs><rect width="320" height="200" fill="url(#bg3)"/><g stroke="#E9C46A" stroke-opacity=".06" stroke-width=".6"><path d="M32 0V200"/><path d="M64 0V200"/><path d="M96 0V200"/><path d="M128 0V200"/><path d="M160 0V200"/><path d="M192 0V200"/><path d="M224 0V200"/><path d="M256 0V200"/><path d="M288 0V200"/><path d="M0 25H320"/><path d="M0 50H320"/><path d="M0 75H320"/><path d="M0 100H320"/><path d="M0 125H320"/><path d="M0 150H320"/><path d="M0 175H320"/></g><path d="M10 24V12h12M298 12h12v12M310 176v12h-12M22 188H10v-12" stroke="#E9C46A" stroke-opacity=".5" stroke-width="1.2" fill="none"/><text x="18" y="30" font-family="'DM Sans',Arial,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#EFE6CF" fill-opacity=".85">SCENARIOS · NEXT</text><path d="M172.0 105.2L300 40V172Z" fill="url(#cone3)"/><path d="M172.0 36V186" stroke="#EFE6CF" stroke-opacity=".45" stroke-dasharray="3 3"/><text x="176" y="44" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#EFE6CF" text-anchor="start">NOW</text><path class="draw" pathLength="1" d="M22.0 127.0L28.0 127.4L34.0 132.6L40.0 131.7L46.0 131.4L52.0 132.2L58.0 127.6L64.0 127.4L70.0 128.7L76.0 132.1L82.0 126.4L88.0 123.4L94.0 117.6L100.0 121.3L106.0 123.4L112.0 117.0L118.0 122.9L124.0 128.7L130.0 130.3L136.0 131.4L142.0 126.5L148.0 119.7L154.0 119.7L160.0 113.5L166.0 109.0L172.0 105.2" fill="none" stroke="#7CF0C9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)"/><path class="draw" pathLength="1" d="M172.0 105.2L236.0 86.6L274.0 56.0" fill="none" stroke="#2BB39A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)" style="transition-delay:0.9s"/><g class="pop" style="--d:1.1s"><circle cx="274" cy="56" r="2.4" fill="#2BB39A"/><text x="280" y="58.5" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#2BB39A" text-anchor="start">BULL</text></g><path class="draw" pathLength="1" d="M172.0 105.2L236.0 105.2L274.0 99.2" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)" style="transition-delay:1.02s"/><g class="pop" style="--d:1.2200000000000002s"><circle cx="274" cy="99.17669857072197" r="2.4" fill="#D9A441"/><text x="280" y="101.67669857072197" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#D9A441" text-anchor="start">BASE</text></g><path class="draw" pathLength="1" d="M172.0 105.2L236.0 128.6L274.0 160.0" fill="none" stroke="#C85C6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl3)" style="transition-delay:1.1400000000000001s"/><g class="pop" style="--d:1.34s"><circle cx="274" cy="160" r="2.4" fill="#C85C6B"/><text x="280" y="162.5" font-family="'DM Sans',Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#C85C6B" text-anchor="start">BEAR</text></g></svg></div>
-            <div class="canopy card-image-3"><span class="hinge"></span><span class="glare"></span><div class="card-icon">UPCOMING</div></div>
+            <div class="canopy card-image-3"><span class="hinge"></span><span class="glare"></span><div class="card-icon">SYNTHESIS</div></div>
           </div>
           <div class="card-body">
             <div class="card-tag" data-i18n="card3_tag">Five weeks of analysis, one decision</div>
             <h3 data-i18n="card3_title">Strategic synthesis</h3>
-            <p data-i18n="card3_desc">Five weeks of analysis and three production automations in one board-ready recommendation for the Riga expansion: ~€72,500 unlocked, payback under 4 months, with an honest “what AI can’t solve” section.</p>
+            <p data-i18n="card3_desc">Five weeks of analysis in one recommendation on the training company's Riga expansion: a calculated ~€72,500 a year, payback under 4 months, and an honest “what AI can’t solve” section.</p>
             <a href="#case-week6" class="card-cta" data-i18n="card3_cta">See the strategy</a>
           </div>
         </div>
@@ -1944,11 +723,11 @@
           <div class="week-num">01</div>
           <div class="week-content">
             <h4 data-i18n="w1_title">Customer Segmentation</h4>
-            <p data-i18n="w1_desc">UrbanStyle 5-segment framework built with Claude as a strategic consultant.</p>
+            <p data-i18n="w1_desc">UrbanStyle 5-segment framework built with Claude as a strategic consultant. Training project.</p>
           </div>
           <div class="week-meta">
             <strong data-i18n="w1_meta_t">Claude · Strategy</strong>
-            <span data-i18n="w1_meta_v">~60,000€ annual impact</span>
+            <span data-i18n="w1_meta_v">~60,000€ a year, calculated</span>
           </div>
           <span class="level-badge level-shu">SHU</span>
         </div>
@@ -2007,7 +786,7 @@
             <p data-i18n="w43_desc">3 triggers → 1 logic → 5 channels. Form + Telegram + Schedule, full human-in-the-loop.</p>
           </div>
           <div class="week-meta">
-            <strong data-i18n="w43_meta_t">n8n · Production</strong>
+            <strong data-i18n="w43_meta_t">n8n · 3 triggers</strong>
             <span data-i18n="w43_meta_v">75 min saved / execution</span>
           </div>
           <span class="level-badge level-haplus">HA+</span>
@@ -2020,7 +799,7 @@
           </div>
           <div class="week-meta">
             <strong data-i18n="w5_meta_t">n8n · Google Sheets · Groq</strong>
-            <span data-i18n="w5_meta_v">~250 hours / year saved</span>
+            <span data-i18n="w5_meta_v">~250 hours a year, calculated</span>
           </div>
           <span class="level-badge level-haplus">HA+</span>
         </div>
@@ -2028,11 +807,11 @@
           <div class="week-num">06</div>
           <div class="week-content">
             <h4 data-i18n="w6_title">AI Strategy Synthesis</h4>
-            <p data-i18n="w6_desc">Board-ready deck tying segmentation, TÄPNE prioritization, and three production automations into one investment case for UrbanStyle's Riga expansion. Includes honest "what AI can't solve" section.</p>
+            <p data-i18n="w6_desc">Presentation that ties segmentation, TÄPNE prioritisation and three automations into one investment case for the training company's Riga expansion. Includes an honest "what AI can't solve" section.</p>
           </div>
           <div class="week-meta">
             <strong data-i18n="w6_meta_t">Executive deck · 18 slides</strong>
-            <span data-i18n="w6_meta_v">~72.5k€ unlocked · &lt;4mo payback</span>
+            <span data-i18n="w6_meta_v">~72.5k€ a year, calculated</span>
           </div>
           <span class="level-badge level-strategic">STRATEGIC</span>
         </div>
@@ -2040,10 +819,10 @@
           <div class="week-num">07</div>
           <div class="week-content">
             <h4 data-i18n="w7_title">Final Demo — Portfolio Defense</h4>
-            <p data-i18n="w7_desc">Live walkthrough of the complete 02Signal portfolio to UrbanStyle's CEO and board. Three production workflows on real data, six weeks of analysis compressed into 30 minutes.</p>
+            <p data-i18n="w7_desc">The final demo of the 02Signal program: three working workflows and six weeks of analysis, live in 30 minutes.</p>
           </div>
           <div class="week-meta">
-            <strong data-i18n="w7_meta_t">Live defense · 30 min</strong>
+            <strong data-i18n="w7_meta_t">Live demo · 30 min</strong>
             <span data-i18n="w7_meta_v">From noise to signal</span>
           </div>
           <span class="level-badge level-demo">DEMO</span>
@@ -2057,7 +836,7 @@
     <div class="section-inner">
       <div class="section-tag" data-i18n="cases_tag">Selected cases</div>
       <h2 class="section-title" data-i18n="cases_title">A closer look at the work</h2>
-      <p class="section-intro" data-i18n="cases_intro">Three flagship automations with full architecture, business impact, and links to the source workflows.</p>
+      <p class="section-intro" data-i18n="cases_intro">UrbanStyle.ltd is a training company of the 02Signal program. The workflows are real and their code is open. The company, its people and the money figures belong to the course scenario: they are calculated, not achieved at a client.</p>
 
       <div class="case" id="case-week1">
         <div class="case-header">
@@ -2065,12 +844,12 @@
           <span class="level-badge level-shu">SHU</span>
         </div>
         <div class="case-body">
-          <p data-i18n="case1_p1"><strong>What I built:</strong> A data-driven customer segmentation framework for UrbanStyle.ltd, generated using Claude as an AI strategic consultant.</p>
-          <p data-i18n="case1_p2">Five distinct customer segments (Eco-Kadri, Klubi-Maret, Trendi-Liisa, Narva-Olga, Ühekordne-Andres) with full demographic, behavioral, and value profiles. Each segment includes a marketing recommendation and a clear AI-automation priority. The analysis ends with a 6-month strategic roadmap for marketing director Anna Mets.</p>
+          <p data-i18n="case1_p1"><strong>What I built:</strong> A data-driven customer segmentation framework for the UrbanStyle.ltd training project, generated using Claude as an AI strategic consultant.</p>
+          <p data-i18n="case1_p2">Five distinct customer segments (Eco-Kadri, Klubi-Maret, Trendi-Liisa, Narva-Olga, Ühekordne-Andres) with full demographic, behavioral, and value profiles. Each segment includes a marketing recommendation and a clear AI-automation priority. The analysis ends with a 6-month strategic roadmap.</p>
           <dl class="case-grid">
             <dt data-i18n="case1_dt1">Key insight</dt>
             <dd data-i18n="case1_dd1">Klubi-Maret = only 15% of customers but 35% of revenue. Churn prevention here is the highest-ROI AI use case.</dd>
-            <dt data-i18n="case1_dt2">Business impact</dt>
+            <dt data-i18n="case1_dt2">Calculated impact</dt>
             <dd data-i18n="case1_dd2">~60,000€ additional annual revenue + risk mitigation on 1.4M€ of revenue from the loyalty segment.</dd>
             <dt data-i18n="case1_dt3">Consultant move</dt>
             <dd data-i18n="case1_dd3">Flagging that Narva's 2.1% conversion is <strong>not</strong> an AI problem — it's a localization/staffing issue.</dd>
@@ -2089,7 +868,7 @@
         </div>
         <div class="case-body">
           <p data-i18n="case3_p1"><strong>What I built:</strong> A production-grade content drafting workflow — three input triggers feeding one AI logic, generating five channel-specific drafts from a single brief, with a Telegram feedback loop.</p>
-          <p data-i18n="case3_p2">Marketed internally as the <strong>"1 brief = 5 channels"</strong> workflow. Form + Telegram (<code>/reklaam</code>, <code>PARANDA:</code>) + Schedule triggers converge into one Normalize node. Brand voice rules live in code, not PDF — every campaign update changes AI behavior automatically.</p>
+          <p data-i18n="case3_p2">The idea is <strong>"1 brief = 5 channels"</strong>. Form + Telegram (<code>/reklaam</code>, <code>PARANDA:</code>) + Schedule triggers converge into one Normalize node. Brand voice rules live in code, not PDF — every campaign update changes AI behavior automatically.</p>
           <dl class="case-grid">
             <dt data-i18n="case3_dt1">Architecture</dt>
             <dd data-i18n="case3_dd1">3 triggers → Normalize → CSV lookup (products + campaigns + segments + inventory) → AI (Groq llama-3.3-70b) → 5 channel outputs.</dd>
@@ -2123,7 +902,7 @@
             <dd data-i18n="case5_dd2">Do not finance Riga expansion until Narva supply chain is audited. Not generated content — a finding that survives audit.</dd>
             <dt data-i18n="case5_dt3">Sheets-as-memory</dt>
             <dd data-i18n="case5_dd3">Every report writes a row to the Raportid tab with 11 columns including <code>human_check</code>. Over weeks, the log becomes a searchable decision history.</dd>
-            <dt data-i18n="case5_dt4">Business impact</dt>
+            <dt data-i18n="case5_dt4">Calculated impact</dt>
             <dd data-i18n="case5_dd4">~250 hours/year saved, roughly 12,500€ of director-level cost recovered. Plus compounding value from the decision log.</dd>
           </dl>
           <div class="case-links">
@@ -2136,25 +915,25 @@
 
       <div class="case" id="case-week6">
         <div class="case-header">
-          <h3 data-i18n="case6_title">Week 6 — AI Strategy Synthesis for UrbanStyle.ltd</h3>
+          <h3 data-i18n="case6_title">Week 6 — AI Strategy Synthesis for UrbanStyle.ltd (training project)</h3>
           <span class="level-badge level-strategic">STRATEGIC</span>
         </div>
         <div class="case-body">
-          <p data-i18n="case6_p1"><strong>The brief:</strong> UrbanStyle's investor board demanded a defensible AI strategy before approving the Riga expansion (5th store, planned Q4 2026). The CEO had 7 weeks. Weeks 1–5 produced the analysis and three production automations. Week 6 turns all of it into one board-ready deck — and one honest answer.</p>
+          <p data-i18n="case6_p1"><strong>The training brief:</strong> UrbanStyle's board wants a defensible AI strategy before approving the Riga expansion (5th store). There are 7 weeks. Weeks 1–5 produced the analysis and three automations. Week 6 turns all of it into one presentation — and one honest answer.</p>
 
           <p data-i18n="case6_p2"><strong>The answer in one line:</strong> AI infrastructure unlocks the Riga expansion by absorbing operational growth without proportional headcount — but only three of ten candidate processes are genuinely AI problems. The rest are either SaaS problems or human-judgment problems, and treating them as "AI" wastes budget.</p>
 
-          <h4 data-i18n="case6_h_pillars">The three pillars (validated in production)</h4>
+          <h4 data-i18n="case6_h_pillars">The three pillars (built and tested)</h4>
 
           <dl class="case-grid">
             <dt data-i18n="case6_dt1">Pillar 1 — Customer Service</dt>
-            <dd data-i18n="case6_dd1">Telegram FAQ bot (Week 4) handles ~75% of repetitive queries in Estonian with hallucination guards. TÄPNE score 20/25. Frees ~120 hours/month across e-shop and store staff. Direct revenue lift via faster response on cart-stage questions.</dd>
+            <dd data-i18n="case6_dd1">Telegram FAQ bot (Week 4) answers the repetitive ~75% of questions in Estonian with hallucination guards. TÄPNE score 20/25. By calculation frees ~120 hours a month for e-shop and store staff.</dd>
 
             <dt data-i18n="case6_dt2">Pillar 2 — Content Marketing</dt>
             <dd data-i18n="case6_dd2">Hybrid v1.1 (Week 4.3): 3 triggers → 1 logic → 5 channels. Anna's bottleneck — 5 units/week against a need for 20 — closes without 4× headcount. Strategic prerequisite for Riga: brand-consistent content at 4× volume must exist before a new market opens.</dd>
 
             <dt data-i18n="case6_dt3">Pillar 3 — Data &amp; Decisions</dt>
-            <dd data-i18n="case6_dd3">Hybrid v1.0 (Week 5): deterministic Code node computes every number, AI writes the narrative around them. Cuts ~250 hours/year of director-level reporting (~12 500€). Discovered the Narva 5.96% revenue vs 12% KPI gap — a supply-chain problem worth ~60k€/year if fixed.</dd>
+            <dd data-i18n="case6_dd3">Hybrid v1.0 (Week 5): a deterministic Code node computes every number, AI writes the narrative around them. By calculation cuts ~250 hours a year of reporting (~12 500€). In the training data it found the Narva gap: 5.96% of revenue vs a 12% KPI — a supply-chain problem worth ~60k€ a year if fixed.</dd>
           </dl>
 
           <h4 data-i18n="case6_h_honesty">What AI cannot solve — and why that matters</h4>
@@ -2169,10 +948,10 @@
 
           <p data-i18n="case6_p4">This is the section investors actually read. A strategy that promises AI will solve everything signals inexperience. A strategy that names what AI <em>won't</em> touch signals operator-level thinking.</p>
 
-          <h4 data-i18n="case6_h_money">The investment case</h4>
+          <h4 data-i18n="case6_h_money">The investment case (course calculation)</h4>
 
           <dl class="case-grid">
-            <dt data-i18n="case6_dt4">Annual value unlocked</dt>
+            <dt data-i18n="case6_dt4">Annual value</dt>
             <dd data-i18n="case6_dd4">~60 000€ recovered revenue (Narva supply fix) + ~12 500€ director-time cost recovery = <strong>~72 500€/year</strong> recurring.</dd>
 
             <dt data-i18n="case6_dt5">Protected revenue</dt>
@@ -2201,23 +980,23 @@
             <li data-i18n="case6_risk3"><strong>Staff resistance</strong> — framed as "freed for high-value work, not replaced." Anna keeps creative direction; bot drafts. Marko keeps analytical authority; AI writes prose around his numbers.</li>
           </ul>
 
-          <p data-i18n="case6_p5"><strong>Status:</strong> Deck delivered to UrbanStyle's CEO in Week 6 of the 02Signal program. Recommendation: GO on Riga expansion conditional on AI infrastructure milestones meeting the Q2/Q3 gates above. The full executive deck (18 slides, board-ready) is available on request.</p>
+          <p data-i18n="case6_p5"><strong>Status:</strong> presented in Week 6 of the 02Signal program. Recommendation: GO on the Riga expansion if the AI infrastructure meets the Q2/Q3 gates above. The full deck (18 slides) is available on request.</p>
         </div>
       </div>
 
       <div class="case" id="case-week7">
         <div class="case-header">
-          <h3 data-i18n="case7_title">Week 7 — Final Demo &amp; Portfolio Defense</h3>
+          <h3 data-i18n="case7_title">Week 7 — Final Demo of the Program</h3>
           <span class="level-badge level-demo">DEMO</span>
         </div>
         <div class="case-body">
-          <p data-i18n="case7_p1"><strong>The closing moment:</strong> a live 30-minute walkthrough to UrbanStyle's CEO Kristi Tamm and the investor board. The strategy from Week 6 is no longer a deck — it's three workflows running on real data, in front of the people who funded the question. This is where seven weeks of work meet the only test that matters: does it actually work?</p>
+          <p data-i18n="case7_p1"><strong>The closing moment:</strong> a live 30-minute walkthrough, with course roles for UrbanStyle's CEO and board. The strategy from Week 6 is no longer a deck — it's three working workflows. This is where seven weeks of work meet the only test that matters: does it actually work?</p>
 
-          <p data-i18n="case7_p2"><strong>What's defended:</strong> not slides, but production. The board sees a customer submit a question to the Telegram bot and receive an Estonian-language answer in under five seconds. They see a content brief turn into five channel-ready drafts. They see a Monday-morning report arrive in Telegram with the Narva supply finding flagged for review. Three live demos. No screenshots, no "imagine if". Just the workflows.</p>
+          <p data-i18n="case7_p2"><strong>What's shown:</strong> not slides, but working workflows. A customer question goes to the Telegram bot and gets an Estonian-language answer in under five seconds. A content brief turns into five channel-ready drafts. The Monday report arrives in Telegram with the Narva supply finding flagged for review. Three live demos, no screenshots.</p>
 
           <h4 data-i18n="case7_h_videos">Watch the demo</h4>
 
-          <p data-i18n="case7_videos_intro">The full walkthrough was recorded for three audiences: Estonian for the 02Signal cohort, Russian for the UrbanStyle operations team, English for international review. Same case study, three languages — pick yours and watch the workflows run live.</p>
+          <p data-i18n="case7_videos_intro">The full walkthrough is recorded in Estonian, Russian and English. Same training project, three languages — pick yours and watch the workflows run.</p>
 
           <div class="videos-grid">
             <a href="https://youtu.be/ANA5Gr9d9Ik" target="_blank" rel="noopener" class="video-card" data-lang="et" style="padding:24px 20px; background:var(--white); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease; text-decoration:none;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)';" onmouseout="this.style.transform='';this.style.boxShadow='var(--shadow-sm)';">
@@ -2246,7 +1025,7 @@
 
           <dl class="case-grid">
             <dt data-i18n="case7_dt1">0:00 – 0:05 · The question</dt>
-            <dd data-i18n="case7_dd1">Recap of the brief: investor board demanded an AI strategy before approving Riga expansion. Seven weeks to deliver one defensible answer.</dd>
+            <dd data-i18n="case7_dd1">Recap of the training brief: the board wants an AI strategy before approving the Riga expansion. Seven weeks to deliver one defensible answer.</dd>
 
             <dt data-i18n="case7_dt2">0:05 – 0:15 · Live demo #1 — Customer service bot</dt>
             <dd data-i18n="case7_dd2">A board member opens @DmitriTsizov_bot on their phone and asks a real question in Estonian. Answer arrives in &lt;5s with citation from the FAQ knowledge base. Then the &quot;hallucination guard&quot; demonstration: ask a question outside scope, bot replies "I'll route this to a human." Trust earned in 90 seconds.</dd>
@@ -2258,22 +1037,22 @@
             <dd data-i18n="case7_dd4">Trigger the Monday report manually. AI narrative arrives in Telegram with the headline finding: Narva contributes only 5.96% revenue against a 12% KPI target. Board sees the AI did NOT recommend marketing spend — it flagged it as a supply problem (4 of 4 stock_risk rows from one combination). Decision authority preserved, decision speed multiplied.</dd>
 
             <dt data-i18n="case7_dt5">0:27 – 0:30 · The recommendation</dt>
-            <dd data-i18n="case7_dd5">One slide. One sentence. <strong>GO on Riga conditional on the Q2/Q3 AI infrastructure gates from Week 6.</strong> No equivocation. Backed by 72 500€/year of unlocked value, &lt;4mo payback, and seven weeks of documented architecture in the GitHub repo behind it.</dd>
+            <dd data-i18n="case7_dd5">One slide. One sentence. <strong>GO on Riga conditional on the Q2/Q3 AI infrastructure gates from Week 6.</strong> No equivocation. Backed by a calculated 72 500€/year, &lt;4mo payback, and seven weeks of documented architecture in the GitHub repo behind it.</dd>
           </dl>
 
           <h4 data-i18n="case7_h_lessons">What the seven weeks proved</h4>
 
           <ul class="case-list">
             <li data-i18n="case7_l1"><strong>From noise to signal.</strong> Week 1 segmentation turned 3000 anonymous customers into 5 actionable segments with one carrying 35% of revenue. The board left knowing where to protect first.</li>
-            <li data-i18n="case7_l2"><strong>From manual to automated.</strong> Three workflows took ~600 hours/year of repetitive work off Anna, Marko, and the e-shop team. They were not replaced — they were freed to do what only humans can.</li>
+            <li data-i18n="case7_l2"><strong>From manual to automated.</strong> By calculation, three workflows take ~600 hours of repetitive work a year off the training company's team. People are not replaced — they are freed to do what only humans can.</li>
             <li data-i18n="case7_l3"><strong>From hype to discipline.</strong> Three of ten candidate processes were rejected as "not AI." The discipline of saying no to AI is what makes the yes credible.</li>
-            <li data-i18n="case7_l4"><strong>From prototype to production.</strong> Every workflow demo'd ran on the same n8n instance Kristi could log into Monday morning. No staging-only theatre. Real credentials, real Sheets, real Telegram. The four production bugs from Week 4's debug log are part of why it survived demo day.</li>
+            <li data-i18n="case7_l4"><strong>From prototype to a working system.</strong> Every workflow ran on a working n8n instance with real Google Sheets and real Telegram, not a mock-up. The four bugs in Week 4's debug log are part of why it survived demo day.</li>
           </ul>
 
           <h4 data-i18n="case7_h_method">The demo method — why it survived going live</h4>
 
           <ul class="case-list">
-            <li data-i18n="case7_m1"><strong>Live-data demo, not staged.</strong> All three workflows ran on real UrbanStyle test data via real Telegram and real Google Sheets. The board could tell.</li>
+            <li data-i18n="case7_m1"><strong>A live demo, not a staged one.</strong> All three workflows ran on UrbanStyle's training data through real Telegram and real Google Sheets.</li>
             <li data-i18n="case7_m2"><strong>Four documented backup plans.</strong> One per workflow + a "show execution canvas" fallback. The debug log from Week 4 was the rehearsal — by Week 7 every common failure had a recovery path.</li>
             <li data-i18n="case7_m3"><strong>Honest section before optimistic section.</strong> What AI can't solve was presented before the numbers. Investor experience: the people who lead with limits are the people you can trust with capital.</li>
             <li data-i18n="case7_m4"><strong>One-sentence recommendation at the end.</strong> Not 18 slides of conclusion — one line, one decision, one direction. Boards remember decisions, not decks.</li>
@@ -2281,9 +1060,9 @@
 
           <h4 data-i18n="case7_h_outcome">Outcome &amp; what's next</h4>
 
-          <p data-i18n="case7_p3">The 02Signal program closes with pass/fail certification — pass requires 70% session attendance, 6 weekly portfolio artifacts, and the final presentation. <strong>Pass achieved.</strong> All three production workflows are open-source on <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template" target="_blank">github.com/dmitritsizov-cloud/02signal-portfolio-template</a> — JSON exports, documentation, debug logs, and the original prompts. Reproducible, auditable, transferable.</p>
+          <p data-i18n="case7_p3">The 02Signal program closes with pass/fail certification — pass requires 70% session attendance, 6 weekly portfolio artifacts, and the final presentation. <strong>Pass achieved.</strong> All three workflows are open-source on <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template" target="_blank">github.com/dmitritsizov-cloud/02signal-portfolio-template</a> — JSON exports, documentation, debug logs, and the original prompts. Reproducible, auditable, transferable.</p>
 
-          <p data-i18n="case7_p4"><strong>What's next for me:</strong> the patterns proven on UrbanStyle.ltd are now a template. Customer-service bot, content hybrid, and data-decision report transfer directly to any Estonian SME with similar bottlenecks. Three pilot clients welcomed at reduced rates — see the <a href="#services">services section</a> for how the engagement works.</p>
+          <p data-i18n="case7_p4"><strong>What's next for me:</strong> the patterns from the training project are now a template. The customer service bot, content workflow and data report can be adapted to an Estonian small business with similar bottlenecks. Three pilot clients are welcome at reduced rates — <a href="#contact">get in touch</a>.</p>
 
           <p data-i18n="case7_p5" style="margin-top:24px; padding:16px 20px; background:var(--purple-pale); border-left:4px solid var(--purple-light); border-radius:4px; font-style:italic;">"From noise to signal. From manual to automated." — 02Signal program motto, made into seven weeks of receipts.</p>
         </div>
@@ -2341,748 +1120,6 @@
     </div>
   </footer>
 
-  <script>
-    /* ============================================================
-       1. SHEETS-STYLE TABS — switch active cell + scroll tabs
-       ============================================================ */
-    (function initSheetTabs() {
-      const tabs = document.querySelectorAll('.sheet-tab');
-      const cells = document.querySelectorAll('.sheet-cell');
-      const tabsBar = document.getElementById('sheetTabs');
-      const navBtns = document.querySelectorAll('.sheet-tab-nav');
-
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-tab');
-          tabs.forEach(t => t.classList.remove('active'));
-          cells.forEach(c => c.classList.remove('active'));
-          tab.classList.add('active');
-          const cell = document.querySelector(`.sheet-cell[data-cell="${target}"]`);
-          if (cell) cell.classList.add('active');
-        });
-      });
-
-      // Horizontal scroll arrows for overflowing tabs (mobile/small)
-      navBtns.forEach((btn, i) => {
-        btn.addEventListener('click', () => {
-          tabsBar.scrollBy({ left: i === 0 ? -200 : 200, behavior: 'smooth' });
-        });
-      });
-
-      // Keyboard arrows: ← → switch tabs when focus is on a tab
-      tabsBar.addEventListener('keydown', (e) => {
-        const focused = document.activeElement;
-        if (!focused.classList.contains('sheet-tab')) return;
-        const list = Array.from(tabs);
-        const idx = list.indexOf(focused);
-        if (e.key === 'ArrowRight' && idx < list.length - 1) {
-          list[idx + 1].focus(); list[idx + 1].click();
-        }
-        if (e.key === 'ArrowLeft' && idx > 0) {
-          list[idx - 1].focus(); list[idx - 1].click();
-        }
-      });
-    })();
-
-    /* ============================================================
-       2. LANGUAGE DROPDOWN + INSTANT TRANSLATION
-       ============================================================ */
-    const langBtn = document.getElementById('langBtn');
-    const langDropdown = document.getElementById('langDropdown');
-
-    langBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      langDropdown.classList.toggle('open');
-    });
-    document.addEventListener('click', () => langDropdown.classList.remove('open'));
-
-    // Pre-translated dictionaries embedded at build time — no API call, works on any host.
-    const I18N = {
-      et: {
-        'card6_tag': 'Reeglid koodis, otsus minu',
-        'card5_tag': 'Plaan enne sisenemist',
-        'card4_tag': 'Mitu aktsiat — sekundiga',
-        'card3_tag': 'Viis nädalat analüüsi, üks otsus',
-        'card2_tag': 'Rutiin liigub töövoogudesse',
-        'card1_tag': 'Andmed oletuste asemel',
-        'fact4': '02Signal AI Automation programm, lõpetatud kiitusega',
-        'fact4_n': '7 nädalat',
-        'fact3': 'USA aktsiat kontrollib DT Signals igal kauplemishommikul',
-        'fact3_n': '21',
-        'fact2': 'vabastatud Riia laienemise juhtumis, tasuvus alla 4 kuu',
-        'fact2_n': '≈ 72 500 €',
-        'fact1': 'rutiini aastas liigub AI-le UrbanStyle.ltd-s',
-        'fact1_n': '~600 h',
-        'facts_tag': 'Numbrites',
-      'page_title': 'Dmitri Tsizov — AI-automaatika konsultant | n8n, Telegram-botid, AI-assistendid (Tartu, Eesti)',
-      'aboutme_tag': 'Minust',
-      'aboutme_title': 'Inimene töövoogude taga',
-      'aboutme_role': 'AI-automaatika ja kauplemissüsteemid · Tartu · n8n · Claude',
-      'aboutme_lead': 'Muudan käsitsi tehtavad protsessid 24/7 töövoogudeks — inimesi asendamata. Ehitaja, mitte slaiditegija. Võtan esimesi kliente alandatud hinnaga.',
-      'aboutme_cert_prog': '02Signal AI-automaatika programm',
-      'aboutme_cert_period': '7-nädalane intensiivkursus · 2026 kohord · Eesti',
-      'aboutme_cert_grade': 'Lõpetatud kiitusega',
-      'aboutme_cert_desc': 'Tootmistasandi AI-töövood reaalsetel ärilistel andmetel: klienditeeninduse Telegram-bot, sisu-hübriid (1 briif → 5 kanalit) ja andmete-otsuste raport. Kõik kolm demonstreeritud elavalt UrbanStyle.ltd tegevjuhile ja investorite nõukogule. Läbimise tingimused — 70% osavõtt + 6 iganädalast artefakti + lõpudemo — kõik täidetud üle ootuste.',
-      'aboutme_cta': 'Võta ühendust',
-      'aboutme_cta_repo': 'Vaata portfoolio repo →',
-      'aboutme_meta_lang': '🌐 EN · ET · RU',
-      'aboutme_meta_loc': '📍 Tartu, Eesti',
-      'nav_about': 'Minust',
-      'nav_portfolio': 'Portfoolio',
-      'nav_automations': 'Automatiseerimised',
-      'nav_learning': 'Õppetunnid',
-      'nav_contact': 'Kontakt',
-      'nav_github': 'GitHubi profiil',
-      'hero_tag': 'AI-automaatika · kauplemissüsteemid · Tartu',
-      'hero_title': 'Rutiini teeb masin. Otsus jääb inimesele.',
-      'hero_sub': 'n8n-töövood, AI-assistendid ja kauplemissüsteemid, mis töötavad 24/7 päris andmetel — otsused teeb inimene.',
-      'hero_btn1': 'Võta ühendust',
-      'hero_btn2': 'Vaata projekte',
-      'hero_h1': 'Dmitri Tsizov — AI-automaatika ärile ja kauplemisele',
-      'hero_p1': 'Muudan Eesti väikeettevõtete korduva töö n8n-töövoogudeks ja AI-assistentideks — ning juhin oma kauplemissüsteeme samade põhimõtete järgi: andmed, kirjalikud reeglid, automaatika.',
-      'hero_p2': 'Peamine juhtum: <strong>UrbanStyle.ltd</strong> — 4 kauplust üle Eesti, ~3000 aktiivset klienti, ~600 tundi rutiini aastas liigub AI-le: klienditeenindus, sisuloome ja aruandlus.',
-      'timeline_tag': 'Teekaart',
-      'timeline_title': 'Seitse nädalat, üks tee',
-      'timeline_intro': 'Kliendi mõistmisest live nõukogu kaitsmiseni. Iga nädal ehitab eelmise peale — Shu → Ha → Strateegiline → Demo. Sama arhitektuur, kasvav võimekus.',
-      'tm_w1_h': 'Klientide segmenteerimine',
-      'tm_w1_s': '5 segmenti · ~60 000€ avatud',
-      'tm_w2_h': 'TÄPNE protsessianalüüs',
-      'tm_w2_s': '10 protsessi hinnatud · 5 tier-1',
-      'tm_w3_h': 'Telegrami boti vundament',
-      'tm_w3_s': 'n8n + Telegram (veel ilma AI-ta)',
-      'tm_w4_h': 'KKK + Sisuloome hübriidid',
-      'tm_w4_s': 'AI lisatud · 3 osa · 1 briif → 5 kanalit',
-      'tm_w5_h': 'Andmed &amp; otsused hübriid',
-      'tm_w5_s': '~250 tundi/aastas · Narva leid',
-      'tm_w6_h': 'AI strateegia süntees',
-      'tm_w6_s': '~72 500€ · &lt;4 kuud tasuvus',
-      'tm_w7_h': 'Lõplik demo &amp; kaitsmine',
-      'tm_w7_s': '3 töövoogu live · sertifikaat',
-      'tl_leg_shu': 'Shu — Õpi',
-      'tl_leg_ha': 'Ha — Ehita',
-      'tl_leg_haplus': 'Ha+ — Tootmine',
-      'tl_leg_strategic': 'Strateegiline',
-      'tl_leg_demo': 'Demo · Kaitstud',
-      'sheets_tag': 'Portfooliotööraamat',
-      'sheets_title': 'Lahendused, mis sobivad sinu ärile',
-      'sheets_intro': 'Iga nädal on tööraamatu üks leht. Vajuta vahekaardile, et projektide vahel liikuda — sama arhitektuur kui Google Sheetsil, koos auditit talunud mõõdikutega.',
-      'sheet_filename': 'tsizov-portfolio-2026.xlsx — 02Signal',
-      'cell_w1_h': 'Klientide segmenteerimise raamistik',
-      'cell_w1_p': 'Andmepõhine 5-segmendiline klientide raamistik UrbanStyle.ltd jaoks — koostatud Claude\'iga strateegilise konsultandina. Analüüs lõpeb 6-kuulise strateegilise teekaardiga turundusjuht Anna Metsale.',
-      'cell_w1_m1': 'Aastane tulumõju',
-      'cell_w1_m2': 'Lojaalsussegment kaitstud',
-      'cell_w1_m3': 'Eristuvat kliendisegmenti',
-      'cell_w2_h': 'TÄPNE protsessianalüüs',
-      'cell_w2_p': 'Süstemaatiline 1–5 hindamine 10 äriprotsessi kohta Eesti TÄPNE raamistiku järgi (sagedus, äratuntavus, struktuur, nähtav väärtus, ennustatavus). Raamistik sunnib ausat hindamist — ja paljastab, kus intuitsioon eksis.',
-      'cell_w2_m1': 'Hinnatud protsessi',
-      'cell_w2_m2': 'Müügiaruanded, lojaalsusprogrammi haldus',
-      'cell_w2_m3': 'AI-prioriteediks valitud protsessi',
-      'cell_w3_h': 'FAQ Telegrami bot',
-      'cell_w3_p': 'Brändiline Telegrami bot UrbanStyle.ltd klienditeeninduseks, ühendatud n8n töövooga. Alus tulevaseks AI-integratsiooniks — ~75% klientide päringutest on korduvad ja botile vastamiseks sobivad.',
-      'cell_w3_m1': 'Töötav demo',
-      'cell_w3_m2': 'Trigger + Action — n8n muster',
-      'cell_w3_m3': 'Klientide päringutest botile vastatav',
-      'cell_w41_h': 'AI-toega FAQ bot',
-      'cell_w41_p': 'Bot täiendatud AI-ga — mõistab klientide küsimusi eesti keeles ja vastab KKK teadmistebaasist, kasutades Groq llama-3.1-8b-instant mudelit. KKK-välised küsimused käivitavad viisaka „ma ei tea, võta ühendust inimesega" vastuse. Hallutsinatsioone pole.',
-      'cell_w41_m1': 'Keskmine vastamisaeg',
-      'cell_w41_m2': 'Testistsenaariumi läbitud',
-      'cell_w41_m3': 'Hallutsinatsiooni (kaitstud prompti abil)',
-      'cell_w42_h': 'Sisuloome töövoog v1.0',
-      'cell_w42_p': 'Form → Code (CSV otsing) → AI → Telegram. Brändihääle reeglid elavad koodis, mitte PDF-is. AI ei saa väljamõelda turundusväiteid, sest piirangud on sisendis sees, mitte lootuse kombel juhisesse lisatud.',
-      'cell_w42_m1': 'Iga genereeritud kavandi kohta',
-      'cell_w42_m2': 'Groq mudel tootmises',
-      'cell_w42_m3': 'Lõpust lõpuni testitud kampaaniat',
-      'cell_w43_h': 'Sisuloome Hybrid v1.1',
-      'cell_w43_p': 'Kolm sisendtriggerit (Form, Telegram, Schedule) söödavad ühte AI-loogikat, genereerides ühest briifist viis kanalispetsiifilist kavandit. Täielik human-in-the-loop koos PARANDA: tagasisidega. „1 briif = 5 kanalit" töövoog.',
-      'cell_w43_m1': 'Triggerit → väljundkanalit',
-      'cell_w43_m2': 'Säästetud iga käivituse kohta',
-      'cell_w43_m3': 'Toodangus Europe/Tallinn ajavööndiga',
-      'cell_w5_h': 'Andmeraport Hybrid v1.0',
-      'cell_w5_p': 'Töö jaotamine deterministliku loogika (Code node arvutab iga numbri) ja loomingulise AI vahel (kirjutab proosa numbrite ümber). Narva avastus: 5,96% käibest vs 12% KPI eesmärk — kuid see on tarne-, mitte nõudlusprobleem.',
-      'cell_w5_m1': 'Direktoritasandi aega säästetud',
-      'cell_w5_m2': 'Aastane kulu tagasi võidetud',
-      'cell_w5_m3': 'Raportid logi = otsuste ajalugu',
-      'cell_w6_h': 'AI strateegia süntees',
-      'cell_w6_p': 'Juhtkonnaks valmis süntees nädalatest 1–5 üheks soovituseks: kolm tootmisautomaatikat + segmenteerimise tähelepanek + TÄPNE prioritiseerimine. Otsus: AI infrastruktuur avab Riia laienemise — kuid ainult kolm kümnest kandidaatprotsessist on tõelised AI probleemid. Ülejäänud jäävad käsitsi või liiguvad SaaS-ile.',
-      'cell_w6_m1': 'Aastane väärtus avatud',
-      'cell_w6_m2': 'Investeeringu tasuvus',
-      'cell_w6_m3': 'Protsessi, mis on tõeliselt AI',
-      'cell_w7_h': 'Lõplik demo — portfoolio kaitsmine',
-      'cell_w7_p': 'Täieliku 02Signal portfoolio elav läbivaatamine UrbanStyle\'i tegevjuhile ja nõukogule. Kolm tootmistöövoogu reaalsete andmetega, kogu kuue nädala töö surutud 30 minutisse. Mürast signaaliks. Käsitsi tehtavast automaatseks.',
-      'cell_w7_m1': 'Live nõukogu kaitsmine',
-      'cell_w7_m2': 'Töövoogu live reaalsetel andmetel',
-      'cell_w7_m3': '02Signal sertifitseerimine',
-      'cards_tag': 'Portfoolio',
-      'cards_title': 'Süsteemid päris kasutuses',
-      'cards_intro': 'Äri automatiseerimine UrbanStyle.ltd-le ja minu enda kauplemissüsteemid. Demosid pole — iga süsteem töötab päris andmetel.',
-      'card1_title': 'Strateegia &amp; analüüs',
-      'card1_desc': 'Klientide segmenteerimine, Eesti TÄPNE protsessiraamistik ja andmetel põhinev teekaart UrbanStyle.ltd-le.',
-      'card1_cta': 'Vaata analüüsi',
-      'card2_title': 'Tootmise automatiseerimised',
-      'card2_desc': 'Telegrami KKK-bot hallutsinatsioonikaitsega, sisuhübriid v1.1 (1 lähteülesanne → 5 kanalit) ja iganädalased aruanded: täpne matemaatika pluss AI-narratiiv.',
-      'card2_cta': 'Vaata töövoogusid',
-      'card3_title': 'Strateegiline süntees',
-      'card3_desc': 'Viis nädalat analüüsi ja kolm tootmisautomaatikat ühes nõukogule valmis soovituses Riia laienemiseks: ~72 500 € vabastatud, tasuvus alla 4 kuu, aus osa „mida AI ei lahenda“.',
-      'card3_cta': 'Vaata strateegiat',
-      'card4_title': 'Tehingukalkulaator',
-      'card4_desc': 'Arvutab, mitu täisaktsiat su kapitali eest osta saab, ja näitab ülejäävat raha. EKP kursid reaalajas, töötab otse brauseris.',
-      'card4_cta': 'Ava tööriist',
-      'card5_title': 'Aktsiate uuring & kauplemisplaanid',
-      'card5_desc': 'Ülevalt-alla analüüs, likviidsus ja turustruktuur, ranged riskireeglid — üheks kirjalikuks tehinguplaaniks. Päris NVDA juhtum. Hariv materjal, mitte investeerimisnõu.',
-      'card5_cta': 'Loe peatükki',
-      'card6_title': 'DT Signals — kauplemise automatiseerimine',
-      'card6_desc': 'Igal kauplemishommikul kontrollib n8n-i töövoog USA aktsiaid minu riskireeglite järgi, lisab Claude’i kommentaari ja saadab raporti Telegrami. Sees on elav statistika.',
-      'card6_cta': 'Vaata, kuidas see töötab',
-      'weeks_tag': 'Portfoolio ülevaade',
-      'weeks_title': 'Seitse nädalat, üks tehnoloogiapakk',
-      'weeks_intro': '02Signal teekond: iga nädal ehitab eelmise peale. Shu → Ha → Ri.',
-      'w1_title': 'Klientide segmenteerimine',
-      'w1_desc': 'UrbanStyle 5-segmendiline raamistik, ehitatud Claude\'iga strateegilise konsultandina.',
-      'w1_meta_t': 'Claude · Strateegia',
-      'w1_meta_v': '~60 000€ aastane mõju',
-      'w2_title': 'Protsessianalüüs (TÄPNE)',
-      'w2_desc': '10 äriprotsessi süstemaatiline hindamine Eesti TÄPNE raamistiku järgi.',
-      'w2_meta_t': 'Claude · Raamistik',
-      'w2_meta_v': '5 prioriteetset protsessi',
-      'w3_title': 'FAQ Telegrami bot',
-      'w3_desc': 'Brändiline Telegrami bot, mis on ühendatud n8n töövooga — alus AI-integratsiooniks.',
-      'w3_meta_t': 'n8n · Telegram',
-      'w3_meta_v': '@DmitriTsizov_bot',
-      'w41_title': 'AI-toega FAQ bot',
-      'w41_desc': 'Groq llama-3.1-8b-instant vastab eesti keeles klientide küsimustele koos hallutsinatsioonikaitsega.',
-      'w41_meta_t': 'n8n · Groq · Telegram',
-      'w41_meta_v': '~5s vastamisaeg',
-      'w42_title': 'Sisuloome v1.0',
-      'w42_desc': 'Form → Code (CSV otsing) → AI → Telegram. Brändihääl koodis, mitte PDF-is.',
-      'w42_meta_t': 'n8n · llama-3.3-70b',
-      'w42_meta_v': '~10s kavandi kohta',
-      'w43_title': 'Sisuloome Hybrid v1.1',
-      'w43_desc': '3 triggerit → 1 loogika → 5 kanalit. Form + Telegram + Schedule, täielik human-in-the-loop.',
-      'w43_meta_t': 'n8n · Toodang',
-      'w43_meta_v': '75 min säästetud / käivitus',
-      'w5_title': 'Andmed &amp; otsused Hybrid v1.0',
-      'w5_desc': '3 triggerit → Sheets lugemine → Code agregaator → AI narratiiv → Sheets logi + Telegram. Narva tarneahela avastus.',
-      'w5_meta_t': 'n8n · Google Sheets · Groq',
-      'w5_meta_v': '~250 tundi / aasta säästetud',
-      'w6_title': 'AI strateegia süntees',
-      'w6_desc': 'Juhtkonnaks valmis ettekanne, mis seob segmenteerimise, TÄPNE prioritiseerimise ja kolm tootmisautomaatikat üheks investeerimisettepanekuks UrbanStyle\'i Riia laienemise jaoks. Sisaldab ausat „mida AI ei lahenda" osa.',
-      'w6_meta_t': 'Juhtkonna esitlus · 18 slaidi',
-      'w6_meta_v': '~72,5k€ avatud · &lt;4 kuud tasuvus',
-      'w7_title': 'Lõplik demo — portfoolio kaitsmine',
-      'w7_desc': '02Signal portfoolio elav läbivaatamine UrbanStyle\'i tegevjuhile ja nõukogule. Kolm tootmistöövoogu reaalsete andmetega, kuue nädala analüüs surutud 30 minutisse.',
-      'w7_meta_t': 'Live kaitsmine · 30 min',
-      'w7_meta_v': 'Mürast signaaliks',
-      'cases_tag': 'Valitud juhtumid',
-      'cases_title': 'Lähemalt töö juurde',
-      'cases_intro': 'Kolm lipulaev-automatiseerimist koos täieliku arhitektuuri, ärimõju ja linkidega lähtetöövoogudele.',
-      'case1_title': 'Nädal 1 — Klientide segmenteerimise raamistik',
-      'case1_p1': '<strong>Mida ehitasin:</strong> Andmepõhine klientide segmenteerimise raamistik UrbanStyle.ltd jaoks, koostatud Claude\'iga AI strateegilise konsultandina.',
-      'case1_p2': 'Viis eristuvat kliendisegmenti (Eco-Kadri, Klubi-Maret, Trendi-Liisa, Narva-Olga, Ühekordne-Andres) koos täieliku demograafilise, käitumusliku ja väärtusprofiiliga. Iga segment sisaldab turundussoovitust ja selget AI-automatiseerimise prioriteeti. Analüüs lõpeb 6-kuulise strateegilise teekaardiga turundusjuht Anna Metsale.',
-      'case1_dt1': 'Põhitähelepanek',
-      'case1_dd1': 'Klubi-Maret = vaid 15% klientidest, kuid 35% käibest. Lahkumise ärahoidmine siin on kõrgeima ROI-ga AI-kasutusjuht.',
-      'case1_dt2': 'Ärimõju',
-      'case1_dd2': '~60 000€ täiendavat aastast tulu + riski maandamine 1,4M€ tulule lojaalsussegmendist.',
-      'case1_dt3': 'Konsultandi käik',
-      'case1_dd3': 'Tähelepanu juhtimine sellele, et Narva 2,1% konversioon <strong>ei ole</strong> AI probleem — see on lokaliseerimise/personali probleem.',
-      'case1_l1': '📄 Täielik segmenteerimisanalüüs',
-      'case1_l2': '🎯 Kasutatud täpne prompt',
-      'case3_title': 'Nädal 4 (3. osa) — Sisuloome Hybrid v1.1',
-      'case3_p1': '<strong>Mida ehitasin:</strong> Tootmisastme sisuloome töövoog — kolm sisendtriggerit söödavad ühte AI-loogikat, genereerides ühest briifist viis kanalispetsiifilist kavandit, koos Telegrami tagasisideringiga.',
-      'case3_p2': 'Sisemiselt turundatud kui <strong>„1 briif = 5 kanalit"</strong> töövoog. Form + Telegram (<code>/reklaam</code>, <code>PARANDA:</code>) + Schedule triggerid koonduvad ühte Normalize sõlme. Brändihääle reeglid elavad koodis, mitte PDF-is — iga kampaania uuendus muudab AI käitumist automaatselt.',
-      'case3_dt1': 'Arhitektuur',
-      'case3_dd1': '3 triggerit → Normalize → CSV otsing (tooted + kampaaniad + segmendid + laoseis) → AI (Groq llama-3.3-70b) → 5 kanaliväljundit.',
-      'case3_dt2': 'Väljundkanalid',
-      'case3_dd2': 'Telegram / Instagram / Facebook / Email / Tootekirjeldus — kõik ühest briifist ~10 sekundiga.',
-      'case3_dt3': 'Säästetud aeg',
-      'case3_dd3': '~75 minutit iga käivituse kohta, n8n jälgib automaatselt. Brändihääle järjepidevus tagatud koodi tasemel piirangutega.',
-      'case3_dt4': 'Tegevusõpetus',
-      'case3_dd4': 'Volitused on liides töövoo ja reaalsuse vahel — eksporditud JSON ei suuda seda liidest keskkondade vahel kaasa võtta.',
-      'case3_l1': '📁 Töövoo JSON',
-      'case3_l2': '📄 Brändihääle dokument',
-      'case3_l3': '📄 Human-in-the-loop ülevaatuse logi',
-      'case5_title': 'Nädal 5 — Andmeraport Hybrid v1.0',
-      'case5_p1': '<strong>Mida ehitasin:</strong> Iganädalane müügiandmete raporti töövoog, mis eraldab <strong>deterministliku loogika</strong> (Code node arvutab iga numbri) <strong>loomingulisest AI-st</strong> (kirjutab proosa numbrite ümber).',
-      'case5_p2': 'Code node arvutab iga numbri — kogutulu, Narva osa, stock_risk arv, KPI saavutus. AI saab need struktureeritud sisendina ja kirjutab ainult proosa nende ümber. <strong>AI ei saa väljamõelda arve, sest ta ei näe kunagi toorridu — ta näeb agregaate.</strong>',
-      'case5_dt1': 'Narva avastus',
-      'case5_dd1': '5,96% käibest vs 12% KPI eesmärk — kuid probleem ei ole nõudluses. Kõik neli <code>stock_risk = high</code> rida tulid ühest kombinatsioonist: Narva × naiste rõivad × Spring Wardrobe. <strong>Tarne-, mitte nõudlusprobleem.</strong>',
-      'case5_dt2': 'Nõukogu tasandi soovitus',
-      'case5_dd2': 'Ärge rahastage Riga laienemist enne, kui Narva tarneahel on auditeeritud. See pole genereeritud sisu — see on avastus, mis kestab auditeerimist.',
-      'case5_dt3': 'Sheets-mäluna',
-      'case5_dd3': 'Iga raport kirjutab rea Raportid lehele 11 veeruga, sealhulgas <code>human_check</code>. Nädalate jooksul muutub logi otsitavaks otsuste ajalooks.',
-      'case5_dt4': 'Ärimõju',
-      'case5_dd4': '~250 tundi aastas säästetud, umbes 12 500€ direktoritasandi kulu tagasi võidetud. Lisaks otsuste logi liituv väärtus.',
-      'case5_l1': '📁 N5 töövoo JSON',
-      'case5_l2': '📄 Seadistamise &amp; juurutamise juhend',
-      'case5_l3': '📄 Narva analüüs',
-      'case6_title': 'Nädal 6 — AI strateegia süntees UrbanStyle.ltd jaoks',
-      'case6_p1': '<strong>Lähteülesanne:</strong> UrbanStyle\'i nõukogu nõudis kaitstavat AI strateegiat enne Riia laienemise (5. kauplus, planeeritud Q4 2026) heakskiitmist. Tegevjuhil oli 7 nädalat. Nädalad 1–5 andsid analüüsi ja kolm tootmisautomaatikat. Nädal 6 muudab kõik selle üheks nõukogule valmis ettekandeks — ja üheks ausaks vastuseks.',
-      'case6_p2': '<strong>Vastus ühes lauses:</strong> AI infrastruktuur avab Riia laienemise, sest see neelab operatiivset kasvu ilma proportsionaalse personalita — kuid ainult kolm kümnest kandidaatprotsessist on tõeliselt AI probleemid. Ülejäänud on kas SaaS-i probleemid või inimmõistuse probleemid, ja nende „AI-na" käsitlemine raiskab eelarvet.',
-      'case6_h_pillars': 'Kolm sammast (tootmises valideeritud)',
-      'case6_dt1': 'Sammas 1 — Klienditeenindus',
-      'case6_dd1': 'Telegrami KKK bot (Nädal 4) lahendab ~75% korduvatest küsimustest eesti keeles, koos hallutsinatsioonikaitsmega. TÄPNE skoor 20/25. Vabastab ~120 tundi/kuus e-poe ja kaupluse personali ajast. Otsene tulukasv kärukäigus küsimustele kiirema vastuse kaudu.',
-      'case6_dt2': 'Sammas 2 — Sisuturundus',
-      'case6_dd2': 'Hybrid v1.1 (Nädal 4.3): 3 triggerit → 1 loogika → 5 kanalit. Anna pudelikael — 5 ühikut/nädalas, vajadus 20 — laheneb ilma 4× personalita. Strateegiline eeltingimus Riiale: brändijärjepidev sisu 4× mahus peab olemas olema enne uue turu avamist.',
-      'case6_dt3': 'Sammas 3 — Andmed &amp; otsused',
-      'case6_dd3': 'Hybrid v1.0 (Nädal 5): deterministlik Code sõlm arvutab iga numbri, AI kirjutab nende ümber narratiivi. Säästab ~250 tundi/aastas direktori-tasandi aruandlust (~12 500€). Avastas Narva 5,96% tulu vs 12% KPI vahe — tarneahela probleem väärt ~60k€/aastas, kui see lahendada.',
-      'case6_h_honesty': 'Mida AI ei lahenda — ja miks see oluline on',
-      'case6_p3': 'Nädala 2 TÄPNE skoorimise distsipliin kandus edasi. Kolm kõrge skooriga protsessi <strong>ei</strong> soovitatud AI-le:',
-      'case6_l1': '<strong>Narva 2,1% konversioonimäär</strong> — näeb välja nagu turundus-AI probleem, on tegelikult lokaliseerimine, lahtiolekuajad ja keelega personal. AI peidaks tõelise probleemi.',
-      'case6_l2': '<strong>Laojääkide jälgimine</strong> (TÄPNE 22/25) — kõrge skoor, kuid lahendab korralik ERP, mitte AI. Selle „AI-na" sildistamine raiskab eelarvet.',
-      'case6_l3': '<strong>Värbamine &amp; personali graafikud</strong> — inimmõistuse territoorium. Standardne SaaS (Planday) katab graafikuid; AI ei lisa midagi.',
-      'case6_p4': 'See on see osa, mida investorid päriselt loevad. Strateegia, mis lubab AI-l lahendada kõike, signaliseerib kogenematust. Strateegia, mis nimetab, mida AI <em>ei</em> puuduta, signaliseerib operatiivse tasandi mõtlemist.',
-      'case6_h_money': 'Investeeringu juhtum',
-      'case6_dt4': 'Aastane väärtus avatud',
-      'case6_dd4': '~60 000€ tagasi võidetud tulu (Narva tarneahela parandus) + ~12 500€ direktori-aja kulu tagasi võidetud = <strong>~72 500€/aastas</strong> korduvat.',
-      'case6_dt5': 'Kaitstud tulu',
-      'case6_dd5': '~1,4M€ Klubi-Mareti lojaalsussegmendist (15% klientidest, 35% tulust). Lahkumise ärahoidmine AI-personaalse hoidmise kaudu on tuvastatud kõrgeima ROI-ga kasutusjuht.',
-      'case6_dt6': 'Juurutamise kulu',
-      'case6_dd6': '~15–20 000€ esimene aasta: n8n ise-majutatud, Groq/Claude API-d SME mahtudes, seadistamine &amp; dokumentatsioon. Tarnija risk maandatud n8n abstraktsiooniga — vaheta LLM ühes sõlmes, mitte ümberkirjutamine.',
-      'case6_dt7': 'Tasuvus',
-      'case6_dd7': '<strong>&lt;4 kuud</strong>, esimesed mõõdetavad säästud esimesel kuul (klienditeeninduse tunnid).',
-      'case6_h_roll': 'Etapiline juurutamine — 9 kuud Riia-valmiduseni',
-      'case6_r1': '<strong>Q2 2026 — Vundamendid:</strong> Klienditeeninduse bot tootmises. Sisuloome v1 inimüle vaatamise režiimis. Nädalane andmeraport iga esmaspäev.',
-      'case6_r2': '<strong>Q3 2026 — Skaalal:</strong> Sisuloome 4× mahus üle 5 kanali. Igapäevased andmeraportid asendavad nädalaseid. Klubi-Mareti hoidmiskampaaniad automatiseeritud.',
-      'case6_r3': '<strong>Q4 2026 — Riia avamine:</strong> 5. kauplus avaneb AI-valmis ops-malli peal. Sama personali arv kui 4-kaupluse baasjoonel. Strateegia valideeritud aasta lõpu mõõdikutega.',
-      'case6_h_risk': 'Riskid ausalt nimetatud',
-      'case6_risk1': '<strong>Klientidele nähtavad AI vead</strong> — maandatud inimüle vaatamisega väljuvate sisude puhul; bot vastab „suunan selle inimesele" väljaspool oma KKK-skoopi.',
-      'case6_risk2': '<strong>API tarnija risk</strong> (Groq, Claude rate-limit) — n8n abstraheerib mudeli; tarnijate vahetamine ilma töövoogude ümberkirjutamiseta. Testitud Nädala 4 osana.',
-      'case6_risk3': '<strong>Personali vastupanu</strong> — esitatud kui „vabastatud kõrgema väärtusega tööks, mitte asendatud". Anna säilitab loomingulise suuna; bot teeb kavandid. Marko säilitab analüütilise autoriteedi; AI kirjutab proosa tema numbrite ümber.',
-      'case6_p5': '<strong>Olek:</strong> Ettekanne üle antud UrbanStyle\'i tegevjuhile 02Signal programmi 6. nädalal. Soovitus: GO Riia laienemisele, tingimusel et AI infrastruktuuri verstapostid saavutavad ülal toodud Q2/Q3 väravad. Täielik juhtkonna ettekanne (18 slaidi, nõukogule valmis) saadaval päringu peale.',
-      'case7_title': 'Nädal 7 — Lõplik demo &amp; portfoolio kaitsmine',
-      'case7_p1': '<strong>Sulgemise hetk:</strong> live 30-minutiline läbivaatamine UrbanStyle\'i tegevjuhile Kristi Tammele ja investorite nõukogule. 6. nädala strateegia ei ole enam slaidipakk — see on kolm töövoogu, mis töötavad reaalsete andmetega, nende inimeste ees, kes küsimuse rahastasid. See on koht, kus seitsme nädala töö kohtub ainsa testiga, mis loeb: kas see tegelikult töötab?',
-      'case7_p2': '<strong>Mis kaitstakse:</strong> mitte slaidid, vaid tootmine. Nõukogu näeb klienti esitamas küsimust Telegrami botile ja saamas eestikeelset vastust alla viie sekundi. Nad näevad sisubriifi muutumas viieks kanaliks valmis kavandiks. Nad näevad esmaspäeva-hommikust raportit Telegramis koos Narva tarne leiuga ülevaatamiseks märgitud. Kolm live demot. Mitte ekraanipildid, mitte „kujutage ette". Lihtsalt töövood.',
-      'case7_h_program': '30-minutiline kava',
-      'case7_dt1': '0:00 – 0:05 · Küsimus',
-      'case7_dd1': 'Ülevaade lähteülesandest: investorite nõukogu nõudis AI strateegiat enne Riia laienemise heakskiitmist. Seitse nädalat, et anda üks kaitstav vastus.',
-      'case7_dt2': '0:05 – 0:15 · Live demo #1 — Klienditeeninduse bot',
-      'case7_dd2': 'Nõukogu liige avab @DmitriTsizov_bot oma telefonis ja küsib päris-küsimuse eesti keeles. Vastus saabub &lt;5s koos viitega KKK teadmusbaasile. Seejärel „hallutsinatsioonikaitsme" demo: küsi küsimus väljaspool skoopi, bot vastab „suunan selle inimesele." Usaldus võidetud 90 sekundiga.',
-      'case7_dt3': '0:15 – 0:22 · Live demo #2 — Sisuloome hübriid',
-      'case7_dd3': 'Anna Mets täidab ekraanil sisubriifi. ~10 sekundit hiljem: 5 kanaliks valmis kavandit Telegramis (Instagram pealkiri, Facebook postitus, e-maili subject + sisu, Instagram Story copy, toote kirjeldus). Seejärel PARANDA loop — nõukogu liige soovitab parandust, AI kirjutab 30 sekundiga ümber, säilitades brändi hääle. 75 minutit tööd surutud live\'i.',
-      'case7_dt4': '0:22 – 0:27 · Live demo #3 — Andmed &amp; otsused',
-      'case7_dd4': 'Käivita esmaspäevane raport käsitsi. AI narratiiv saabub Telegrami pealkirja-leiuga: Narva annab vaid 5,96% tulust 12% KPI eesmärgi vastu. Nõukogu näeb, et AI EI soovitanud turunduskulusid — see märkis selle kui tarneprobleemi (4 stock_risk rida 4-st ühest kombinatsioonist). Otsustusvõim säilinud, otsustamise kiirus mitmekordistatud.',
-      'case7_dt5': '0:27 – 0:30 · Soovitus',
-      'case7_dd5': 'Üks slaid. Üks lause. <strong>GO Riiale, tingimusel 6. nädala Q2/Q3 AI infrastruktuuri väravate täitmine.</strong> Mitte kahevahel. Toetatud 72 500€/aastas avatud väärtusega, &lt;4 kuud tasuvusega ja seitsme nädala dokumenteeritud arhitektuuriga GitHubi repos taga.',
-      'case7_h_lessons': 'Mida seitse nädalat tõestasid',
-      'case7_l1': '<strong>Mürast signaaliks.</strong> Nädal 1 segmenteerimine muutis 3000 anonüümset klienti 5 tegevuskõlbulikuks segmendiks, kus üks kannab 35% tulust. Nõukogu lahkus teades, kust kaitsta esimesena.',
-      'case7_l2': '<strong>Käsitsi tehtavast automaatseks.</strong> Kolm töövoogu võtsid ~600 tundi/aastas korduvat tööd Annalt, Markolt ja e-poe meeskonnalt. Neid ei asendatud — nad vabastati tegema seda, mida ainult inimesed saavad.',
-      'case7_l3': '<strong>Hüpest distsipliinini.</strong> Kolm kümnest kandidaatprotsessist lükati tagasi kui „mitte AI". Distsipliin öelda AI-le „ei" on see, mis muudab „jah" usaldusväärseks.',
-      'case7_l4': '<strong>Prototüübist tootmiseni.</strong> Iga demoeti töövoog jooksis samal n8n instantsil, millele Kristi saaks esmaspäeval sisse logida. Mitte staging-only teater. Päris credentialid, päris Sheets, päris Telegram. Neli tootmise viga Nädala 4 debug logist on osa põhjusest, miks see demopäeva üle elas.',
-      'case7_h_method': 'Demo meetod — miks see live\'i läbi sai',
-      'case7_m1': '<strong>Live-andmete demo, mitte lavastatud.</strong> Kõik kolm töövoogu jooksisid päris UrbanStyle testandmetega päris Telegrami ja päris Google Sheetsi kaudu. Nõukogu sai aru.',
-      'case7_m2': '<strong>Neli dokumenteeritud varuplaani.</strong> Üks töövoo kohta + „näita execution canvas\'t" tagavari. Nädala 4 debug log oli proov — Nädala 7 ajaks oli igal levinud vealiigil taastumistee.',
-      'case7_m3': '<strong>Aus osa enne optimistlikku osa.</strong> Mida AI ei lahenda esitleti enne numbreid. Investori kogemus: inimesed, kes alustavad piirangutest, on need, kellele saab usaldada kapitali.',
-      'case7_m4': '<strong>Üheslauseline soovitus lõpus.</strong> Mitte 18 slaidi järeldusi — üks rida, üks otsus, üks suund. Nõukogud mäletavad otsuseid, mitte slaidipakke.',
-      'case7_h_outcome': 'Tulemus &amp; mis edasi',
-      'case7_p3': '02Signal programm lõpeb läbiv/mitteläbiv sertifitseerimisega — läbi vajab 70% sessioonidel osalemist, 6 iganädalast portfoolio artefakti ja lõpupresentatsiooni. <strong>Läbi saavutatud.</strong> Kõik kolm tootmistöövoogu on open-source\'is <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template" target="_blank">github.com/dmitritsizov-cloud/02signal-portfolio-template</a> — JSON eksportid, dokumentatsioon, debug logid ja originaal-promptid. Reprodutseeritav, auditeeritav, ülekantav.',
-      'case7_p4': '<strong>Mis minu jaoks edasi:</strong> UrbanStyle.ltd peal tõestatud mustrid on nüüd mall. Klienditeeninduse bot, sisuloome hübriid ja andme-otsuse raport kanduvad otse üle igale Eesti SME-le sarnaste pudelikaeladega. Kolm pilootklienti võetakse vastu vähendatud hindadega — vaata <a href="#services">teenuste osa</a>, kuidas koostöö käib.',
-      'case7_h_videos': 'Vaata demot',
-      'case7_videos_intro': 'Täisdemo on salvestatud kolmele auditooriumile: eesti keeles 02Signal kohordile, vene keeles UrbanStyle\'i operatsioonide meeskonnale, inglise keeles rahvusvaheliseks ülevaateks. Sama juhtumiuuring, kolm keelt — vali enda oma ja vaata töövoogusid live\'is.',
-      'case7_video_btn': 'Vaata YouTube\'is',
-      'case7_video_nblm': 'Allikmaterjalid ja ristviited NotebookLM-is',
-      'case7_p5': '„Mürast signaaliks. Käsitsi tehtavast automaatseks." — 02Signal programmi motto, muudetud seitsmeks nädalaks tõenduseks.',
-      'footer_brand': 'Praktiline AI-automaatika Eesti ettevõtetele. Ehitatud 02Signal programmi ajal. Avatud koostööks n8n töövoogude, AI-integratsioonide ja väikeettevõtete automatiseerimise alal.',
-      'footer_h1': 'Tehnoloogiapakk',
-      'footer_h2': 'Ühendus',
-      'footer_loc': '📍 Eesti',
-      'footer_copy': '© 2026 Dmitri Tsizov · Ehitatud 02Signal portfoolio malliga · Disain inspireeritud Alphabet Consultingust',
-      'support_title': 'Toeta projekti',
-      'support_lead': '<p>Aitäh, et kasutad neid tööriistu. Teen neid selleks, et sul oleks alati kiire, täpne ja täiesti tasuta ligipääs reaalajas EKP kurssidele ja hindadele — ilma reklaami, andmekogumise ja varjatud motiivideta.</p><p>Et need töötaks, maksan tasuliste API-de eest iga kuu oma taskust. Kuni kõik kulud on minu kanda, lisanduvad uued võimalused aeglasemalt kui sooviksin.</p><p>Kui need on sulle aega säästnud, oleksin toetuse eest tänulik. Isegi väike ühekordne annetus aitab hoida projekti töös ja annab mulle võimaluse rohkem arendamisse panustada. See on märk, et selline töö on vajalik.</p>',
-      'support_sign': 'Lugupidamisega, Dmitri',
-      'support_btn': 'Toeta PayPaliga',
-      'support_foot': 'Ühekordne · PayPali kontot pole vaja · ka kaardiga',
-    },
-      ru: {
-        'card6_tag': 'Правила в коде, решение за мной',
-        'card5_tag': 'План сделки до входа',
-        'card4_tag': 'Сколько акций — за секунду',
-        'card3_tag': 'Пять недель анализа — одно решение',
-        'card2_tag': 'Рутина уходит в workflow',
-        'card1_tag': 'Данные вместо догадок',
-        'fact4': 'программа 02Signal AI Automation, окончена с отличием',
-        'fact4_n': '7 недель',
-        'fact3': 'акция США проверяется DT Signals каждое торговое утро',
-        'fact3_n': '21',
-        'fact2': 'разблокировано в кейсе экспансии в Ригу, окупаемость меньше 4 месяцев',
-        'fact2_n': '≈ 72 500 €',
-        'fact1': 'рутины в год переходят к AI в UrbanStyle.ltd',
-        'fact1_n': '~600 ч',
-        'facts_tag': 'В цифрах',
-      'page_title': 'Дмитрий Цизов — консультант по AI-автоматизации | n8n, Telegram-боты, AI-ассистенты (Тарту, Эстония)',
-      'aboutme_tag': 'Обо мне',
-      'aboutme_title': 'Человек, стоящий за workflow',
-      'aboutme_role': 'AI-автоматизация и торговые системы · Тарту · n8n · Claude',
-      'aboutme_lead': 'Превращаю ручные процессы в круглосуточные workflow — без замены людей. Инженер, а не презентатор слайдов. Беру первых клиентов по сниженным ставкам.',
-      'aboutme_cert_prog': 'Программа 02Signal AI Automation',
-      'aboutme_cert_period': '7-недельный интенсив · 2026 когорта · Эстония',
-      'aboutme_cert_grade': 'Окончено с отличием',
-      'aboutme_cert_desc': 'Production-уровень AI-workflow на реальных бизнес-данных: Telegram-бот клиентской поддержки, контентный гибрид (1 бриф → 5 каналов) и отчёт по данным и решениям. Все три продемонстрированы вживую CEO UrbanStyle.ltd и совету директоров. Условия прохождения — 70% посещаемости + 6 еженедельных артефактов + финальное демо — все выполнены сверх ожиданий.',
-      'aboutme_cta': 'Связаться',
-      'aboutme_cta_repo': 'Открыть портфолио на GitHub →',
-      'aboutme_meta_lang': '🌐 EN · ET · RU',
-      'aboutme_meta_loc': '📍 Тарту, Эстония',
-      'nav_about': 'Обо мне',
-      'nav_portfolio': 'Портфолио',
-      'nav_automations': 'Автоматизации',
-      'nav_learning': 'Уроки',
-      'nav_contact': 'Контакты',
-      'nav_github': 'Профиль GitHub',
-      'hero_tag': 'AI-автоматизация · торговые системы · Тарту',
-      'hero_title': 'Рутину делает машина. Решение — за человеком.',
-      'hero_sub': 'n8n-процессы, AI-ассистенты и торговые системы, которые работают 24/7 на реальных данных, — а решения принимает человек.',
-      'hero_btn1': 'Связаться',
-      'hero_btn2': 'Смотреть проекты',
-      'hero_h1': 'Дмитрий Цизов — AI-автоматизация для бизнеса и трейдинга',
-      'hero_p1': 'Превращаю повторяющуюся работу эстонского малого бизнеса в n8n-процессы и AI-ассистентов — и веду собственные торговые системы по тем же принципам: данные, письменные правила, автоматизация.',
-      'hero_p2': 'Главный кейс: <strong>UrbanStyle.ltd</strong> — 4 магазина по Эстонии, ~3000 активных клиентов, ~600 часов рутины в год переходят к AI: клиентский сервис, контент и отчётность.',
-      'timeline_tag': 'Дорожная карта',
-      'timeline_title': 'Семь недель, один путь',
-      'timeline_intro': 'От понимания клиента до live защиты совету. Каждая неделя строится на предыдущей — Shu → Ha → Strategic → Demo. Та же архитектура, растущая способность.',
-      'tm_w1_h': 'Сегментация клиентов',
-      'tm_w1_s': '5 сегментов · ~60 000€ разблокировано',
-      'tm_w2_h': 'TÄPNE анализ процессов',
-      'tm_w2_s': '10 процессов оценено · 5 в tier-1',
-      'tm_w3_h': 'Фундамент Telegram-бота',
-      'tm_w3_s': 'n8n + Telegram (ещё без AI)',
-      'tm_w4_h': 'FAQ + Контент-гибриды',
-      'tm_w4_s': 'AI добавлен · 3 части · 1 бриф → 5 каналов',
-      'tm_w5_h': 'Данные &amp; решения гибрид',
-      'tm_w5_s': '~250 ч/год · находка по Нарве',
-      'tm_w6_h': 'Синтез AI-стратегии',
-      'tm_w6_s': '~72 500€ · &lt;4 мес окупаемость',
-      'tm_w7_h': 'Финальное демо &amp; защита',
-      'tm_w7_s': '3 workflow live · сертификат',
-      'tl_leg_shu': 'Shu — Учись',
-      'tl_leg_ha': 'Ha — Строй',
-      'tl_leg_haplus': 'Ha+ — Production',
-      'tl_leg_strategic': 'Стратегический',
-      'tl_leg_demo': 'Demo · Защищён',
-      'sheets_tag': 'Рабочая книга портфолио',
-      'sheets_title': 'Решения, которые подходят твоему бизнесу',
-      'sheets_intro': 'Каждая неделя — это лист в рабочей книге. Нажми на вкладку, чтобы переключиться между проектами — та же архитектура, что у Google Sheets, с метриками, выдерживающими аудит.',
-      'sheet_filename': 'tsizov-portfolio-2026.xlsx — 02Signal',
-      'cell_w1_h': 'Фреймворк сегментации клиентов',
-      'cell_w1_p': '5-сегментный клиентский фреймворк UrbanStyle.ltd, основанный на данных — собран с Claude в роли стратегического консультанта. Анализ завершается 6-месячной стратегической дорожной картой для директора по маркетингу Anna Mets.',
-      'cell_w1_m1': 'Годовой прирост выручки',
-      'cell_w1_m2': 'Лояльный сегмент защищён',
-      'cell_w1_m3': 'Отдельных клиентских сегментов',
-      'cell_w2_h': 'TÄPNE-анализ процессов',
-      'cell_w2_p': 'Систематическая оценка 10 бизнес-процессов по эстонскому фреймворку TÄPNE (Частотность, Узнаваемость, Структура, Видимая ценность, Предсказуемость) по шкале 1–5. Фреймворк заставляет честно оценивать — и показывает, где интуиция ошибалась.',
-      'cell_w2_m1': 'Процессов оценено',
-      'cell_w2_m2': 'Отчёты по продажам, управление лояльностью',
-      'cell_w2_m3': 'Процессов с AI-приоритетом',
-      'cell_w3_h': 'FAQ Telegram-бот',
-      'cell_w3_p': 'Брендированный Telegram-бот для клиентского сервиса UrbanStyle.ltd, подключённый к n8n workflow. Фундамент для будущей AI-интеграции — ~75% клиентских запросов повторяющиеся и подходят для бота.',
-      'cell_w3_m1': 'Живое демо',
-      'cell_w3_m2': 'Trigger + Action — паттерн n8n',
-      'cell_w3_m3': 'Клиентских запросов решаемы ботом',
-      'cell_w41_h': 'FAQ-бот с AI',
-      'cell_w41_p': 'Бот дополнен AI — понимает вопросы клиентов на эстонском и отвечает из базы знаний FAQ через Groq llama-3.1-8b-instant. Вопросы вне FAQ запускают вежливый ответ «не знаю, обратись к человеку». Никаких галлюцинаций.',
-      'cell_w41_m1': 'Среднее время ответа',
-      'cell_w41_m2': 'Тестовых сценариев пройдено',
-      'cell_w41_m3': 'Галлюцинаций (защищено промптом)',
-      'cell_w42_h': 'Sisuloome content workflow v1.0',
-      'cell_w42_p': 'Form → Code (CSV lookup) → AI → Telegram. Правила tone of voice живут в коде, а не в PDF. AI не может выдумать маркетинговые утверждения, потому что ограничения встроены во входные данные, а не добавлены как пожелание в инструкции.',
-      'cell_w42_m1': 'На каждый созданный черновик',
-      'cell_w42_m2': 'Модель Groq в проде',
-      'cell_w42_m3': 'Кампаний протестировано полностью',
-      'cell_w43_h': 'Sisuloome Hybrid v1.1',
-      'cell_w43_p': 'Три триггера на вход (Form, Telegram, Schedule) питают одну AI-логику и генерируют пять канальных черновиков из одного брифа. Полный human-in-the-loop с обратной связью PARANDA:. Workflow «1 бриф = 5 каналов».',
-      'cell_w43_m1': 'Триггеров → выходных каналов',
-      'cell_w43_m2': 'Сэкономлено за один запуск',
-      'cell_w43_m3': 'В проде с таймзоной Europe/Tallinn',
-      'cell_w5_h': 'Andmeraport Hybrid v1.0',
-      'cell_w5_p': 'Разделение работы между детерминированной логикой (Code node считает каждое число) и творческим AI (пишет текст вокруг чисел). Открытие по Нарве: 5,96% выручки против KPI в 12% — но это проблема снабжения, а не спроса.',
-      'cell_w5_m1': 'Времени директора сэкономлено',
-      'cell_w5_m2': 'Годовой возврат расходов',
-      'cell_w5_m3': 'Лог Raportid = история решений',
-      'cell_w6_h': 'Синтез AI-стратегии',
-      'cell_w6_p': 'Готовый для совета директоров синтез недель 1–5 в единую рекомендацию: три production-автоматизации + инсайт по сегментации + приоритизация TÄPNE. Вердикт: AI-инфраструктура разблокирует экспансию в Ригу — но только три из десяти кандидатов-процессов являются настоящими AI-проблемами. Остальные остаются ручными или переходят на SaaS.',
-      'cell_w6_m1': 'Годовая ценность разблокирована',
-      'cell_w6_m2': 'Окупаемость инвестиций',
-      'cell_w6_m3': 'процессов действительно про AI',
-      'cell_w7_h': 'Финальное демо — защита портфолио',
-      'cell_w7_p': 'Живой обзор полного портфолио 02Signal для CEO UrbanStyle Kristi Tamm и совета директоров. Три production workflow на реальных данных, вся работа шести недель сжата в 30 минут. От шума к сигналу. От ручного к автоматическому.',
-      'cell_w7_m1': 'Live защита совета',
-      'cell_w7_m2': 'workflow на реальных данных',
-      'cell_w7_m3': 'Сертификация 02Signal',
-      'cards_tag': 'Портфолио',
-      'cards_title': 'Системы в реальной работе',
-      'cards_intro': 'Бизнес-автоматизация для UrbanStyle.ltd и мои собственные торговые системы. Никаких демо — каждая работает на реальных данных.',
-      'card1_title': 'Стратегия &amp; анализ',
-      'card1_desc': 'Сегментация клиентов, эстонский фреймворк процессов TÄPNE и дорожная карта на данных для UrbanStyle.ltd.',
-      'card1_cta': 'Смотреть анализ',
-      'card2_title': 'Production-автоматизации',
-      'card2_desc': 'Telegram FAQ-бот с защитой от галлюцинаций, контент-гибрид v1.1 (1 бриф → 5 каналов) и еженедельные отчёты: точная математика плюс AI-нарратив.',
-      'card2_cta': 'Смотреть workflow',
-      'card3_title': 'Стратегический синтез',
-      'card3_desc': 'Пять недель анализа и три production-автоматизации в одной рекомендации совету директоров по экспансии в Ригу: ~72 500 € разблокировано, окупаемость меньше 4 месяцев, честный раздел «что AI не решает».',
-      'card3_cta': 'Смотреть стратегию',
-      'card4_title': 'Калькулятор покупки акций',
-      'card4_desc': 'Считает, сколько целых акций можно купить на ваш капитал, и показывает остаток. Курсы ЕЦБ вживую, работает прямо в браузере.',
-      'card4_cta': 'Открыть инструмент',
-      'card5_title': 'Исследование акций и торговые планы',
-      'card5_desc': 'Анализ сверху вниз, ликвидность и структура рынка, строгие правила риска — в одном письменном плане сделки. Реальный кейс NVDA. Обучающий материал, не инвестиционная рекомендация.',
-      'card5_cta': 'Читать главу',
-      'card6_title': 'DT Signals — автоматизация трейдинга',
-      'card6_desc': 'Каждое торговое утро схема n8n проверяет акции США по моим правилам риска, добавляет комментарий Claude и присылает отчёт в Telegram. Внутри — живая статистика.',
-      'card6_cta': 'Как это работает',
-      'weeks_tag': 'Портфолио кратко',
-      'weeks_title': 'Семь недель, один стек',
-      'weeks_intro': 'Путь 02Signal: каждая неделя надстраивается над предыдущей. Shu → Ha → Ri.',
-      'w1_title': 'Сегментация клиентов',
-      'w1_desc': '5-сегментный фреймворк UrbanStyle, собран с Claude в роли стратегического консультанта.',
-      'w1_meta_t': 'Claude · Стратегия',
-      'w1_meta_v': '~60 000€ годовой эффект',
-      'w2_title': 'Анализ процессов (TÄPNE)',
-      'w2_desc': 'Систематическая оценка 10 бизнес-процессов по эстонскому фреймворку TÄPNE.',
-      'w2_meta_t': 'Claude · Фреймворк',
-      'w2_meta_v': '5 приоритетных процессов',
-      'w3_title': 'FAQ Telegram-бот',
-      'w3_desc': 'Брендированный Telegram-бот, подключённый к n8n workflow — фундамент для AI-интеграции.',
-      'w3_meta_t': 'n8n · Telegram',
-      'w3_meta_v': '@DmitriTsizov_bot',
-      'w41_title': 'FAQ-бот с AI',
-      'w41_desc': 'Groq llama-3.1-8b-instant отвечает на эстонском с защитой от галлюцинаций.',
-      'w41_meta_t': 'n8n · Groq · Telegram',
-      'w41_meta_v': '~5с время ответа',
-      'w42_title': 'Sisuloome v1.0',
-      'w42_desc': 'Form → Code (CSV lookup) → AI → Telegram. Tone of voice в коде, а не в PDF.',
-      'w42_meta_t': 'n8n · llama-3.3-70b',
-      'w42_meta_v': '~10с на черновик',
-      'w43_title': 'Content Hybrid v1.1',
-      'w43_desc': '3 триггера → 1 логика → 5 каналов. Form + Telegram + Schedule, полный human-in-the-loop.',
-      'w43_meta_t': 'n8n · Production',
-      'w43_meta_v': '75 мин сэкономлено / запуск',
-      'w5_title': 'Данные &amp; решения Hybrid v1.0',
-      'w5_desc': '3 триггера → чтение Sheets → Code-агрегатор → AI-нарратив → лог Sheets + Telegram. Открытие по цепочке снабжения Нарвы.',
-      'w5_meta_t': 'n8n · Google Sheets · Groq',
-      'w5_meta_v': '~250 часов / год сэкономлено',
-      'w6_title': 'Синтез AI-стратегии',
-      'w6_desc': 'Готовая для совета директоров презентация, связывающая сегментацию, приоритизацию TÄPNE и три production-автоматизации в единое инвестиционное обоснование для экспансии UrbanStyle в Ригу. Включает честный раздел «что AI не решает».',
-      'w6_meta_t': 'Executive deck · 18 слайдов',
-      'w6_meta_v': '~72,5k€ разблокировано · &lt;4 мес окупаемость',
-      'w7_title': 'Финальное демо — защита портфолио',
-      'w7_desc': 'Живой обзор полного портфолио 02Signal для CEO UrbanStyle и совета директоров. Три production workflow на реальных данных, шесть недель анализа сжаты в 30 минут.',
-      'w7_meta_t': 'Live защита · 30 мин',
-      'w7_meta_v': 'От шума к сигналу',
-      'cases_tag': 'Избранные кейсы',
-      'cases_title': 'Подробнее о работе',
-      'cases_intro': 'Три флагманские автоматизации с полной архитектурой, бизнес-эффектом и ссылками на исходные workflow.',
-      'case1_title': 'Неделя 1 — Фреймворк сегментации клиентов',
-      'case1_p1': '<strong>Что я построил:</strong> Фреймворк сегментации клиентов UrbanStyle.ltd на основе данных, собранный с Claude в роли AI-консультанта по стратегии.',
-      'case1_p2': 'Пять отдельных клиентских сегментов (Eco-Kadri, Klubi-Maret, Trendi-Liisa, Narva-Olga, Ühekordne-Andres) с полным демографическим, поведенческим и ценностным профилем. Каждый сегмент включает маркетинговую рекомендацию и чёткий приоритет AI-автоматизации. Анализ завершается 6-месячной стратегической дорожной картой для директора по маркетингу Anna Mets.',
-      'case1_dt1': 'Ключевой инсайт',
-      'case1_dd1': 'Klubi-Maret = всего 15% клиентов, но 35% выручки. Удержание здесь — это AI-кейс с самым высоким ROI.',
-      'case1_dt2': 'Бизнес-эффект',
-      'case1_dd2': '~60 000€ дополнительной годовой выручки + снижение риска на 1,4M€ выручки от лояльного сегмента.',
-      'case1_dt3': 'Ход консультанта',
-      'case1_dd3': 'Указать, что 2,1% конверсии в Нарве — это <strong>не</strong> AI-проблема, а проблема локализации и подбора персонала.',
-      'case1_l1': '📄 Полный анализ сегментации',
-      'case1_l2': '🎯 Точный использованный промпт',
-      'case3_title': 'Неделя 4 (часть 3) — Sisuloome Hybrid v1.1',
-      'case3_p1': '<strong>Что я построил:</strong> Production-grade workflow для создания контента — три входных триггера питают одну AI-логику, генерируя пять канальных черновиков из одного брифа, с циклом обратной связи через Telegram.',
-      'case3_p2': 'Внутри назван workflow <strong>«1 бриф = 5 каналов»</strong>. Триггеры Form + Telegram (<code>/reklaam</code>, <code>PARANDA:</code>) + Schedule сходятся в одну ноду Normalize. Правила tone of voice живут в коде, а не в PDF — любое обновление кампании автоматически меняет поведение AI.',
-      'case3_dt1': 'Архитектура',
-      'case3_dd1': '3 триггера → Normalize → CSV lookup (товары + кампании + сегменты + складские остатки) → AI (Groq llama-3.3-70b) → 5 канальных выходов.',
-      'case3_dt2': 'Выходные каналы',
-      'case3_dd2': 'Telegram / Instagram / Facebook / Email / Описание товара — всё из одного брифа за ~10 секунд.',
-      'case3_dt3': 'Сэкономленное время',
-      'case3_dd3': '~75 минут за один запуск, отслеживается автоматически в n8n. Целостность tone of voice гарантирована ограничениями на уровне кода.',
-      'case3_dt4': 'Операционный урок',
-      'case3_dd4': 'Credentials — это интерфейс между workflow и реальностью; экспортированный JSON не может перенести этот интерфейс между окружениями.',
-      'case3_l1': '📁 JSON workflow',
-      'case3_l2': '📄 Документ tone of voice',
-      'case3_l3': '📄 Лог human-in-the-loop ревью',
-      'case5_title': 'Неделя 5 — Andmeraport Hybrid v1.0',
-      'case5_p1': '<strong>Что я построил:</strong> Еженедельный workflow отчёта по продажам, который разделяет <strong>детерминированную логику</strong> (Code node считает каждое число) и <strong>творческий AI</strong> (пишет текст вокруг чисел).',
-      'case5_p2': 'Code node считает каждое число — общую выручку, долю Нарвы, количество stock_risk, выполнение KPI. AI получает их как структурированный вход и пишет только текст вокруг них. <strong>AI не может выдумать цифры, потому что никогда не видит сырых строк — только агрегаты.</strong>',
-      'case5_dt1': 'Открытие по Нарве',
-      'case5_dd1': '5,96% выручки против KPI в 12% — но проблема не в спросе. Все четыре строки <code>stock_risk = high</code> пришли из одной комбинации: Нарва × женская одежда × Spring Wardrobe. <strong>Проблема снабжения, а не спроса.</strong>',
-      'case5_dt2': 'Рекомендация уровня совета',
-      'case5_dd2': 'Не финансировать расширение в Ригу, пока не пройден аудит цепочки снабжения Нарвы. Это не сгенерированный контент — это вывод, выдерживающий аудит.',
-      'case5_dt3': 'Sheets как память',
-      'case5_dd3': 'Каждый отчёт пишет строку во вкладку Raportid с 11 столбцами, включая <code>human_check</code>. За недели лог превращается в искомую историю решений.',
-      'case5_dt4': 'Бизнес-эффект',
-      'case5_dd4': '~250 часов в год сэкономлено, примерно 12 500€ возвращённых расходов уровня директора. Плюс накопительная ценность от лога решений.',
-      'case5_l1': '📁 JSON N5 workflow',
-      'case5_l2': '📄 Гид по настройке &amp; деплою',
-      'case5_l3': '📄 Анализ Нарвы',
-      'case6_title': 'Неделя 6 — Синтез AI-стратегии для UrbanStyle.ltd',
-      'case6_p1': '<strong>Бриф:</strong> Совет директоров UrbanStyle потребовал защитимую AI-стратегию до одобрения экспансии в Ригу (5-й магазин, план Q4 2026). У CEO было 7 недель. Недели 1–5 дали анализ и три production-автоматизации. Неделя 6 превращает всё это в одну готовую для совета колоду — и один честный ответ.',
-      'case6_p2': '<strong>Ответ в одной строке:</strong> AI-инфраструктура разблокирует экспансию в Ригу, поглощая операционный рост без пропорционального найма — но только три из десяти кандидатов-процессов являются настоящими AI-проблемами. Остальные либо SaaS-проблемы, либо проблемы человеческого суждения, и обработка их как «AI» тратит бюджет.',
-      'case6_h_pillars': 'Три столпа (проверены в production)',
-      'case6_dt1': 'Столп 1 — Клиентский сервис',
-      'case6_dd1': 'Telegram FAQ-бот (Неделя 4) обрабатывает ~75% повторяющихся запросов на эстонском с защитой от галлюцинаций. TÄPNE 20/25. Освобождает ~120 часов/месяц у e-shop менеджера и магазинного персонала. Прямой эффект на выручку через быстрый ответ на корзинно-стадийные вопросы.',
-      'case6_dt2': 'Столп 2 — Контент-маркетинг',
-      'case6_dd2': 'Hybrid v1.1 (Неделя 4.3): 3 триггера → 1 логика → 5 каналов. Бутылочное горлышко Анны — 5 единиц/неделю против потребности в 20 — закрывается без 4× найма. Стратегическая предпосылка для Риги: бренд-консистентный контент на 4× объёме должен существовать до открытия нового рынка.',
-      'case6_dt3': 'Столп 3 — Данные &amp; решения',
-      'case6_dd3': 'Hybrid v1.0 (Неделя 5): детерминированная Code-нода считает каждое число, AI пишет нарратив вокруг них. Экономит ~250 часов/год директорской отчётности (~12 500€). Обнаружил разрыв 5,96% выручки vs 12% KPI в Нарве — проблема цепочки поставок стоимостью ~60k€/год при решении.',
-      'case6_h_honesty': 'Что AI не решает — и почему это важно',
-      'case6_p3': 'Дисциплина TÄPNE-скоринга из Недели 2 перешла дальше. Три высокобалльных процесса <strong>не</strong> рекомендованы для AI:',
-      'case6_l1': '<strong>Конверсия Нарвы 2,1%</strong> — выглядит как маркетинговая AI-проблема, на самом деле это локализация, часы работы магазина и языковой персонал. AI замаскировал бы реальную проблему.',
-      'case6_l2': '<strong>Учёт остатков</strong> (TÄPNE 22/25) — высокий балл, но решается правильным ERP, не AI. Маркировка этого как «AI» тратит бюджет.',
-      'case6_l3': '<strong>Рекрутинг &amp; графики персонала</strong> — территория человеческого суждения. Стандартный SaaS (Planday) покрывает графики; AI ничего не добавляет.',
-      'case6_p4': 'Это раздел, который инвесторы действительно читают. Стратегия, обещающая, что AI решит всё, сигнализирует о неопытности. Стратегия, называющая, что AI <em>не</em> тронет, сигнализирует о мышлении уровня оператора.',
-      'case6_h_money': 'Инвестиционное обоснование',
-      'case6_dt4': 'Годовая ценность разблокирована',
-      'case6_dd4': '~60 000€ возвращённой выручки (исправление Нарвы) + ~12 500€ возврата стоимости директорского времени = <strong>~72 500€/год</strong> повторяющихся.',
-      'case6_dt5': 'Защищённая выручка',
-      'case6_dd5': '~1,4M€ от лояльного сегмента Klubi-Maret (15% клиентов, 35% выручки). Предотвращение оттока через AI-персонализированное удержание — самый высокий ROI идентифицированных кейсов.',
-      'case6_dt6': 'Стоимость внедрения',
-      'case6_dd6': '~15–20 000€ первый год: n8n self-hosted, Groq/Claude API на объёмах SME, настройка &amp; документация. Риск вендора снижен абстракцией n8n — смена LLM в одной ноде, не переписывание.',
-      'case6_dt7': 'Окупаемость',
-      'case6_dd7': '<strong>&lt;4 месяцев</strong>, первая измеримая экономия — в первый месяц (часы клиентского сервиса).',
-      'case6_h_roll': 'Поэтапное развертывание — 9 месяцев до готовности к Риге',
-      'case6_r1': '<strong>Q2 2026 — Фундаменты:</strong> Бот клиентского сервиса в production. Sisuloome v1 в режиме human-review. Еженедельный отчёт по понедельникам.',
-      'case6_r2': '<strong>Q3 2026 — Масштаб:</strong> Контент масштабирован в 4× на 5 каналов. Ежедневные отчёты заменяют еженедельные. Кампании удержания Klubi-Maret автоматизированы.',
-      'case6_r3': '<strong>Q4 2026 — Открытие Риги:</strong> 5-й магазин открывается на AI-ready шаблоне операций. Тот же штат, что и 4-магазинный baseline. Стратегия валидирована метриками конца года.',
-      'case6_h_risk': 'Риски названы честно',
-      'case6_risk1': '<strong>AI-ошибки, видимые клиентам</strong> — снижены через human-in-the-loop на исходящем контенте; бот возвращает «передам человеку» вне своего FAQ-скоупа.',
-      'case6_risk2': '<strong>Риск API-вендора</strong> (Groq, Claude rate-limit) — n8n абстрагирует модель; смена провайдеров без переписывания workflow. Протестировано как часть Недели 4.',
-      'case6_risk3': '<strong>Сопротивление персонала</strong> — обрамлено как «освобождён для работы более высокой ценности, не заменён». Анна сохраняет креативное направление; бот делает черновики. Marko сохраняет аналитический авторитет; AI пишет прозу вокруг его чисел.',
-      'case6_p5': '<strong>Статус:</strong> Колода передана CEO UrbanStyle на 6-й неделе программы 02Signal. Рекомендация: GO на экспансию в Ригу при условии достижения вехами AI-инфраструктуры Q2/Q3 ворот выше. Полная управленческая колода (18 слайдов, готова для совета) доступна по запросу.',
-      'case7_title': 'Неделя 7 — Финальное демо &amp; защита портфолио',
-      'case7_p1': '<strong>Момент закрытия:</strong> live 30-минутный обзор для CEO UrbanStyle Kristi Tamm и инвесторского совета. Стратегия из 6-й недели больше не колода — это три workflow, работающие на реальных данных, перед людьми, которые финансировали вопрос. Это момент, где семь недель работы встречаются с единственным тестом, который имеет значение: оно правда работает?',
-      'case7_p2': '<strong>Что защищается:</strong> не слайды, а production. Совет видит, как клиент задаёт вопрос Telegram-боту и получает ответ на эстонском за менее чем пять секунд. Они видят, как контент-бриф превращается в пять channel-ready черновиков. Они видят понедельничный отчёт, приходящий в Telegram с выводом по Нарвскому supply, помеченным к ревью. Три live демо. Не скриншоты, не «представьте». Просто workflow.',
-      'case7_h_program': '30-минутная программа',
-      'case7_dt1': '0:00 – 0:05 · Вопрос',
-      'case7_dd1': 'Recap брифа: инвесторский совет потребовал AI-стратегию до одобрения экспансии в Ригу. Семь недель на один защитимый ответ.',
-      'case7_dt2': '0:05 – 0:15 · Live демо #1 — Клиентский сервис',
-      'case7_dd2': 'Член совета открывает @DmitriTsizov_bot на телефоне и задаёт настоящий вопрос на эстонском. Ответ приходит за &lt;5с со ссылкой на FAQ knowledge base. Затем демо «защиты от галлюцинаций»: вопрос вне скоупа, бот отвечает «передам человеку». Доверие заработано за 90 секунд.',
-      'case7_dt3': '0:15 – 0:22 · Live демо #2 — Контент-гибрид',
-      'case7_dd3': 'Anna Mets заполняет контент-бриф на экране. ~10 секунд спустя: 5 channel-ready черновиков в Telegram (Instagram caption, Facebook post, email subject + body, Instagram Story copy, product description). Затем PARANDA loop — член совета предлагает правку, AI переписывает за 30 секунд, сохраняя brand voice. 75 минут работы сжаты в live.',
-      'case7_dt4': '0:22 – 0:27 · Live демо #3 — Данные &amp; решения',
-      'case7_dd4': 'Запуск понедельничного отчёта вручную. AI-нарратив приходит в Telegram с headline-выводом: Нарва даёт всего 5,96% выручки против 12% KPI. Совет видит, что AI НЕ рекомендовал маркетинговый бюджет — он пометил это как проблему цепочки поставок (4 из 4 stock_risk строк из одной комбинации). Решающая власть сохранена, скорость решения умножена.',
-      'case7_dt5': '0:27 – 0:30 · Рекомендация',
-      'case7_dd5': 'Один слайд. Одно предложение. <strong>GO на Ригу при условии прохождения Q2/Q3 AI-инфраструктурных ворот из Недели 6.</strong> Без двусмысленности. Подкреплено 72 500€/год разблокированной ценности, &lt;4мес окупаемостью и семью неделями документированной архитектуры в GitHub-репо позади.',
-      'case7_h_lessons': 'Что доказали семь недель',
-      'case7_l1': '<strong>От шума к сигналу.</strong> Сегментация Недели 1 превратила 3000 анонимных клиентов в 5 actionable сегментов, где один несёт 35% выручки. Совет уходил, зная, где защищать первым.',
-      'case7_l2': '<strong>От ручного к автоматическому.</strong> Три workflow забрали ~600 часов/год повторяющейся работы у Anna, Marko и команды e-shop. Их не заменили — их освободили делать то, что могут только люди.',
-      'case7_l3': '<strong>От хайпа к дисциплине.</strong> Три из десяти процессов-кандидатов были отвергнуты как «не AI». Дисциплина сказать AI «нет» — это то, что делает «да» заслуживающим доверия.',
-      'case7_l4': '<strong>От прототипа к production.</strong> Каждый продемонстрированный workflow работал на той же n8n-инстанции, в которую Kristi могла залогиниться в понедельник утром. Не staging-only театр. Настоящие credentials, настоящие Sheets, настоящий Telegram. Четыре production-бага из debug log Недели 4 — часть причины, почему оно пережило демо-день.',
-      'case7_h_method': 'Метод демо — почему оно выдержало live',
-      'case7_m1': '<strong>Демо на live-данных, не постановка.</strong> Все три workflow работали на настоящих тестовых данных UrbanStyle через настоящий Telegram и настоящий Google Sheets. Совет это понял.',
-      'case7_m2': '<strong>Четыре документированных backup-плана.</strong> По одному на workflow + fallback «покажу execution canvas». Debug log Недели 4 был репетицией — к Неделе 7 у каждой типичной поломки был путь восстановления.',
-      'case7_m3': '<strong>Честный раздел перед оптимистическим.</strong> «Что AI не решает» презентовалось до цифр. Инвестор-опыт: люди, которые ведут с ограничений, — те, кому можно доверить капитал.',
-      'case7_m4': '<strong>Одно предложение в конце.</strong> Не 18 слайдов вывода — одна строка, одно решение, одно направление. Советы помнят решения, не колоды.',
-      'case7_h_outcome': 'Итог &amp; что дальше',
-      'case7_p3': 'Программа 02Signal закрывается сертификацией pass/fail — pass требует 70% посещения сессий, 6 еженедельных артефактов портфолио и финальную презентацию. <strong>Pass достигнут.</strong> Все три production workflow в open-source на <a href="https://github.com/dmitritsizov-cloud/02signal-portfolio-template" target="_blank">github.com/dmitritsizov-cloud/02signal-portfolio-template</a> — JSON-экспорты, документация, debug logs, оригинальные промпты. Воспроизводимо, аудитируемо, переносимо.',
-      'case7_p4': '<strong>Что дальше для меня:</strong> паттерны, доказанные на UrbanStyle.ltd, теперь шаблон. Customer-service bot, content hybrid и data-decision report переносятся напрямую на любую эстонскую SME с похожими bottleneck. Три пилотных клиента принимаются по сниженным ставкам — смотри <a href="#services">раздел услуг</a>, как работает engagement.',
-      'case7_h_videos': 'Смотреть демо',
-      'case7_videos_intro': 'Полная демонстрация записана для трёх аудиторий: на эстонском — для когорты 02Signal, на русском — для операционной команды UrbanStyle, на английском — для международного обзора. Один кейс, три языка — выберите свой и посмотрите, как workflow работают в реальном времени.',
-      'case7_video_btn': 'Смотреть на YouTube',
-      'case7_video_nblm': 'Исходные материалы и перекрёстные ссылки в NotebookLM',
-      'case7_p5': '«От шума к сигналу. От ручного к автоматическому.» — мотто программы 02Signal, превращённое в семь недель доказательств.',
-      'footer_brand': 'Практическая AI-автоматизация для эстонского бизнеса. Создано во время программы 02Signal. Открыт к сотрудничеству по n8n workflow, AI-интеграциям и автоматизации малого бизнеса.',
-      'footer_h1': 'Стек',
-      'footer_h2': 'Связь',
-      'footer_loc': '📍 Эстония',
-      'footer_copy': '© 2026 Dmitri Tsizov · Создано на шаблоне портфолио 02Signal · Дизайн вдохновлён Alphabet Consulting',
-      'support_title': 'Поддержать проект',
-      'support_lead': '<p>Спасибо, что пользуетесь этими инструментами. Я делаю их, чтобы у вас был быстрый, точный и полностью бесплатный доступ к живым курсам и ценам ЕЦБ — без рекламы, без сбора данных, без скрытых мотивов.</p><p>Чтобы это работало, я каждый месяц оплачиваю платные API из своего кармана. Пока все расходы на мне, новые возможности появляются медленнее, чем хотелось бы.</p><p>Если они сэкономили вам время — буду благодарен за поддержку. Даже небольшой разовый донат помогает держать проект онлайн и вкладывать больше сил в развитие. Это сигнал, что такая работа нужна.</p>',
-      'support_sign': 'С уважением, Дмитри',
-      'support_btn': 'Поддержать через PayPal',
-      'support_foot': 'Разово · аккаунт PayPal не нужен · можно картой',
-    }
-    };
-
-    let currentLang = 'en';
-    const enSnapshot = {};
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      enSnapshot[el.getAttribute('data-i18n')] = el.innerHTML;
-    });
-
-    function setLanguage(lang) {
-      if (lang === currentLang) return;
-      document.querySelectorAll('.lang-option').forEach(o => {
-        o.classList.toggle('current', o.getAttribute('data-lang') === lang);
-      });
-      langDropdown.classList.remove('open');
-
-      const dict = (lang === 'en') ? enSnapshot : I18N[lang];
-      if (!dict) return;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
-      });
-      document.documentElement.lang = lang;
-      currentLang = lang;
-      try { localStorage.setItem('siteLang', lang); } catch (e) {}
-    }
-
-    document.querySelectorAll('.lang-option').forEach(opt => {
-      opt.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setLanguage(opt.getAttribute('data-lang'));
-      });
-    });
-
-    /* Restore the language chosen earlier — shared with the calculator page */
-    try {
-      const savedLang = localStorage.getItem('siteLang');
-      if (savedLang) setLanguage(savedLang);
-    } catch (e) {}
-
-    /* ============================================================
-       4. ACTIVE NAV LINK ON SCROLL
-       ============================================================ */
-    const sections = document.querySelectorAll('section[id], footer[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    function updateActiveNav() {
-      const scrollPos = window.scrollY + 120;
-      sections.forEach(sec => {
-        const top = sec.offsetTop;
-        const bottom = top + sec.offsetHeight;
-        const id = sec.getAttribute('id');
-        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
-        if (link && scrollPos >= top && scrollPos < bottom) {
-          navLinks.forEach(l => l.classList.remove('active'));
-          link.classList.add('active');
-        }
-      });
-    }
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-  </script>
-
-  <script>
-    (function () {
-      var wins = document.querySelectorAll('.card .cockpit');
-      if (!wins.length || !window.matchMedia || !window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { var c = e.target.closest('.card'); if (c) c.classList.toggle('is-open', e.intersectionRatio >= 0.6); });
-      }, { threshold: [0, 0.6, 1] });
-      wins.forEach(function (w) { io.observe(w); });
-    })();
-  </script>
-
-  <script>
-    (function () {
-      var box = document.querySelector('.aboutme-card');
-      if (!box) return;
-      var card = box.querySelector('.gold-card');
-      var logo = document.querySelector('.logo-star'), em = box.querySelector('.gc-emblem');
-      if (logo && em) em.src = logo.src;
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var media = box.querySelector('.aboutme-media') || box;
-      if (!reduce && 'IntersectionObserver' in window) {
-        box.classList.add('pre');
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) { box.classList.add('is-in'); io.disconnect(); } });
-        }, { threshold: 0.35 });
-        io.observe(media);
-      }
-      if (!card || reduce) return;
-      var tilt = card.querySelector('.gc-tilt');
-      card.addEventListener('pointermove', function (ev) {
-        var r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-        tilt.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
-        tilt.style.setProperty('--rx', ((0.5 - y) * 12).toFixed(2) + 'deg');
-        tilt.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        tilt.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-      });
-      card.addEventListener('pointerleave', function () { tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
-      card.addEventListener('pointerdown', function () { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); });
-    })();
-  </script>
+  <script src="assets/home.js"></script>
 </body>
 </html>
