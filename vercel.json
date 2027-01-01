@@ -5,6 +5,18 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "02signal-portfolio-template-sooty.vercel.app" }],
+      "destination": "https://www.dmitritsizov.eu/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ru|et)/",
+      "has": [{ "type": "host", "value": "02signal-portfolio-template-sooty.vercel.app" }],
+      "destination": "https://www.dmitritsizov.eu/:lang/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "02signal-portfolio-template-sooty.vercel.app" }],
       "destination": "https://www.dmitritsizov.eu/:path*",

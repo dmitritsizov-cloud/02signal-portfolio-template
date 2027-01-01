@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Свой ИИ на ноутбуке: что он умеет и где ошибается</title>
+  <meta name="description" content="Мой опыт: языковая модель на домашнем ноутбуке с видеокартой 8 ГБ. Скорость, ошибки, проверка на 39 сайтах и почему без программы нельзя." />
+  <link rel="canonical" href="https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#131517" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dmitri Tsizov — AI Automation" />
+  <meta property="og:title" content="Свой ИИ на ноутбуке: что он умеет и где ошибается" />
+  <meta property="og:description" content="Мой опыт: языковая модель на домашнем ноутбуке с видеокартой 8 ГБ. Скорость, ошибки, проверка на 39 сайтах и почему без программы нельзя." />
+  <meta property="og:url" content="https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:image" content="https://www.dmitritsizov.eu/assets/og-ru.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "Article",
+    "url":  "https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html",
+    "headline":  "Свой ИИ на ноутбуке: что он умеет и где ошибается",
+    "description":  "Мой опыт: языковая модель на домашнем ноутбуке с видеокартой 8 ГБ. Скорость, ошибки, проверка на 39 сайтах и почему без программы нельзя.",
+    "inLanguage":  "ru",
+    "datePublished":  "2027-01-01",
+    "author":  {
+                   "@id":  "https://www.dmitritsizov.eu/#person"
+               }
+}
+  </script>
+  <!-- Visit statistics: start only after the visitor agrees -->
+  <script src="/assets/consent.js" defer></script>
+  <style>
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --ink: #1E2124; --deep: #131517; --gold: #946A1C; --sun: #E3AE3A; --glow: #E9C46A; --paper: #F6F4F0; --sand: #EFEAE1; --text: #34373B; --mute: #6F6A62; --line: #DDD6CA; --onink: #D9D4CA; --lineink: rgba(241,236,227,.16); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: 'Onest', system-ui, 'Segoe UI', sans-serif; background: var(--paper); color: var(--text); font-size: 18px; line-height: 1.65; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; text-wrap: balance; }
+
+.top { background: var(--deep); color: #fff; }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; padding-bottom: 14px; }
+.top a { text-decoration: none; display: inline-block; padding: 8px 0; }
+.brand { font-weight: 700; font-size: 17px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px; color: var(--onink); }
+.top nav a:hover, .brand:hover { color: var(--glow); }
+
+.hero { color: var(--onink); background-color: var(--ink); background-image: radial-gradient(60% 90% at 88% 20%, rgba(227,174,58,.16), transparent 70%), linear-gradient(rgba(241,236,227,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(241,236,227,.045) 1px, transparent 1px); background-size: auto, 44px 44px, 44px 44px; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 64px; align-items: center; padding-top: 84px; padding-bottom: 92px; }
+.hero h1 { color: #fff; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; font-weight: 750; letter-spacing: -.032em; }
+.lead { font-size: 20px; line-height: 1.6; margin-top: 24px; max-width: 34em; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 36px; }
+.btn { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 650; font-size: 17px; line-height: 1.3; text-decoration: none; padding: 15px 28px; border-radius: 6px; transition: background .15s; }
+.btn:hover { background: #F0BE4E; }
+.more { color: #fff; font-weight: 550; text-underline-offset: 6px; text-decoration-color: var(--glow); text-decoration-thickness: 1px; padding: 10px 0; }
+
+/* рисунок в первом экране */
+.pic { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 22px; font-size: 15.5px; line-height: 1.45; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+.pic-h { display: flex; justify-content: space-between; gap: 12px; font-weight: 650; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pic-h span { font-weight: 450; color: var(--mute); }
+.msg { max-width: 84%; padding: 11px 15px; border-radius: 14px; margin-bottom: 10px; width: fit-content; }
+.msg.k { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.b { background: var(--ink); color: #F6F4F0; margin-left: auto; border-bottom-right-radius: 4px; }
+.msg.c { background: #FBF0D3; border: 1px solid var(--sun); margin-left: auto; border-bottom-right-radius: 4px; margin-bottom: 0; }
+.msg small { display: block; font-size: 13px; font-weight: 650; color: var(--gold); margin-bottom: 2px; }
+.msg.b small { color: var(--glow); }
+.flow { list-style: none; }
+.flow li { position: relative; padding: 0 0 20px 40px; }
+.flow li:last-child { padding-bottom: 0; }
+.flow li::before { content: ''; position: absolute; left: 5px; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink); z-index: 1; }
+.flow li::after { content: ''; position: absolute; left: 12px; top: 8px; bottom: -6px; width: 1px; background: #B9B1A3; }
+.flow li:last-child::after { display: none; }
+.flow li.man::before { background: var(--sun); box-shadow: 0 0 0 5px #FBF0D3; }
+.flow b { display: block; font-weight: 650; }
+.flow span { color: var(--mute); }
+.bars { display: grid; gap: 12px; margin-bottom: 18px; }
+.bar { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; }
+.bar i { display: block; height: 18px; border-radius: 3px; background: var(--ink); width: var(--w); }
+.bar.low i { background: var(--sun); }
+.note { background: #FBF0D3; border-radius: 8px; padding: 13px 15px; }
+.ticks { list-style: none; display: grid; gap: 13px; }
+.ticks li { padding-left: 34px; position: relative; }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border: 1.5px solid #B9B1A3; border-radius: 5px; }
+.ticks li.on::before { background: var(--ink); border-color: var(--ink); }
+.ticks li.on::after { content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 10px; border: solid var(--glow); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+
+.foto img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.foto figcaption { font-size: 15.5px; color: var(--mute); margin-top: 10px; }
+.src { font-size: 16px; }
+.src li { overflow-wrap: anywhere; }
+
+/* разделы */
+.sec { padding: 84px 0; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.sec.dark + .sec, .sec + .sec.dark { border-top: 0; }
+.sec-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px 64px; }
+.sec h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.16; font-weight: 700; }
+.sec-b > * + * { margin-top: 20px; }
+.sec-b > p { max-width: 42em; }
+.sec-b ul.plain, .sec-b ol.plain { padding-left: 22px; display: grid; gap: 10px; max-width: 42em; }
+.sec-b ul.plain li::marker { color: var(--gold); }
+.sec h3 { font-size: 21px; line-height: 1.3; font-weight: 650; margin-top: 34px; }
+.sec-b a { color: var(--gold); text-underline-offset: 4px; }
+
+.cards { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.cards { margin-bottom: -18px; }
+.cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.cards li { border-top: 2px solid var(--ink); padding: 18px 0 30px; }
+.cards b { display: block; font-size: 20px; line-height: 1.3; font-weight: 650; color: var(--ink); margin-bottom: 8px; letter-spacing: -.01em; }
+
+.steps { list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 34px 76px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -6px; width: 46px; font-size: 42px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--gold); }
+.steps b { display: block; font-size: 20px; line-height: 1.3; font-weight: 650; color: var(--ink); margin-bottom: 4px; letter-spacing: -.01em; }
+
+.tab { width: 100%; border-collapse: collapse; }
+.tab th { text-align: left; font-size: 17px; font-weight: 650; color: var(--ink); padding: 0 24px 14px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.tab td { padding: 15px 24px 15px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.tab td:last-child, .tab th:last-child { padding-right: 0; }
+
+.say { font-size: 23px; line-height: 1.45; font-weight: 550; letter-spacing: -.01em; color: var(--ink); background: #FBF0D3; border-radius: 10px; padding: 26px 30px; }
+
+.sec.dark { background: var(--ink); color: var(--onink); }
+.sec.dark h2, .sec.dark h3, .sec.dark b, .sec.dark .tab th { color: #fff; }
+.sec.dark .cards li, .sec.dark .tab th { border-color: var(--glow); }
+.sec.dark .tab td { border-color: var(--lineink); }
+.sec.dark .sec-b a, .sec.dark .steps li::before { color: var(--glow); }
+.num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding-top: 12px; }
+.num strong { font-size: clamp(52px, 7vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -.045em; color: var(--gold); white-space: nowrap; }
+.num span { max-width: 20em; line-height: 1.5; }
+.sec.dark .num strong { color: var(--glow); }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 2px solid var(--ink); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 20px; line-height: 1.35; font-weight: 650; color: var(--ink); padding: 20px 0; letter-spacing: -.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: 0 0 11px; height: 11px; margin-right: 5px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.faq details > div { padding: 0 44px 24px 0; max-width: 42em; }
+.faq details > div > * + * { margin-top: 12px; }
+
+.end { background: var(--sun); color: var(--ink); padding: 76px 0; }
+.end-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; align-items: center; }
+.end h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+.end p { margin-bottom: 22px; }
+.end .btn { background: var(--ink); color: #fff; }
+.end .btn:hover { background: #000; }
+footer { background: var(--deep); color: #A9A398; padding: 30px 0; font-size: 16px; }
+footer a { display: inline-block; padding: 6px 0; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pic .msg { animation: in .45s both cubic-bezier(.2,.8,.3,1); animation-delay: calc(.25s + var(--i, 0) * .55s); }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: 1fr; gap: 48px; padding-top: 56px; padding-bottom: 64px; }
+  .pic { max-width: 520px; }
+  .sec { padding: 60px 0; }
+  .sec-in, .end-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 17px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .lead { font-size: 18px; }
+  .cards, .cards:has(> li:nth-child(3):last-child) { grid-template-columns: 1fr; }
+  .steps li { padding-left: 54px; }
+  .steps li::before { font-size: 34px; top: -3px; }
+  .say { font-size: 20px; padding: 22px; }
+  .tab, .tab tbody, .tab tr, .tab td { display: block; }
+  .tab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab tr { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .sec.dark .tab tr { border-color: var(--lineink); }
+  .tab td { border: 0; padding: 3px 0; }
+  .tab td::before { content: attr(data-h); display: block; font-size: 15px; font-weight: 650; color: var(--gold); }
+  .sec.dark .tab td::before { color: var(--glow); }
+}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/ru/">Дмитрий Цизов</a>
+      <nav><a href="/ru/#uslugi">Услуги</a><a href="/ru/#portfolio">Портфолио</a><a href="/ru/#contact">Контакты</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-t">
+          <h1>Свой ИИ на ноутбуке: что он умеет и где ошибается</h1>
+          <p class="lead">Языковую модель можно запустить на своём ноутбуке, и файлы не уйдут в чужой сервис. Но верить ей на слово нельзя: числа должна проверять программа, а решать человек.</p>
+          <div class="acts"><a class="btn" href="#glavnoe">Читать</a><a class="more" href="#istochniki">Источники</a></div>
+        </div>
+        <div class="pic"><div class="pic-h">Коротко <span>свой ии на компьютере</span></div><ul class="ticks"><li class="on">Числа считает программа</li><li class="on">Текст пишет модель</li><li class="on">Решение принимает человек</li><li class="on">Паролей у модели нет</li></ul></div>
+      </div>
+    </section>
+    <section class="sec"><div class="wrap sec-in"><h2>Что стоит на моём ноутбуке</h2><div class="sec-b">
+<div id="glavnoe"></div><h3>Программа Ollama</h3>
+<p>Она запускает модель прямо на ноутбуке. Вопросы и файлы не уходят в чужой сервис.</p>
+<h3>Модель на 9 миллиардов параметров</h3>
+<p>Ей хватает видеокарты на 8 ГБ. Она пишет около 54 кусочков слов в секунду.</p>
+<h3>Модель побольше не поместилась</h3>
+<p>Модель на 27 миллиардов параметров в память этой видеокарты не вошла.</p>
+<p class="say">Числа и файлы проверяет программа, текст пишет модель, решение принимает человек.</p>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Где она ошибается</h2><div class="sec-b">
+<ul class="cards"><li><b>Путает смысл</b>Один раз она перевела новость наоборот.</li><li><b>Говорит &#171;готово&#187;</b>Она могла ответить, что файл исправлен, хотя записала копию в другое место.</li></ul>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Что меняет программа проверки</h2><div class="sec-b">
+<h3>Одна модель: 10 из 39</h3>
+<p>Я проверил её на поиске ошибок в сайтах. Без помощи она справилась с 10 сайтами из 39.</p>
+<h3>Модель и программа: 35 из 39</h3>
+<p>Вместе с программой проверки с первого раза получилось 35 из 39.</p>
+<h3>Пароли под замком</h3>
+<p>Пароли такому помощнику я не даю: доступ к ним закрыт в программе.</p>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Частые вопросы</h2><div class="sec-b">
+<div class="faq" id="voprosy"><details><summary>Какая видеокарта нужна?</summary><div><p>У меня модель на 9 миллиардов параметров работает на видеокарте с 8 ГБ памяти.</p></div></details>
+<details><summary>Можно ли верить ответам?</summary><div><p>На слово нельзя. Числа и файлы должна проверять программа, а решать человек.</p></div></details></div>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Источники</h2><div class="sec-b">
+<div id="istochniki"></div><ol class="plain src"><li>Собственный опыт автора сайта, домашний ноутбук</li></ol>
+<p>Статья собрана по этим источникам. Если заметили неточность, напишите мне, я исправлю.</p>
+</div></div></section>
+    <section class="end">
+      <div class="wrap end-in">
+        <h2>Есть вопрос или свой опыт по этой теме?</h2>
+        <div><p>Напишите мне. Отвечу и, если нужно, дополню статью.</p><a class="btn" href="/ru/#contact">Связаться со мной</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Dmitri Tsizov · Тарту, Эстония · <a href="/ru/">dmitritsizov.eu</a></div></footer>
+</body>
+</html>
