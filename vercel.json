@@ -5,9 +5,14 @@
   "framework": null,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "02signal-portfolio-template-sooty.vercel.app" }],
-      "destination": "https://www.dmitritsizov.eu/:path*",
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "02signal-portfolio-template-sooty.vercel.app"
+        }
+      ],
+      "destination": "https://www.dmitritsizov.eu/$1",
       "permanent": true
     }
   ],
