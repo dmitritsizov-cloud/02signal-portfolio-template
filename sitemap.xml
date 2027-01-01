@@ -79,10 +79,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.dmitritsizov.eu/ru/plita-rjadom-s-mojkoj.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
     <loc>https://www.dmitritsizov.eu/ru/statji.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
@@ -92,10 +88,6 @@
   </url>
   <url>
     <loc>https://www.dmitritsizov.eu/ru/materialy-kuhni-2027.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/kuhnja-budushego.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
@@ -111,15 +103,53 @@
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
     <loc>https://www.dmitritsizov.eu/ru/skolko-akcij-kupit.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html</loc>
     <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/future-kitchen.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/future-kitchen.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/kuhnja-budushego.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/future-kitchen.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/kuhnja-budushego.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/future-kitchen.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/kuhnja-budushego.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/future-kitchen.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/hob-next-to-sink.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/hob-next-to-sink.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/plita-rjadom-s-mojkoj.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/hob-next-to-sink.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/plita-rjadom-s-mojkoj.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/hob-next-to-sink.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/plita-rjadom-s-mojkoj.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/hob-next-to-sink.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html"/>
   </url>
 </urlset>
