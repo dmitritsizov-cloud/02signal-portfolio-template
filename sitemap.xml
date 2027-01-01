@@ -83,34 +83,6 @@
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://www.dmitritsizov.eu/ru/derevjannyj-fartuk.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/materialy-kuhni-2027.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/kalendar-posadok.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/jablonja-dlja-estonii.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/zamorozki-v-mae.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/skolko-akcij-kupit.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
     <loc>https://www.dmitritsizov.eu/articles/future-kitchen.html</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/future-kitchen.html"/>
@@ -151,5 +123,103 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/svoj-ii-na-noutbuke.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/own-ai-on-a-laptop.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/kitchen-materials-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/kitchen-materials-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/materialy-kuhni-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/kitchen-materials-2027.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/materialy-kuhni-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/kitchen-materials-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/materialy-kuhni-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/kitchen-materials-2027.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/wood-look-splashback.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/wood-look-splashback.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/derevjannyj-fartuk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/wood-look-splashback.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/derevjannyj-fartuk.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/wood-look-splashback.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/derevjannyj-fartuk.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/wood-look-splashback.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/when-to-plant-vegetables-estonia.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/when-to-plant-vegetables-estonia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/kalendar-posadok.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/when-to-plant-vegetables-estonia.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/kalendar-posadok.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/when-to-plant-vegetables-estonia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/kalendar-posadok.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/when-to-plant-vegetables-estonia.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/may-frosts-estonia.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/may-frosts-estonia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/zamorozki-v-mae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/may-frosts-estonia.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/zamorozki-v-mae.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/may-frosts-estonia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/zamorozki-v-mae.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/may-frosts-estonia.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/apple-trees-for-estonia.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/apple-trees-for-estonia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/jablonja-dlja-estonii.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/apple-trees-for-estonia.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/jablonja-dlja-estonii.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/apple-trees-for-estonia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/jablonja-dlja-estonii.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/apple-trees-for-estonia.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/how-many-shares-can-i-buy.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/how-many-shares-can-i-buy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/skolko-akcij-kupit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/how-many-shares-can-i-buy.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/skolko-akcij-kupit.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/how-many-shares-can-i-buy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/skolko-akcij-kupit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/how-many-shares-can-i-buy.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/articles/never-miss-a-request.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html"/>
   </url>
 </urlset>

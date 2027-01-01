@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hands full and a customer writes: how not to lose requests</title>
+  <meta name="description" content="A Telegram bot for a workshop asks for the name, service and time, and passes hard questions to you. Where to start and how to tell whether you need one." />
+  <link rel="canonical" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html" />
+  <link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html" />
+  <link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#131517" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dmitri Tsizov — AI Automation" />
+  <meta property="og:title" content="Hands full and a customer writes: how not to lose requests" />
+  <meta property="og:description" content="A Telegram bot for a workshop asks for the name, service and time, and passes hard questions to you. Where to start and how to tell whether you need one." />
+  <meta property="og:url" content="https://www.dmitritsizov.eu/articles/never-miss-a-request.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:image" content="https://www.dmitritsizov.eu/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "Article",
+    "url":  "https://www.dmitritsizov.eu/articles/never-miss-a-request.html",
+    "headline":  "Hands full and a customer writes: how not to lose requests",
+    "description":  "A Telegram bot for a workshop asks for the name, service and time, and passes hard questions to you. Where to start and how to tell whether you need one.",
+    "inLanguage":  "en",
+    "datePublished":  "2027-01-01",
+    "author":  {
+                   "@id":  "https://www.dmitritsizov.eu/#person"
+               }
+}
+  </script>
+  <!-- Visit statistics: start only after the visitor agrees -->
+  <script src="/assets/consent.js" defer></script>
+  <style>
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: 'Onest'; src: url('/assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --ink: #1E2124; --deep: #131517; --gold: #946A1C; --sun: #E3AE3A; --glow: #E9C46A; --paper: #F6F4F0; --sand: #EFEAE1; --text: #34373B; --mute: #6F6A62; --line: #DDD6CA; --onink: #D9D4CA; --lineink: rgba(241,236,227,.16); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: 'Onest', system-ui, 'Segoe UI', sans-serif; background: var(--paper); color: var(--text); font-size: 18px; line-height: 1.65; }
+a { color: inherit; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; text-wrap: balance; }
+
+.top { background: var(--deep); color: #fff; }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 14px; padding-bottom: 14px; }
+.top a { text-decoration: none; display: inline-block; padding: 8px 0; }
+.brand { font-weight: 700; font-size: 17px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px; color: var(--onink); }
+.langs { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.top nav a:hover, .brand:hover { color: var(--glow); }
+
+.hero { color: var(--onink); background-color: var(--ink); background-image: radial-gradient(60% 90% at 88% 20%, rgba(227,174,58,.16), transparent 70%), linear-gradient(rgba(241,236,227,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(241,236,227,.045) 1px, transparent 1px); background-size: auto, 44px 44px, 44px 44px; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 64px; align-items: center; padding-top: 84px; padding-bottom: 92px; }
+.hero h1 { color: #fff; font-size: clamp(36px, 5vw, 60px); line-height: 1.06; font-weight: 750; letter-spacing: -.032em; }
+.lead { font-size: 20px; line-height: 1.6; margin-top: 24px; max-width: 34em; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 36px; }
+.btn { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 650; font-size: 17px; line-height: 1.3; text-decoration: none; padding: 15px 28px; border-radius: 6px; transition: background .15s; }
+.btn:hover { background: #F0BE4E; }
+.more { color: #fff; font-weight: 550; text-underline-offset: 6px; text-decoration-color: var(--glow); text-decoration-thickness: 1px; padding: 10px 0; }
+
+/* рисунок в первом экране */
+.pic { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 22px; font-size: 15.5px; line-height: 1.45; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+.pic-h { display: flex; justify-content: space-between; gap: 12px; font-weight: 650; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pic-h span { font-weight: 450; color: var(--mute); }
+.msg { max-width: 84%; padding: 11px 15px; border-radius: 14px; margin-bottom: 10px; width: fit-content; }
+.msg.k { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.b { background: var(--ink); color: #F6F4F0; margin-left: auto; border-bottom-right-radius: 4px; }
+.msg.c { background: #FBF0D3; border: 1px solid var(--sun); margin-left: auto; border-bottom-right-radius: 4px; margin-bottom: 0; }
+.msg small { display: block; font-size: 13px; font-weight: 650; color: var(--gold); margin-bottom: 2px; }
+.msg.b small { color: var(--glow); }
+.flow { list-style: none; }
+.flow li { position: relative; padding: 0 0 20px 40px; }
+.flow li:last-child { padding-bottom: 0; }
+.flow li::before { content: ''; position: absolute; left: 5px; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink); z-index: 1; }
+.flow li::after { content: ''; position: absolute; left: 12px; top: 8px; bottom: -6px; width: 1px; background: #B9B1A3; }
+.flow li:last-child::after { display: none; }
+.flow li.man::before { background: var(--sun); box-shadow: 0 0 0 5px #FBF0D3; }
+.flow b { display: block; font-weight: 650; }
+.flow span { color: var(--mute); }
+.bars { display: grid; gap: 12px; margin-bottom: 18px; }
+.bar { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; }
+.bar i { display: block; height: 18px; border-radius: 3px; background: var(--ink); width: var(--w); }
+.bar.low i { background: var(--sun); }
+.note { background: #FBF0D3; border-radius: 8px; padding: 13px 15px; }
+.ticks { list-style: none; display: grid; gap: 13px; }
+.ticks li { padding-left: 34px; position: relative; }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border: 1.5px solid #B9B1A3; border-radius: 5px; }
+.ticks li.on::before { background: var(--ink); border-color: var(--ink); }
+.ticks li.on::after { content: ''; position: absolute; left: 7px; top: 4px; width: 5px; height: 10px; border: solid var(--glow); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+
+.foto img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.foto figcaption { font-size: 15.5px; color: var(--mute); margin-top: 10px; }
+.src { font-size: 16px; }
+.src li { overflow-wrap: anywhere; }
+
+/* разделы */
+.sec { padding: 84px 0; }
+.sec + .sec { border-top: 1px solid var(--line); }
+.sec.dark + .sec, .sec + .sec.dark { border-top: 0; }
+.sec-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px 64px; }
+.sec h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.16; font-weight: 700; }
+.sec-b > * + * { margin-top: 20px; }
+.sec-b > p { max-width: 42em; }
+.sec-b ul.plain, .sec-b ol.plain { padding-left: 22px; display: grid; gap: 10px; max-width: 42em; }
+.sec-b ul.plain li::marker { color: var(--gold); }
+.sec h3 { font-size: 21px; line-height: 1.3; font-weight: 650; margin-top: 34px; }
+.sec-b a { color: var(--gold); text-underline-offset: 4px; }
+
+.cards { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.cards { margin-bottom: -18px; }
+.cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.cards li { border-top: 2px solid var(--ink); padding: 18px 0 30px; }
+.cards b { display: block; font-size: 20px; line-height: 1.3; font-weight: 650; color: var(--ink); margin-bottom: 8px; letter-spacing: -.01em; }
+
+.steps { list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 34px 76px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -6px; width: 46px; font-size: 42px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--gold); }
+.steps b { display: block; font-size: 20px; line-height: 1.3; font-weight: 650; color: var(--ink); margin-bottom: 4px; letter-spacing: -.01em; }
+
+.tab { width: 100%; border-collapse: collapse; }
+.tab th { text-align: left; font-size: 17px; font-weight: 650; color: var(--ink); padding: 0 24px 14px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.tab td { padding: 15px 24px 15px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.tab td:last-child, .tab th:last-child { padding-right: 0; }
+
+.say { font-size: 23px; line-height: 1.45; font-weight: 550; letter-spacing: -.01em; color: var(--ink); background: #FBF0D3; border-radius: 10px; padding: 26px 30px; }
+
+.sec.dark { background: var(--ink); color: var(--onink); }
+.sec.dark h2, .sec.dark h3, .sec.dark b, .sec.dark .tab th { color: #fff; }
+.sec.dark .cards li, .sec.dark .tab th { border-color: var(--glow); }
+.sec.dark .tab td { border-color: var(--lineink); }
+.sec.dark .sec-b a, .sec.dark .steps li::before { color: var(--glow); }
+.num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; padding-top: 12px; }
+.num strong { font-size: clamp(52px, 7vw, 84px); line-height: 1; font-weight: 700; letter-spacing: -.045em; color: var(--gold); white-space: nowrap; }
+.num span { max-width: 20em; line-height: 1.5; }
+.sec.dark .num strong { color: var(--glow); }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 2px solid var(--ink); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 20px; line-height: 1.35; font-weight: 650; color: var(--ink); padding: 20px 0; letter-spacing: -.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: 0 0 11px; height: 11px; margin-right: 5px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.faq details > div { padding: 0 44px 24px 0; max-width: 42em; }
+.faq details > div > * + * { margin-top: 12px; }
+
+.end { background: var(--sun); color: var(--ink); padding: 76px 0; }
+.end-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 64px; align-items: center; }
+.end h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 750; letter-spacing: -.03em; }
+.end p { margin-bottom: 22px; }
+.end .btn { background: var(--ink); color: #fff; }
+.end .btn:hover { background: #000; }
+footer { background: var(--deep); color: #A9A398; padding: 30px 0; font-size: 16px; }
+footer a { display: inline-block; padding: 6px 0; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pic .msg { animation: in .45s both cubic-bezier(.2,.8,.3,1); animation-delay: calc(.25s + var(--i, 0) * .55s); }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: 1fr; gap: 48px; padding-top: 56px; padding-bottom: 64px; }
+  .pic { max-width: 520px; }
+  .sec { padding: 60px 0; }
+  .sec-in, .end-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 17px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .lead { font-size: 18px; }
+  .cards, .cards:has(> li:nth-child(3):last-child) { grid-template-columns: 1fr; }
+  .steps li { padding-left: 54px; }
+  .steps li::before { font-size: 34px; top: -3px; }
+  .say { font-size: 20px; padding: 22px; }
+  .tab, .tab tbody, .tab tr, .tab td { display: block; }
+  .tab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab tr { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .sec.dark .tab tr { border-color: var(--lineink); }
+  .tab td { border: 0; padding: 3px 0; }
+  .tab td::before { content: attr(data-h); display: block; font-size: 15px; font-weight: 650; color: var(--gold); }
+  .sec.dark .tab td::before { color: var(--glow); }
+}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/">Dmitri Tsizov</a>
+      <nav><a href="/#services">Services</a><a href="/#portfolio">Portfolio</a><a href="/#contact">Contact</a><span class="langs"><a href="/ru/zajavki-v-masterskoj.html" hreflang="ru" lang="ru">Русский</a></span></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-t">
+          <h1>Hands full and a customer writes: how not to lose requests</h1>
+          <p class="lead">Let a Telegram bot ask for the name, service and preferred time while your hands are full. It passes the hard questions on to you.</p>
+          <div class="acts"><a class="btn" href="#glavnoe">Read</a><a class="more" href="#istochniki">Sources</a></div>
+        </div>
+        <div class="pic"><div class="pic-h">In short <span>automation</span></div><ul class="ticks"><li class="on">Name, service and time noted</li><li class="on">Simple question: the bot answers</li><li class="on">Difficult case: a person decides</li></ul></div>
+      </div>
+    </section>
+    <section class="sec"><div class="wrap sec-in"><h2>What the bot does and what you do</h2><div class="sec-b">
+<div id="glavnoe"></div><ul class="cards"><li><b>The bot takes the request</b>It asks for the name, service and preferred time.</li><li><b>The bot answers from a list</b>You approve the list. If there is no answer, the question goes to a person.</li><li><b>The bot speaks three languages</b>Estonian, Russian and English. You check the answers in each language before launch.</li><li><b>You decide the rest</b>Difficult cases, discounts and agreements stay with a person.</li></ul>
+<p class="say">The bot says only what you have approved.</p>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Do you need one? Count for a week</h2><div class="sec-b">
+<ol class="steps"><li><b>Choose one task</b>It should repeat and have clear rules.</li><li><b>Write down the minutes</b>For a week, note how much time this task takes.</li><li><b>Multiply by the number of repeats</b>Now you can see whether it makes sense to give it to a bot.</li></ol>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Common questions</h2><div class="sec-b">
+<div class="faq" id="voprosy"><details><summary>Do I need to install anything?</summary><div><p>You do not. The customer opens the bot with a link or a QR code.</p></div></details>
+<details><summary>How much does it cost?</summary><div><p>I will give a price after a short talk. It depends on the number of questions and on what the bot needs to connect to.</p></div></details></div>
+</div></div></section>
+    <section class="sec"><div class="wrap sec-in"><h2>Sources</h2><div class="sec-b">
+<div id="istochniki"></div><ol class="plain src"><li><a href="/ru/telegram-bot.html">The Telegram bot page on this site (in Russian)</a>, checked 1 January 2027</li><li><a href="/ru/s-chego-nachat-avtomatizaciju.html">The article on where to start with automation on this site (in Russian)</a>, checked 1 January 2027</li></ol>
+<p>This article is based on the sources above. If you spot a mistake, write to me and I will correct it.</p>
+</div></div></section>
+    <section class="end">
+      <div class="wrap end-in">
+        <h2>Do you have a question or your own experience?</h2>
+        <div><p>Write to me. I will reply and, if needed, add to the article.</p><a class="btn" href="/#contact">Contact me</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Dmitri Tsizov · Tartu, Estonia · <a href="/">dmitritsizov.eu</a></div></footer>
+</body>
+</html>
