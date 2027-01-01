@@ -5,9 +5,15 @@
   "framework": null,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "02signal-portfolio-template-git-redirekt-dmitritsizov.vercel.app" }],
+      "destination": "https://www.dmitritsizov.eu/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "02signal-portfolio-template-sooty.vercel.app" }],
-      "destination": "https://www.dmitritsizov.eu/:path*",
+      "destination": "https://www.dmitritsizov.eu/$1",
       "permanent": true
     }
   ],
