@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy — Dmitri Tsizov</title>
+  <meta name="description" content="What data this site handles, why, and how to change your choice about visit statistics.">
+  <link rel="canonical" href="https://www.dmitritsizov.eu/privacy.html">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#1E2124">
+  <script src="/assets/consent.js" defer></script>
+  <style>
+    @font-face{font-family:'Onest';src:url('/assets/fonts/onest-cyrillic.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:'Onest';src:url('/assets/fonts/onest-latin-ext.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+    @font-face{font-family:'Onest';src:url('/assets/fonts/onest-latin.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Onest',system-ui,'Segoe UI',sans-serif;background:#F6F4F0;color:#34373B;font-size:17px;line-height:1.65}
+    .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:28px;padding-bottom:28px}
+    a{color:#7A5614}
+    .lang button{min-height:44px;min-width:44px;border:1px solid #DDD6CA;background:#fff;color:#1E2124;font:inherit;font-size:15px;border-radius:8px;cursor:pointer}
+    .lang button[aria-pressed="true"]{background:#1E2124;color:#fff}
+    main{padding-top:12px;padding-bottom:64px}
+    h1{color:#1E2124;font-size:clamp(30px,5vw,42px);line-height:1.15;margin-bottom:16px}
+    h2{color:#1E2124;font-size:21px;line-height:1.3;margin:34px 0 8px}
+    ul{padding-left:22px}li{margin:6px 0}p+p{margin-top:10px}
+    [data-l][hidden]{display:none}
+    footer{background:#1E2124;color:#D9D4CA;padding:26px 0;font-size:14px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap top">
+    <a id="home" href="/">← Dmitri Tsizov</a>
+    <div class="lang"><button type="button" data-lang="en">EN</button> <button type="button" data-lang="et">ET</button> <button type="button" data-lang="ru">RU</button></div>
+  </div>
+  <main class="wrap">
+    <article data-l="en">
+      <h1>Privacy</h1>
+      <p>This is a personal site run by Dmitri Tsizov, Estonia. I am responsible for the data described here. Questions and requests: <a href="mailto:dmitritsizov@gmail.com">dmitritsizov@gmail.com</a>.</p>
+      <h2>Visit statistics, only with your consent</h2>
+      <p>If you choose “Allow”, the site loads Google Analytics 4. Google then receives information about the pages you open, your browser and device, and your approximate location, and sets cookies whose names start with _ga (they last up to two years). I use this only to see how many people visit and what they read. Advertising features are switched off. Google may process the data outside the European Union.</p>
+      <p>If you choose “Decline” or do not answer, Google Analytics is not loaded and these cookies are not set. The legal basis is your consent. You can withdraw it at any time with the “Cookie settings” link at the bottom of each page: the statistics stop and the _ga cookies are deleted.</p>
+      <h2>What stays in your browser</h2>
+      <p>The site remembers your language, your answer about statistics and the numbers you type into the calculators. This is stored in your own browser and is not sent to me. You can delete it in your browser settings.</p>
+      <h2>Stock search in the calculator</h2>
+      <p>When you press “Find”, the text you typed is sent to the site's server and from there to Anthropic (the Claude AI service), which looks up the price. Please enter only a ticker or a company name. To prevent abuse, the server briefly counts searches by IP address in its memory, for no longer than a day. The legal basis is my legitimate interest in keeping the service working.</p>
+      <h2>Services that help show the site</h2>
+      <ul>
+        <li>Vercel hosts the site and, like any host, sees your IP address and the pages requested.</li>
+        <li>Google Fonts delivers the font on some pages, so Google sees your IP address there.</li>
+        <li>Frankfurter and, as a backup, jsDelivr deliver currency rates to the calculator and see your IP address.</li>
+      </ul>
+      <h2>Your rights</h2>
+      <p>You can ask for access to your data, its correction or deletion, and object to its use. You can also complain to the Estonian Data Protection Inspectorate: <a href="https://www.aki.ee">aki.ee</a>.</p>
+    </article>
+    <article data-l="et" lang="et" hidden>
+      <h1>Privaatsus</h1>
+      <p>See on Dmitri Tsizovi isiklik veebileht (Eesti). Siin kirjeldatud andmete eest vastutan mina. Küsimused ja taotlused: <a href="mailto:dmitritsizov@gmail.com">dmitritsizov@gmail.com</a>.</p>
+      <h2>Külastusstatistika ainult sinu nõusolekul</h2>
+      <p>Kui valid „Nõustun“, laadib leht Google Analytics 4. Google saab siis teavet avatud lehtede, sinu brauseri ja seadme ning ligikaudse asukoha kohta ning salvestab küpsised, mille nimi algab tähtedega _ga (kehtivad kuni kaks aastat). Kasutan seda ainult selleks, et näha, kui palju inimesi lehte külastab ja mida nad loevad. Reklaamifunktsioonid on välja lülitatud. Google võib andmeid töödelda ka väljaspool Euroopa Liitu.</p>
+      <p>Kui valid „Keeldun“ või ei vasta, siis Google Analyticsit ei laadita ja neid küpsiseid ei salvestata. Õiguslik alus on sinu nõusolek. Saad selle igal ajal tagasi võtta iga lehe allosas oleva lingi „Küpsiste seaded“ kaudu: statistika kogumine lõpeb ja _ga küpsised kustutatakse.</p>
+      <h2>Mis jääb sinu brauserisse</h2>
+      <p>Leht jätab meelde keele, sinu vastuse statistika kohta ja kalkulaatoritesse sisestatud arvud. Need on salvestatud sinu enda brauseris ja neid ei saadeta mulle. Saad need brauseri seadetes kustutada.</p>
+      <h2>Aktsiaotsing kalkulaatoris</h2>
+      <p>Otsingunupu vajutamisel saadetakse sisestatud tekst lehe serverisse ja sealt edasi Anthropicule (tehisaruteenus Claude), mis otsib hinna. Palun sisesta ainult aktsia sümbol või ettevõtte nimi. Kuritarvitamise vältimiseks loeb server otsinguid IP-aadressi järgi oma mälus, mitte kauem kui ühe päeva. Õiguslik alus on minu õigustatud huvi hoida teenus töökorras.</p>
+      <h2>Teenused, mis aitavad lehte kuvada</h2>
+      <ul>
+        <li>Vercel majutab lehte ja näeb nagu iga majutaja sinu IP-aadressi ja avatud lehti.</li>
+        <li>Google Fonts edastab mõnel lehel kirjatüübi, seega näeb Google seal sinu IP-aadressi.</li>
+        <li>Frankfurter ja varuvariandina jsDelivr edastavad kalkulaatorile valuutakursid ning näevad sinu IP-aadressi.</li>
+      </ul>
+      <h2>Sinu õigused</h2>
+      <p>Võid küsida oma andmetega tutvumist, nende parandamist või kustutamist ning esitada nende kasutamisele vastuväite. Samuti võid esitada kaebuse Andmekaitse Inspektsioonile: <a href="https://www.aki.ee">aki.ee</a>.</p>
+    </article>
+    <article data-l="ru" lang="ru" hidden>
+      <h1>Конфиденциальность</h1>
+      <p>Это личный сайт Дмитрия Цизова (Эстония). За описанные здесь данные отвечаю я. Вопросы и просьбы: <a href="mailto:dmitritsizov@gmail.com">dmitritsizov@gmail.com</a>.</p>
+      <h2>Статистика посещений только с вашего согласия</h2>
+      <p>Если вы выбрали «Разрешить», сайт загружает Google Analytics 4. Тогда Google получает сведения об открытых страницах, вашем браузере и устройстве, примерном местоположении и сохраняет cookie, имена которых начинаются с _ga (срок до двух лет). Я использую это только для того, чтобы видеть, сколько людей заходит и что они читают. Рекламные функции выключены. Google может обрабатывать данные за пределами Европейского союза.</p>
+      <p>Если вы выбрали «Отказаться» или не ответили, Google Analytics не загружается и эти cookie не сохраняются. Правовое основание: ваше согласие. Отозвать его можно в любой момент по ссылке «Настройки cookie» внизу каждой страницы: сбор статистики прекратится, а cookie _ga будут удалены.</p>
+      <h2>Что остаётся в вашем браузере</h2>
+      <p>Сайт запоминает язык, ваш ответ о статистике и числа, введённые в калькуляторы. Они хранятся в вашем браузере и мне не отправляются. Удалить их можно в настройках браузера.</p>
+      <h2>Поиск акций в калькуляторе</h2>
+      <p>Когда вы нажимаете кнопку поиска, введённый текст отправляется на сервер сайта, а оттуда в Anthropic (сервис ИИ Claude), который находит цену. Вводите, пожалуйста, только тикер или название компании. Для защиты от злоупотреблений сервер считает запросы по IP-адресу в своей памяти, не дольше суток. Правовое основание: мой законный интерес в том, чтобы сервис работал.</p>
+      <h2>Сервисы, которые помогают показывать сайт</h2>
+      <ul>
+        <li>Vercel размещает сайт и, как любой хостинг, видит ваш IP-адрес и запрошенные страницы.</li>
+        <li>Google Fonts передаёт шрифт на некоторых страницах, поэтому Google видит там ваш IP-адрес.</li>
+        <li>Frankfurter и запасной jsDelivr передают калькулятору курсы валют и видят ваш IP-адрес.</li>
+      </ul>
+      <h2>Ваши права</h2>
+      <p>Вы можете запросить доступ к своим данным, их исправление или удаление, а также возразить против их использования. Можно подать жалобу в Инспекцию по защите данных Эстонии: <a href="https://www.aki.ee">aki.ee</a>.</p>
+    </article>
+  </main>
+  <footer><div class="wrap">© 2026 Dmitri Tsizov</div></footer>
+  <script>
+    (function () {
+      var titles = { en: 'Privacy', et: 'Privaatsus', ru: 'Конфиденциальность' };
+      var homes = { en: '/', et: '/et/', ru: '/ru/' };
+      function show(lang) {
+        if (!titles[lang]) lang = 'en';
+        document.documentElement.lang = lang;
+        document.title = titles[lang] + ' — Dmitri Tsizov';
+        document.getElementById('home').href = homes[lang];
+        document.querySelectorAll('[data-l]').forEach(function (a) { a.hidden = a.dataset.l !== lang; });
+        document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+      }
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          try { localStorage.setItem('siteLang', b.dataset.lang); } catch (e) {}
+          show(b.dataset.lang);
+        });
+      });
+      var saved = 'en';
+      try { saved = localStorage.getItem('siteLang') || 'en'; } catch (e) {}
+      show(saved);
+    })();
+  </script>
+</body>
+</html>

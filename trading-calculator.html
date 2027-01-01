@@ -684,6 +684,7 @@
   </section>
 
   <p class="note" id="note"></p>
+  <p class="note"><a href="/privacy.html" style="color:inherit">Privacy · Privaatsus · Конфиденциальность</a></p>
 </div>
 
 <script>
@@ -728,6 +729,7 @@ const T = {
     notFound: q => `Couldn't find a stock for “${q}”.`,
     nofunc: "Live search isn't connected on this address. Open the tool on the domain that has the /api/stock function (Vercel), or just enter the price manually below — the calculation still works.",
     searchErr: e => `Search error: ${e}. Enter the price manually below.`,
+    errLimit: "Too many searches for now. Please try again later or enter the price manually below.", errQuery: "Please enter a ticker or a company name (up to 40 characters).", errService: "Search is not available right now. Enter the price manually below.",
     resEmpty: "Enter a share price and capital — the number of shares will appear here.",
     resWait: "Waiting for currency rates to load (or enter them manually above).",
     rowCapital: (a, b) => `Capital (${a} → ${b})`, rowPrice: "Price per share", rowBought: (n, p) => `Bought: ${n} × ${p}`,
@@ -739,7 +741,7 @@ const T = {
     canBuy: n => `${n === 1 ? "share" : "shares"} you can buy`,
     donTitle: "Support the project",
     donLead: [
-      "Thank you for using this tool. I build it so you always have fast, accurate and completely free access to live ECB rates and prices — no ads, no data collection, no hidden motives.",
+      "Thank you for using this tool. I build it so you always have fast, accurate and completely free access to live ECB rates and prices — no ads, no hidden motives. Visit statistics are collected only with your consent.",
       "To keep it running, I pay for the paid APIs out of my own pocket every month. While every cost is on me, new features arrive slower than I'd like.",
       "If it has saved you time, I'd be grateful for your support. Even a small one-time donation helps keep the project online and lets me put more into developing it. It's a signal that this work matters.",
     ],
@@ -767,6 +769,7 @@ const T = {
     notFound: q => `Не нашёл акцию по запросу «${q}».`,
     nofunc: "Автопоиск на этом адресе не подключён. Откройте инструмент на домене с функцией /api/stock (Vercel) или введите цену вручную ниже — расчёт работает в любом случае.",
     searchErr: e => `Ошибка поиска: ${e}. Введите цену вручную ниже.`,
+    errLimit: "Сейчас слишком много запросов. Попробуйте позже или введите цену вручную ниже.", errQuery: "Введите тикер или название компании (до 40 знаков).", errService: "Поиск сейчас недоступен. Введите цену вручную ниже.",
     resEmpty: "Заполните цену акции и капитал — здесь появится число акций.",
     resWait: "Дождитесь загрузки курсов валют (или введите их вручную выше).",
     rowCapital: (a, b) => `Капитал (${a} → ${b})`, rowPrice: "Цена за акцию", rowBought: (n, p) => `Куплено: ${n} × ${p}`,
@@ -778,7 +781,7 @@ const T = {
     canBuy: n => { const a = Math.abs(n) % 100, b = n % 10; let w; if (a > 10 && a < 20) w = "акций"; else if (b === 1) w = "акция"; else if (b >= 2 && b <= 4) w = "акции"; else w = "акций"; return `${w} можно купить`; },
     donTitle: "Поддержать проект",
     donLead: [
-      "Спасибо, что пользуетесь инструментом. Я делаю его, чтобы у вас был быстрый, точный и полностью бесплатный доступ к живым курсам и ценам ЕЦБ — без рекламы, без сбора данных, без скрытых мотивов.",
+      "Спасибо, что пользуетесь инструментом. Я делаю его, чтобы у вас был быстрый, точный и полностью бесплатный доступ к живым курсам и ценам ЕЦБ — без рекламы, без скрытых мотивов. Статистика посещений собирается только с вашего согласия.",
       "Чтобы это работало, я каждый месяц оплачиваю платные API из своего кармана. Пока все расходы на мне, новые возможности появляются медленнее, чем хотелось бы.",
       "Если инструмент сэкономил вам время — буду благодарен за поддержку. Даже небольшой разовый донат помогает держать проект онлайн и вкладывать больше сил в развитие. Это сигнал, что такая работа нужна.",
     ],
@@ -806,6 +809,7 @@ const T = {
     notFound: q => `Ei leidnud aktsiat päringule „${q}”.`,
     nofunc: "Automaatne otsing pole sellel aadressil ühendatud. Ava tööriist domeenil, kus on /api/stock funktsioon (Vercel), või sisesta hind käsitsi allpool — arvutus töötab nii või naa.",
     searchErr: e => `Otsingu viga: ${e}. Sisesta hind käsitsi allpool.`,
+    errLimit: "Praegu on liiga palju päringuid. Proovi hiljem uuesti või sisesta hind käsitsi allpool.", errQuery: "Sisesta aktsia sümbol või ettevõtte nimi (kuni 40 märki).", errService: "Otsing ei ole praegu saadaval. Sisesta hind käsitsi allpool.",
     resEmpty: "Sisesta aktsia hind ja kapital — siia ilmub aktsiate arv.",
     resWait: "Oota, kuni valuutakursid laaditakse (või sisesta need käsitsi üleval).",
     rowCapital: (a, b) => `Kapital (${a} → ${b})`, rowPrice: "Aktsia hind", rowBought: (n, p) => `Ostetud: ${n} × ${p}`,
@@ -817,7 +821,7 @@ const T = {
     canBuy: n => `${n === 1 ? "aktsia" : "aktsiat"} saad osta`,
     donTitle: "Toeta projekti",
     donLead: [
-      "Aitäh, et kasutad seda tööriista. Teen seda selleks, et sul oleks alati kiire, täpne ja täiesti tasuta ligipääs reaalajas EKP kurssidele ja hindadele — ilma reklaami, andmekogumise ja varjatud motiivideta.",
+      "Aitäh, et kasutad seda tööriista. Teen seda selleks, et sul oleks alati kiire, täpne ja täiesti tasuta ligipääs reaalajas EKP kurssidele ja hindadele — ilma reklaami ja varjatud motiivideta. Külastusstatistikat kogun ainult sinu nõusolekul.",
       "Et see töötaks, maksan tasuliste API-de eest iga kuu oma taskust. Kuni kõik kulud on minu kanda, lisanduvad uued võimalused aeglasemalt kui sooviksin.",
       "Kui tööriist on sulle aega säästnud, oleksin toetuse eest tänulik. Isegi väike ühekordne annetus aitab hoida projekti töös ja annab mulle võimaluse rohkem arendamisse panustada. See on märk, et selline töö on vajalik.",
     ],
@@ -952,8 +956,9 @@ async function searchStock() {
   try {
     const r = await fetch(`${API_BASE}/api/stock?q=${encodeURIComponent(q)}&lang=${currentLang}`);
     if (!r.ok && r.status === 404) throw { kind: "nofunc" };
-    const obj = await r.json();
-    if (obj.found === false) { $("stockMsg").innerHTML = `<div class="msg-err">⚠ ${esc(obj.error || L.notFound(q))}</div>`; return; }
+    const obj = await r.json().catch(() => ({ found: false }));
+    if (!r.ok) { const m = r.status === 429 ? L.errLimit : r.status === 400 ? L.errQuery : L.errService; $("stockMsg").innerHTML = `<div class="msg-err">⚠ ${esc(m)}</div>`; return; }
+    if (obj.found === false) { $("stockMsg").innerHTML = `<div class="msg-err">⚠ ${esc(L.notFound(q))}</div>`; return; }
     obj._q = q; lastStock = obj;
     applyStockSideEffects(obj, q);
     renderStockCard(obj);
