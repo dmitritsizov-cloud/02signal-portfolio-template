@@ -222,4 +222,28 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/zajavki-v-masterskoj.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/articles/never-miss-a-request.html"/>
   </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/interiors/acoustic-panels.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/interiors/acoustic-panels.html"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://www.dmitritsizov.eu/et/akustilised-paneelid.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/akusticheskie-paneli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/interiors/acoustic-panels.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/et/akustilised-paneelid.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/interiors/acoustic-panels.html"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://www.dmitritsizov.eu/et/akustilised-paneelid.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/akusticheskie-paneli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/interiors/acoustic-panels.html"/>
+  </url>
+  <url>
+    <loc>https://www.dmitritsizov.eu/ru/akusticheskie-paneli.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dmitritsizov.eu/interiors/acoustic-panels.html"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://www.dmitritsizov.eu/et/akustilised-paneelid.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.dmitritsizov.eu/ru/akusticheskie-paneli.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dmitritsizov.eu/interiors/acoustic-panels.html"/>
+  </url>
 </urlset>
